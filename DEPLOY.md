@@ -42,6 +42,13 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v35 (2026-12-19): real-looking video teachers
+- classes/v/: per teacher <k>.jpg (poster/thumbnail), <k>_talk.mp4 (16 s, speaking with hand gestures) and
+  <k>_idle.mp4 (8 s, listening). AI-generated (Cloudinary FLUX stills -> image-to-video), 960x540 H.264, each
+  clip played forward then reversed so the loop has no jump. 7.3 MB total, not precached by sw.js.
+- classes/index.html: the video tile cross-fades idle -> talk while the teacher speaks (Web Speech onstart/onend),
+  talk starts at a random point. The SVG cartoon rig is gone. sw.js starsteps-v35.
+
 ## v34 (2026-12-19): tab bar on phones + textured teachers
 - ux.css: below 641px the 9-tab bar scrolls sideways (tabs 66px+, labels stay 12px, never overlap); an edge fade
   (.more-l/.more-r, set by play/classes.js) shows more tabs; the current tab is scrolled into view.
