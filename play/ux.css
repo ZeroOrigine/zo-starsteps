@@ -439,8 +439,8 @@ html.ss-new:not(.ss-ready) #viewIntro .intro-go,html.ss-new:not(.ss-ready) #view
 @media (prefers-reduced-motion:reduce){.rnd-medal{animation:none}}
 
 /* Books (v23): tab link + Today card */
-#tabbar .tab-books{text-decoration:none}
-#tabbar .tab-books .tico svg{width:21px;height:21px;display:block}
+#tabbar .tab-books,#tabbar .tab-classes{text-decoration:none}
+#tabbar .tab-books .tico svg,#tabbar .tab-classes .tico svg{width:21px;height:21px;display:block}
 .book-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:-2px 0 14px;padding:13px 17px;background:var(--card,#fff);color:var(--ink);
   border:3px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none}
 .book-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}

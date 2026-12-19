@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Steps Classes</title>
+<meta name="claude:search" content="Free classes for kids where an animated AI teacher joins a video call, explains the lesson on a shared screen, then gives a quiz or a robot coding puzzle that unlocks the next stage. Classes cover AI, coding, space, money, science and math tricks, plus a make-your-own class on any topic. It looks like a bright, friendly video-call app for children.">
+<link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b1666"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d24);--ink:light-dark(#221a3d,#f3efff);--mut:light-dark(#5d547a,#b9b0d6);--card:light-dark(#f6f3ff,#1d1636);--line:light-dark(#e5def8,#33295a);--pur:#6d3be8;--deep:#2b1666;--sun:#ffc53d;--mint:#3dd68c;--pink:#ff5a8a;--hd:'Baloo 2','Nunito',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{background:var(--pur);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;min-height:44px}
+.btn.y{background:var(--sun);color:#221a3d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--deep);color:#fff;padding:26px 0 34px}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:34px;align-items:center}
+#top .brand{font-family:var(--hd);font-weight:800;color:var(--sun);font-size:20px}
+#top h1{font-size:clamp(34px,5vw,52px);margin:10px 0 12px}
+#top p{color:#d9d0ff;font-size:17px;max-width:34em;margin:0 0 18px}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#3a2386;border-radius:18px;padding:12px}
+.namebox label{font-weight:800;width:100%}
+.namebox input{flex:1 1 180px;font:inherit;font-size:16px;border:0;border-radius:12px;padding:11px 14px;min-height:44px}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#d9d0ff;font-weight:700;font-size:15px}
+.facts b{color:#fff;font-size:22px;font-family:var(--hd);margin-right:4px}
+.preview{position:relative;background:#0f0b1e;border-radius:22px;padding:10px;box-shadow:0 20px 50px #0006}
+.pvbar{display:flex;align-items:center;gap:10px;color:#cfc6f2;font-size:13px;font-weight:700;padding:2px 6px 8px}
+.live{background:#ff3b4e;color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px;letter-spacing:.02em}
+.pvvid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden}
+
+.play{position:absolute;inset:0;display:grid;place-items:center;background:#0002}
+.play span{width:84px;height:84px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 0 0 10px #ffc53d55;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 20px #ffc53d22}}
+.pvcap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#000b;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.tag{position:absolute;left:10px;bottom:10px;background:#000a;color:#fff;font-size:13px;font-weight:800;border-radius:8px;padding:3px 9px}
+.tag i{font-style:normal;color:var(--sun);font-weight:700}
+@media(max-width:820px){#top .wrap{grid-template-columns:1fr}}
+</style>
+<header id="top"><div class="wrap">
+ <div>
+  <a class="brand" href="/play/" style="text-decoration:none">&#8592; Star Steps · Classes</a>
+  <h1>Free classes with an AI teacher on a video call</h1>
+  <p>Press play and your teacher joins the call. They share their screen, explain the lesson out loud, then give you a challenge. Pass it and the next stage unlocks.</p>
+  <form class="namebox" id="nameForm"><label for="kidName">What should your teacher call you?</label>
+   <input id="kidName" maxlength="20" placeholder="Your first name" autocomplete="off"><button class="btn y" type="submit">Save</button></form>
+  <div class="facts"><span><b>6</b>classes</span><span><b>18</b>stages</span><span id="hubFacts3"><b>1</b>class you design</span><span><b>$0</b>always free</span></div>
+ </div>
+ <div class="preview">
+  <div class="pvbar"><span class="live">LIVE</span><span>AI Class · Stage 1</span><span style="margin-left:auto">Mr. Leo is waiting</span></div>
+  <button class="pvvid" id="pvPlay" aria-label="Play: Mr. Leo joins the call" style="padding:0;width:100%;display:block">
+   <div id="pvFace" style="height:100%"></div>
+   <div class="play"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#221a3d"/></svg></span></div>
+   <span class="tag">Mr. Leo <i>· AI teacher</i></span>
+   <span class="pvcap">Press play to start your first class</span>
+  </button>
+ </div>
+</div></header>
+
+<style>
+#hub{padding:34px 0 10px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font-size:clamp(28px,4vw,40px)}.sh p{margin:0;color:var(--mut)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.cc{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-align:left;color:var(--ink);padding:0}
+.cc .hd{position:relative;height:150px;display:flex;align-items:end;padding:14px 16px;color:#fff}
+.cc .hd .hs{position:absolute;right:10px;bottom:0;height:130px;width:124px;border-radius:14px 14px 0 0}
+.cc h3{font-size:26px;position:relative;z-index:1;max-width:calc(100% - 140px)}
+.cc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc .who{font-weight:800}.cc .who i{font-style:normal;color:var(--mut);font-weight:700}
+.cc .bl{color:var(--mut);margin:0;flex:1}
+.prog{display:flex;gap:6px;align-items:center;font-weight:800;font-size:14px}
+.pip{width:30px;height:10px;border-radius:6px;background:var(--line)}.pip.on{background:var(--mint)}
+.cc .go{align-self:start}
+</style>
+<main id="hub"><div class="wrap">
+ <div class="sh"><h2>Pick a class</h2><p>Each class has 3 stages. Stage 1 is always open.</p></div>
+ <div id="grid"></div>
+</div></main>
+
+<style>
+#custom{padding:40px 0 30px}
+.cbox{background:var(--card);border-radius:26px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cbox h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}.cbox p{color:var(--mut);margin:0 0 14px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-weight:800}
+.fld input,.fld select{font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:46px}
+.ideas{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.ideas button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;min-height:40px}
+.tpick{display:flex;gap:8px;flex-wrap:wrap}
+.tpick button{background:var(--bg);border:3px solid transparent;border-radius:16px;padding:4px 6px 6px;width:84px;color:var(--ink);font-size:12px;font-weight:800}
+.tpick button[aria-pressed=true]{border-color:var(--pur)}
+.tpick .hs{width:70px;height:70px;display:block;margin:0 auto;border-radius:12px}
+#cStatus{font-weight:800;min-height:24px;margin-top:10px}
+#cList{display:grid;gap:10px;margin-top:6px}
+.cl{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:10px 12px;border:2px solid var(--line)}
+.cl .hs{width:52px;height:52px;flex:none;border-radius:50%}.cl b{flex:1}
+@media(max-width:820px){.cbox{grid-template-columns:1fr}}
+footer{padding:18px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<section id="custom"><div class="wrap"><div class="cbox">
+ <div>
+  <h2>Make your own class</h2>
+  <p>Type anything you are curious about. Your AI teacher builds a short lesson and a 3-question quiz just for you, then calls you.</p>
+  <div class="fld"><label for="cTopic">Topic</label><input id="cTopic" maxlength="60" placeholder="For example: volcanoes"></div>
+  <div class="ideas" id="ideas"></div>
+  <div class="fld"><label for="cAge">Age</label><select id="cAge"><option>5 to 7</option><option selected>8 to 10</option><option>11 to 12</option></select></div>
+ </div>
+ <div>
+  <div class="fld"><span>Pick your teacher</span><div class="tpick" id="tpick"></div></div>
+  <button class="btn" id="cBuild">Build my class and call me</button>
+  <div id="cStatus" role="status"></div>
+  <div id="cList"></div>
+ </div>
+</div></div></section>
+<footer><div class="wrap">Every teacher here is an AI character, not a real person. Classes are free. Progress is saved on this device. Every lesson was checked by hand. Teachers speak with your device's own voice; nothing is sent anywhere.</div></footer>
+
+<style>
+#map{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto}
+#map .mh{color:#fff;padding:18px 0 26px}
+#map .mh .wrap{display:flex;gap:16px;align-items:center}
+#map .mh .hs{width:110px;height:110px;flex:none;border-radius:50%;border:4px solid #fff6}
+#map .mh h2{font-size:clamp(30px,5vw,46px)}
+.back{background:#fff3;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px;margin:14px 0 6px}
+.steps{display:flex;flex-direction:column;gap:16px;padding:26px 0 40px;max-width:640px}
+.st{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:22px;padding:16px}
+.st .n{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 28px var(--hd);color:#fff}
+.st.lock .n{background:#9a93b5!important}
+.st .tx{flex:1}.st h3{font-size:22px}.st p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.stars{display:flex;gap:2px;margin-top:4px}
+.st .btn{flex:none}
+.st.lock .btn{background:#9a93b5}
+.rule{background:var(--card);border-radius:18px;padding:14px 16px;font-weight:700;max-width:640px}
+</style>
+<section id="map" hidden></section>
+
+<style>
+#call{position:fixed;inset:0;z-index:50;background:#0f0b1e;color:#fff;display:flex;flex-direction:column}
+.ctop{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:800;font-size:15px}
+.ctop #cTitle{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig{display:flex;gap:2px;align-items:end;height:16px}.sig i{width:4px;background:var(--mint);border-radius:2px}
+#stage{position:relative;flex:1;margin:0 10px;overflow:hidden}
+.tile{position:absolute;overflow:hidden;border-radius:16px;background:#1b1535;transition:left .55s cubic-bezier(.3,.8,.3,1),top .55s cubic-bezier(.3,.8,.3,1),width .55s cubic-bezier(.3,.8,.3,1),height .55s cubic-bezier(.3,.8,.3,1),opacity .4s,transform .4s}
+#tVid{width:100%;height:100%}
+#tTile .tag{font-size:14px}
+.hdb{position:absolute;right:10px;top:10px;background:#0008;border-radius:6px;font-size:11px;font-weight:800;padding:2px 6px}
+.face #tTile{left:0;top:0;width:100%;height:100%}
+.face #scr{left:4%;top:4%;width:92%;height:92%;opacity:0;transform:scale(.94);pointer-events:none}
+.face #me{left:12px;top:12px;width:min(24%,170px);height:min(26%,120px)}
+.share #scr{left:0;top:0;width:calc(71% - 5px);height:100%;opacity:1}
+.share #tTile{left:71%;top:0;width:29%;height:56%}
+.share #me{left:71%;top:calc(56% + 10px);width:29%;height:calc(44% - 10px)}
+#me{display:grid;place-items:center;background:#2a2150}
+#me .av{width:58px;height:58px;border-radius:50%;background:var(--pur);display:grid;place-items:center;font:800 26px var(--hd)}
+#me small{position:absolute;left:8px;bottom:6px;font-weight:800;font-size:12px;display:flex;gap:4px;align-items:center}
+#scr{background:#fff;color:#221a3d;display:flex;flex-direction:column}
+.shbar{display:flex;align-items:center;gap:8px;background:#efeaff;color:#4b3f80;font-size:13px;font-weight:800;padding:6px 12px}
+.shbar i{width:9px;height:9px;border-radius:50%;background:#ff3b4e}
+#scrIn{flex:1;overflow:auto;position:relative}
+#cap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(92%,760px);background:#000c;border-radius:12px;padding:10px 14px;font-size:clamp(15px,2.2vw,19px);font-weight:700;line-height:1.35;text-align:center;z-index:5;transition:opacity .3s}
+#cap:empty,#cap.off{opacity:0}
+.share #cap{left:calc(71% + 14.5%);width:calc(29% - 12px);bottom:10px;font-size:14px;text-align:left}
+#cap b{color:var(--sun)}
+@media(max-width:700px){
+ .share #scr{width:100%;height:calc(62% - 5px)}
+ .share #tTile{left:0;top:62%;width:calc(50% - 5px);height:38%}
+ .share #me{left:50%;top:62%;width:50%;height:38%}
+ .share #cap{left:50%;width:96%;bottom:6px;font-size:14px}
+ .face #me{width:96px;height:72px}
+ .share.tall #scr{height:calc(75% - 5px)}
+ .share.tall #tTile,.share.tall #me{top:75%;height:25%}
+ .share.tall #cap{font-size:13px;padding:6px 10px}
+}
+.dock{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);padding:12px 10px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.dk{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;color:#cfc6f2;font-size:12px;font-weight:800;min-width:56px}
+.dk span{width:52px;height:52px;border-radius:50%;background:#2c2450;display:grid;place-items:center}
+.dk[aria-pressed=true] span{background:#fff;color:#221a3d}
+.dk.end span{background:#ff3b4e}
+.dk:disabled{opacity:.4}
+#ring{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:8;background:radial-gradient(circle at 50% 40%,#3a2386,#0f0b1e 70%)}
+#ring .rh{position:relative;width:150px;height:150px;margin:0 auto 18px}
+#ring .rh .hs{width:150px;height:150px;border-radius:50%;position:relative;z-index:1}
+#ring .rh i{position:absolute;inset:0;border-radius:50%;border:3px solid #ffc53d;animation:rip 1.6s infinite}
+#ring .rh i+i{animation-delay:.8s}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+#ring h3{font-size:30px}#ring p{color:#cfc6f2;margin:4px 0 20px}
+.cam-on{animation:camon .9s ease-out}
+@keyframes camon{from{filter:blur(14px) brightness(.4)}to{filter:none}}
+#endc{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#0f0b1ecc;padding:16px}
+#endc .box{background:#fff;color:#221a3d;border-radius:24px;padding:22px;max-width:440px;width:100%;text-align:center}
+#endc h3{font-size:30px}#endc p{color:#5d547a;margin:6px 0 14px}
+#endc .bigstars{display:flex;justify-content:center;gap:6px;margin:8px 0}
+#endc .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hand{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--sun);color:#221a3d;font-weight:800;border-radius:999px;padding:6px 14px;z-index:7;animation:pop .3s}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+</style>
+<div id="call" hidden>
+ <div class="ctop"><span class="live">LIVE</span><span id="cTitle"></span><span id="cTime">00:00</span><span class="sig"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:16px"></i></span></div>
+ <div id="stage" class="face">
+  <div id="scr" class="tile"><div class="shbar"><i></i><span id="shName"></span></div><div id="scrIn"></div></div>
+  <div id="tTile" class="tile"><div id="tVid"></div><span class="tag" id="tTag"></span><span class="hdb">HD</span></div>
+  <div id="me" class="tile"><div class="av" id="meI"></div><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff8a97" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2.2M15 10V5a3 3 0 0 0-6 0M5 11a7 7 0 0 0 11.5 5.3M19 11a7 7 0 0 1-.4 2.3M12 18v3M3 3l18 18"/></svg>You</small></div>
+  <div id="cap"></div>
+  <div id="ring" hidden></div>
+  <div id="endc" hidden></div>
+ </div>
+ <div class="dock">
+  <button class="dk" id="bPause" aria-pressed="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><em style="font-style:normal">Pause</em></button>
+  <button class="dk" id="bHand"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3.3 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg></span>Say again</button>
+  <button class="dk" id="bCC" aria-pressed="true"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg></span>Captions</button>
+  <button class="dk" id="bVoice" aria-pressed="true"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>Voice</button>
+  <button class="dk end" id="bLeave"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-3.2 0-6.2 1-8.6 2.8a1.5 1.5 0 0 0-.3 2.1l1.4 1.9a1.5 1.5 0 0 0 1.9.4l2.2-1.2a1.5 1.5 0 0 0 .8-1.4l-.1-1.4a12 12 0 0 1 5.4 0l-.1 1.4a1.5 1.5 0 0 0 .8 1.4l2.2 1.2a1.5 1.5 0 0 0 1.9-.4l1.4-1.9a1.5 1.5 0 0 0-.3-2.1C18.2 10 15.2 9 12 9z"/></svg></span>Leave</button>
+ </div>
+</div>
+
+<style>
+.sl{padding:clamp(16px,3vw,30px);min-height:100%;display:flex;flex-direction:column;gap:14px}
+.sl h4{font:800 clamp(24px,3.4vw,36px)/1.05 var(--hd);margin:0;color:#2b1666}
+.sl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sl li{background:#f3efff;border-radius:14px;padding:12px 14px 12px 46px;font-weight:800;font-size:clamp(16px,2.1vw,20px);position:relative;animation:rise .5s both}
+.sl li::before{content:counter(i);counter-increment:i;position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--ac,#6d3be8);color:#fff;font-size:14px;display:grid;place-items:center}
+.sl ul{counter-reset:i}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.card{border-radius:16px;padding:14px;color:#fff;animation:rise .5s both}
+.card b{display:block;font:800 clamp(22px,3vw,30px)/1.05 var(--hd)}.card span{font-weight:700;font-size:15px;opacity:.95}
+.bigx{font:800 clamp(30px,6vw,64px)/1.08 var(--hd);color:var(--ac,#6d3be8);text-align:center;margin:auto 0;animation:zoom .6s both}
+.bigs{text-align:center;font-weight:800;font-size:clamp(16px,2.2vw,20px);color:#5d547a;margin-top:-4px}
+@keyframes zoom{from{opacity:0;transform:scale(.7)}}
+.viz{width:100%;flex:1;min-height:170px}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.q{font:800 clamp(20px,3vw,28px)/1.15 var(--hd);margin:0}
+.qn{font-weight:800;color:#6d3be8;font-size:14px}
+.opts{display:grid;gap:10px}
+.opt{background:#f3efff;color:#221a3d;border-radius:14px;padding:12px 16px;min-height:52px;text-align:left;font-weight:800;font-size:17px;border:3px solid transparent}
+.opt:hover:not(:disabled){border-color:#6d3be8}
+.opt.ok{background:#d6f8e6;border-color:#1fae66}.opt.no{background:#ffe0e6;border-color:#e0364f}
+.opt:disabled{cursor:default}
+.score{display:flex;gap:6px}.score i{width:14px;height:14px;border-radius:50%;background:#e5def8}.score i.ok{background:#1fae66}.score i.no{background:#e0364f}
+.game{display:flex;gap:16px;flex-wrap:wrap;align-items:start}
+.board{position:relative;display:grid;gap:4px;background:#e9e3ff;padding:6px;border-radius:14px;flex:none}
+.cell{width:var(--c);height:var(--c);background:#fff;border-radius:8px;display:grid;place-items:center}
+.cell.rock{background:#8d86a8}
+.robot{position:absolute;left:6px;top:6px;width:var(--c);height:var(--c);transition:transform .26s;z-index:2;display:grid;place-items:center}
+.robot.bump{animation:bump .3s}@keyframes bump{30%{margin-left:6px}60%{margin-left:-6px}}
+.gctl{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
+.arrows{display:flex;gap:8px;flex-wrap:wrap}
+.arrows button{width:52px;height:52px;border-radius:14px;background:#6d3be8;color:#fff;font-size:24px;font-weight:800}
+.prog2{display:flex;gap:6px;flex-wrap:wrap;min-height:52px;background:#f3efff;border-radius:14px;padding:6px;align-items:center}
+.prog2 .blk{display:flex;align-items:center;gap:4px;background:#0fa3b1;color:#fff;border-radius:10px;padding:4px 8px;font-weight:800;font-size:20px;min-height:40px}
+.prog2 .blk.run{outline:3px solid var(--sun)}
+.prog2 .blk button{background:#fff;color:#0b6d76;border-radius:8px;font-size:13px;font-weight:800;padding:2px 6px;min-height:28px}
+.prog2 em{color:#8d86a8;font-size:14px;font-style:normal;padding:0 6px}
+.grow{display:flex;gap:8px;flex-wrap:wrap}
+.grow button{border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px}
+.go1{background:#1fae66;color:#fff}.go2{background:#efeaff;color:#4b3f80}
+.hint{font-weight:700;color:#5d547a;font-size:15px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function shade(hex,p){const n=parseInt(hex.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(x+p*2.55)));return'#'+((1<<24)+(f(n>>16)<<16)+(f(n>>8&255)<<8)+f(n&255)).toString(16).slice(1)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ── teachers ─────────────────────────────────────────── */
+const TEACH={
+ leo:  {name:"Mr. Leo",     skin:"#E8B98F",hair:"#1F1A17",style:"short", shirt:"#5B86B8",glasses:1,room:"#EEF1F6",decor:"window",voice:"rounded",pitch:.9,fx:0.5,fy:0.36},
+ byte: {name:"Ms. Byte",    skin:"#8D5A3B",hair:"#1A1414",style:"bun",   shirt:"#0FA3B1",glasses:1,room:"#E1F3F5",decor:"code",  voice:"glassy", pitch:1.15,fx:0.51,fy:0.4,lash:1},
+ luna: {name:"Captain Luna",skin:"#F5D3BE",hair:"#D9A85B",style:"long",  shirt:"#2A2E6E",glasses:0,room:"#262B62",decor:"space", voice:"airy",   pitch:1.2,fx:0.51,fy:0.33,lash:1},
+ penny:{name:"Ms. Penny",   skin:"#B97A50",hair:"#2B1A12",style:"curly", shirt:"#F7A522",glasses:0,room:"#FFF1D6",decor:"money", voice:"buttery",pitch:1.1,fx:0.47,fy:0.36,lash:1},
+ fizz: {name:"Dr. Fizz",    skin:"#EDBF96",hair:"#A7AFB8",style:"spiky", shirt:"#F4F4F6",coat:1,glasses:1,room:"#E6F1F7",decor:"lab",voice:"glassy",pitch:.8,fx:0.53,fy:0.36},
+ max:  {name:"Coach Max",   skin:"#D29B6E",hair:"#4A2C17",style:"short", shirt:"#FF5A8A",glasses:0,room:"#FFE9F0",decor:"math",  voice:"rounded",pitch:1.05,fx:0.5,fy:0.26}
+};
+const keyOf=t=>Object.keys(TEACH).find(k=>TEACH[k]===t);
+const EYE={leo:"#4a2e1c",byte:"#3a2414",luna:"#3f7fbf",penny:"#3a2414",fizz:"#5b7f9e",max:"#6a4320"};
+let UID=0;
+function decor(t){
+ const d=t.decor,wall=shade(t.room,-10);
+ let L="",R="";
+ if(d==="space"){
+  L=`<circle cx="118" cy="128" r="86" fill="#0b0f2e" stroke="#9db8ff" stroke-width="10"/>`+[[80,90],[140,70],[160,150],[95,170],[120,120],[60,135],[175,105]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?2:3.2}" fill="#fff"/>`).join("")+`<circle cx="140" cy="155" r="16" fill="#f7a522"/><ellipse cx="140" cy="155" rx="28" ry="6" fill="none" stroke="#ffd98a" stroke-width="3"/>`;
+  R=`<rect x="478" y="46" width="112" height="140" rx="6" fill="#11163d" stroke="#9db8ff" stroke-width="5"/><circle cx="534" cy="104" r="26" fill="#3b9bff"/><path d="M512 104a22 10 0 0 0 44 0" fill="#6fd08c"/><path d="M520 200l14-32 14 32z" fill="#dce6ff"/>`;
+ }else{
+  L=`<rect x="36" y="34" width="156" height="206" rx="8" fill="#fff" stroke="${wall}" stroke-width="8"/>`+Array.from({length:12},(_,i)=>`<line x1="44" x2="184" y1="${48+i*16}" y2="${48+i*16}" stroke="#0001" stroke-width="5"/>`).join("");
+  const shelf=`<rect x="456" y="206" width="184" height="10" rx="3" fill="${shade(t.room,-28)}"/>`;
+  if(d==="window")R=shelf+`<rect x="470" y="150" width="14" height="56" fill="#e0364f"/><rect x="486" y="160" width="12" height="46" fill="#3b9bff"/><rect x="500" y="146" width="16" height="60" fill="#f7a522"/><rect x="560" y="166" width="32" height="40" rx="5" fill="#c98b5a"/>`+[[-30,0],[0,-8],[30,0],[-14,-14],[16,-16]].map(([r,dy])=>`<ellipse cx="576" cy="${140+dy}" rx="9" ry="26" fill="#5e9e6e" transform="rotate(${r} 576 166)"/>`).join("")+`<rect x="480" y="54" width="96" height="72" rx="4" fill="#fff" stroke="${shade(t.room,-30)}" stroke-width="6"/><path d="M490 116l22-30 18 20 14-12 22 22z" fill="${t.shirt}"/>`;
+  if(d==="code")R=`<rect x="462" y="56" width="170" height="118" rx="10" fill="#1d2433"/>`+[["#ff7a90",40],["#7fd1ff",70],["#ffd166",54],["#9ef0a8",86],["#7fd1ff",46],["#ff7a90",62]].map(([c,w],i)=>`<rect x="${476+(i%3)*10}" y="${70+i*15}" width="${w}" height="7" rx="3" fill="${c}"/>`).join("")+`<rect x="532" y="174" width="30" height="22" fill="#1d2433"/>`+shelf;
+  if(d==="money")R=shelf+`<ellipse cx="540" cy="178" rx="40" ry="28" fill="#ff9cc8"/><circle cx="576" cy="170" r="12" fill="#ff9cc8"/><path d="M520 152l8-12 8 12z" fill="#ff9cc8"/><rect x="530" y="152" width="20" height="4" rx="2" fill="#c2577f"/><circle cx="584" cy="168" r="2.5" fill="#7a2e4f"/>`+[0,1,2].map(i=>`<ellipse cx="606" cy="${200-i*7}" rx="14" ry="5" fill="#f7c948" stroke="#c99a1d" stroke-width="2"/>`).join("")+`<rect x="476" y="56" width="110" height="80" rx="6" fill="#fff" stroke="${shade(t.room,-30)}" stroke-width="6"/><path d="M490 122l22-18 18 10 24-26 20 14" fill="none" stroke="#1fae66" stroke-width="6" stroke-linecap="round"/>`;
+  if(d==="lab")R=shelf+[["#3b9bff",478],["#ff5a8a",524],["#3dd68c",570]].map(([c,x])=>`<path d="M${x} 140h22v18l14 40a6 6 0 0 1-6 8h-38a6 6 0 0 1-6-8l14-40z" fill="#ffffffcc" stroke="#9aa" stroke-width="3"/><path d="M${x-6} 186h34l6 14a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6z" fill="${c}"/>`).join("")+`<circle cx="530" cy="90" r="34" fill="none" stroke="${shade(t.room,-32)}" stroke-width="5"/><circle cx="530" cy="90" r="8" fill="${shade(t.room,-32)}"/><ellipse cx="530" cy="90" rx="34" ry="12" fill="none" stroke="${shade(t.room,-32)}" stroke-width="4" transform="rotate(60 530 90)"/>`;
+  if(d==="math")R=`<rect x="458" y="48" width="176" height="130" rx="8" fill="#2f3b36" stroke="#a87a4f" stroke-width="8"/><text x="476" y="90" fill="#fff" font-size="26" font-family="Baloo 2,sans-serif" font-weight="800">7 × 10</text><text x="476" y="130" fill="#ffd166" font-size="26" font-family="Baloo 2,sans-serif" font-weight="800">= 70</text><text x="476" y="166" fill="#9fe" font-size="20" font-family="Baloo 2,sans-serif">3+7=10</text>`+shelf;
+ }
+ return L+R;
+}
+const HAIRFIX=`transform="translate(320 150) scale(.918 .877) translate(-320 -170)"`;
+function hairBack(t){return t.style==="long"?`<g ${HAIRFIX}><path d="M250 165C244 92 396 92 390 165L402 312C360 326 280 326 238 312Z" fill="${t.hair}"/></g>`:""}
+function hairFront(t,u){
+ const h=`url(#h${u})`;let s="";
+ if(t.style==="short")s=`<path d="M257 168C250 104 296 84 328 88C368 92 394 120 384 168C378 140 356 118 326 122C306 106 274 128 257 168Z" fill="${h}"/>`;
+ if(t.style==="bun")s=`<circle cx="320" cy="86" r="26" fill="${h}"/><path d="M258 164C254 106 290 92 320 92C352 92 388 108 382 164C372 128 350 114 320 116C290 118 266 132 258 164Z" fill="${h}"/>`;
+ if(t.style==="long")s=`<path d="M256 170C252 106 290 90 320 90C352 90 390 106 384 170C374 134 344 116 318 120C300 132 276 140 256 170Z" fill="${h}"/>`;
+ if(t.style==="spiky")s=`<path d="M256 162L258 112L280 128L290 90L310 118L326 82L340 116L360 92L364 124L386 108L384 162C370 134 346 124 320 124C294 124 270 136 256 162Z" fill="${h}"/>`;
+ if(t.style==="curly"){for(let a=192;a<=348;a+=13){const r=a*Math.PI/180;s+=`<circle cx="${(320+60*Math.cos(r)).toFixed(1)}" cy="${(166+74*Math.sin(r)).toFixed(1)}" r="21" fill="${h}"/>`}s+=`<path d="M262 150C266 112 300 100 320 100C346 100 374 112 378 150C364 130 340 122 320 122C298 122 276 130 262 150Z" fill="${h}"/>`}
+ return`<g ${HAIRFIX}>${s}<path d="M296 104Q322 96 350 108" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M286 120Q306 104 330 106M330 104Q356 104 372 124M300 112Q318 100 342 102" stroke="${shade(t.hair,-18)}" stroke-width="1.6" fill="none" opacity=".55"/></g>`;
+}
+function handSVG(sk,ln){
+ const st=`fill="${sk}" stroke="${ln}" stroke-width="1.5"`;
+ return`<g class="h-open">${[-7.5,-2.5,2.5,7.5].map((x,i)=>`<ellipse cx="${x}" cy="${21+[2,0,0,2][i]}" rx="3.7" ry="${[7.5,9,9,7.5][i]}" transform="rotate(${x*1.4} ${x} 14)" ${st}/>`).join("")}<ellipse cx="11.5" cy="8" rx="4" ry="8.5" transform="rotate(-38 11.5 8)" ${st}/><ellipse cx="0" cy="11" rx="11.5" ry="10.5" ${st}/><ellipse cx="0" cy="11.5" rx="10" ry="9.5" fill="${sk}"/><path d="M-6 16q6 3 12 0" stroke="${ln}" stroke-width="1" fill="none" opacity=".6"/></g>
+<g class="h-point" style="display:none"><ellipse cx="0" cy="28" rx="3.9" ry="12" ${st}/><circle cx="0" cy="11" r="11" ${st}/><path d="M-6 17q6 3 12 0" stroke="${ln}" stroke-width="1.4" fill="none"/></g>
+<g class="h-thumb" style="display:none"><ellipse cx="-14" cy="9" rx="10.5" ry="4.4" ${st}/><circle cx="0" cy="11" r="11" ${st}/><path d="M-6 7h12M-6 12h12M-6 17h12" stroke="${ln}" stroke-width="1.2"/></g>`;
+}
+function armSVG(t,side){
+ const sl=t.coat?"#f7f8fa":t.shirt,sk=t.skin,ln=shade(sk,-24),p=POSES.rest[side];
+ return`<g transform="translate(${side==="L"?252:388} 274)${side==="R"?" scale(-1 1)":""}"><g class="ua" data-s="${side}" style="transform:rotate(${p[0]}deg)">
+<rect x="-13.5" y="-8" width="27" height="74" rx="13.5" fill="${sl}" stroke="${shade(sl,-12)}" stroke-width="1"/>
+<g class="fa" style="transform:translate(0px,62px) rotate(${p[1]}deg)"><rect x="-12" y="-6" width="24" height="62" rx="12" fill="${shade(sl,-5)}" stroke="${shade(sl,-14)}" stroke-width="1"/><rect x="-12.5" y="44" width="25" height="9" rx="4.5" fill="${shade(sl,8)}"/>
+<g class="hw" style="transform:translate(0px,53px) rotate(${p[3]}deg)">${handSVG(sk,ln)}</g></g></g></g>`;
+}
+const POSES={
+ rest:{L:[12,-78,"open",-8],R:[12,-78,"open",-8]},
+ exL:{L:[18,-165,"open",0],R:[12,-78,"open",-8]},
+ exR:{L:[12,-78,"open",-8],R:[18,-165,"open",0]},
+ exB:{L:[22,-158,"open",-10],R:[16,-168,"open",8]},
+ oneR:{L:[12,-78,"open",-8],R:[20,-170,"point",-10]},
+ exL2:{L:[30,-150,"open",18],R:[14,-90,"open",-8]},
+ wave:{L:[12,-78,"open",-8],R:[100,72,"open",0]},
+ point:{L:[95,-10,"point",0],R:[12,-78,"open",-8]},
+ pointUp:{L:[150,10,"point",0],R:[12,-78,"open",-8]},
+ thumb:{L:[12,-78,"open",-8],R:[30,-150,"thumb",-150]},
+ shrug:{L:[20,100,"open",10],R:[20,100,"open",10]},
+ cheer:{L:[150,15,"open",0],R:[150,15,"open",0]}
+};
+function setPose(svg,name){
+ if(!svg)return;const P=POSES[name]||POSES.rest;
+ svg.querySelectorAll(".ua").forEach(ua=>{const [s,e,h,w]=P[ua.dataset.s];
+  ua.style.transform=`rotate(${s}deg)`;ua.querySelector(".fa").style.transform=`translate(0px,62px) rotate(${e}deg)`;
+  const hw=ua.querySelector(".hw");hw.style.transform=`translate(0px,53px) rotate(${w}deg)`;
+  ["open","point","thumb"].forEach(k=>hw.querySelector(".h-"+k).style.display=k===h?"":"none")});
+ svg.dataset.pose=name;
+}
+function avatar(t,mode){
+ const u="a"+(++UID),k=keyOf(t),vb=mode==="head"?"230 22 180 180":"0 0 640 360",sk=t.skin,dk=shade(sk,-14),ln=shade(sk,-26);
+ const body=t.coat
+  ?`<path d="M196 362L202 312C208 282 248 262 320 260C392 262 432 282 438 312L444 362Z" fill="#f7f8fa" stroke="#dfe3e8" stroke-width="1.5"/><path d="M298 262L320 324L342 262Z" fill="#3b9bff"/><path d="M298 262L284 300L314 326ZM342 262L356 300L326 326Z" fill="#e3e7ec"/><rect x="368" y="300" width="30" height="7" rx="3" fill="#ff5a8a"/>`
+  :`<path d="M196 362L202 312C208 282 248 262 320 260C392 262 432 282 438 312L444 362Z" fill="url(#s${u})"/><path d="M292 258L320 292L300 306ZM348 258L320 292L340 306Z" fill="${shade(t.shirt,14)}"/><line x1="320" y1="296" x2="320" y2="362" stroke="${shade(t.shirt,-14)}" stroke-width="2.5"/><circle cx="320" cy="316" r="3.2" fill="${shade(t.shirt,-22)}"/><circle cx="320" cy="340" r="3.2" fill="${shade(t.shirt,-22)}"/><path d="M250 300q10 20 4 50M392 300q-10 22-2 52M282 320q8 14 4 32" stroke="${shade(t.shirt,-12)}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>`;
+ const glasses=t.glasses?`<g fill="#ffffff1f" stroke="#2b2b2b" stroke-width="3.6"><rect x="279" y="134" width="38" height="29" rx="12"/><rect x="323" y="134" width="38" height="29" rx="12"/></g><path d="M317 146h6M279 144l-14-4M361 144l14-4" stroke="#2b2b2b" stroke-width="3.6" stroke-linecap="round"/>`:"";
+ const eye=(cx)=>`<ellipse cx="${cx}" cy="149" rx="9" ry="10" fill="#fbf8f4"/><path d="M${cx-9} 151Q${cx} 159 ${cx+9} 151" stroke="${shade(sk,-10)}" stroke-width="1.2" fill="none" opacity=".6"/><g class="pu"><circle cx="${cx}" cy="150" r="6.4" fill="url(#i${u})"/><circle cx="${cx}" cy="150" r="6.4" fill="none" stroke="${shade(EYE[k]||"#3a2414",-20)}" stroke-width="1"/><circle cx="${cx}" cy="150" r="3.2" fill="#140d0a"/><circle cx="${cx+2.2}" cy="147.5" r="2" fill="#fff"/></g><path d="M${cx-10} 145Q${cx} 136 ${cx+10} 145" stroke="#2a1a14" stroke-width="${t.lash?3.2:2.4}" fill="none" stroke-linecap="round"/><path d="M${cx-10} 140Q${cx} 131 ${cx+10} 140" stroke="${shade(sk,-16)}" stroke-width="1.4" fill="none" opacity=".55"/>${t.lash?`<path d="M${cx+8} 143l4-3M${cx+5} 140.5l3-4" stroke="#2a1a14" stroke-width="1.6" stroke-linecap="round"/>`:""}`;
+ return`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" class="avs" data-k="${k}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t.name}">
+<defs><linearGradient id="w${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.room}"/><stop offset="1" stop-color="${shade(t.room,-12)}"/></linearGradient>
+<radialGradient id="f${u}" cx=".44" cy=".36" r=".75"><stop offset="0" stop-color="${shade(sk,7)}"/><stop offset=".7" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk,-7)}"/></radialGradient>
+<radialGradient id="i${u}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${shade(EYE[k]||"#3a2414",14)}"/><stop offset="1" stop-color="${EYE[k]||"#3a2414"}"/></radialGradient>
+<radialGradient id="k${u}" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="h${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(t.hair,12)}"/><stop offset="1" stop-color="${t.hair}"/></linearGradient>
+<linearGradient id="s${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(t.shirt,-8)}"/><stop offset=".45" stop-color="${shade(t.shirt,4)}"/><stop offset="1" stop-color="${shade(t.shirt,-10)}"/></linearGradient>
+<radialGradient id="v${u}" cx=".5" cy=".46" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>
+<filter id="b${u}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${mode==="head"?1:2.6}"/></filter></defs>
+<rect width="640" height="360" fill="url(#w${u})"/><g filter="url(#b${u})">${decor(t)}</g>
+<ellipse cx="320" cy="200" rx="210" ry="150" fill="#fff" opacity=".13"/>
+<g transform="translate(320 340) scale(1.2) translate(-320 -340)"><g class="bd">${hairBack(t)}${body}<rect x="302" y="196" width="36" height="72" rx="16" fill="${dk}"/><ellipse cx="320" cy="214" rx="22" ry="8" fill="${shade(sk,-22)}" opacity=".35"/>
+<g class="hed"><ellipse cx="264" cy="156" rx="10" ry="14" fill="${sk}"/><ellipse cx="376" cy="156" rx="10" ry="14" fill="${sk}"/><ellipse cx="265" cy="157" rx="5" ry="8" fill="${dk}" opacity=".5"/><ellipse cx="375" cy="157" rx="5" ry="8" fill="${dk}" opacity=".5"/>
+<ellipse cx="320" cy="150" rx="56" ry="64" fill="url(#f${u})"/><path d="M276 180Q296 214 320 214Q344 214 364 180Q352 208 320 210Q290 208 276 180Z" fill="${shade(sk,-9)}" opacity=".45"/><path d="M366 120Q378 150 368 186Q374 150 362 122Z" fill="${shade(sk,-10)}" opacity=".5"/>${hairFront(t,u)}
+<path class="brw" d="M286 128Q298 120 311 126M329 126Q342 120 354 128" stroke="${shade(t.hair,-12)}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+<g class="eye">${eye(298)}${eye(342)}</g>${glasses}
+<path d="M318 156Q312 172 321 174Q326 175 328 172" stroke="${ln}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="314" cy="173" rx="2.4" ry="1.5" fill="${ln}" opacity=".55"/><ellipse cx="327" cy="173" rx="2.4" ry="1.5" fill="${ln}" opacity=".55"/><path d="M311 165Q309 172 314 175" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/>
+<ellipse cx="285" cy="176" rx="11" ry="6" fill="#ff6f6f" opacity=".22"/><ellipse cx="355" cy="176" rx="11" ry="6" fill="#ff6f6f" opacity=".22"/>
+<g class="mc"><path d="M305 189Q320 203 335 189Q320 196 305 189Z" fill="${t.lash?"#c4586a":shade(sk,-22)}" opacity=".9"/><path d="M303 188Q320 199 337 188" stroke="#7a3b2e" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M301 186l3 2M339 186l-3 2" stroke="${ln}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></g>
+<g class="mo" opacity="0"><ellipse class="mli" cx="320" cy="192" rx="14" ry="9" fill="${t.lash?"#c4586a":shade(sk,-22)}"/><ellipse class="mi" cx="320" cy="192" rx="12" ry="7" fill="#5e2620"/><ellipse class="mtg" cx="320" cy="196" rx="7" ry="3" fill="#e46a6a"/><ellipse class="mt" cx="320" cy="188" rx="8" ry="2.6" fill="#fff"/></g></g></g>
+<rect x="0" y="336" width="640" height="24" fill="${t.desk||"#b9835a"}"/><rect x="0" y="336" width="640" height="4" fill="${shade(t.desk||"#b9835a",12)}"/>
+<rect x="528" y="304" width="28" height="32" rx="5" fill="${shade(t.shirt,8)}"/><path d="M556 312q12 0 12 9t-12 9" stroke="${shade(t.shirt,8)}" stroke-width="5" fill="none"/><path d="M84 336l14-8h70l-10 8z" fill="#fff" opacity=".9"/>
+${mode==="head"?"":armSVG(t,"L")+armSVG(t,"R")}
+</g>
+<rect width="640" height="360" fill="url(#k${u})"/>${mode==="head"?"":`<rect width="640" height="360" fill="url(#v${u})"/>`}</svg>`;
+}
+function head(t){return avatar(t,"head").replace('class="avs"','class="avs hs"')}
+function video(t){return avatar(t,"video")}
+
+/* ── content ──────────────────────────────────────────── */
+const Ls=(h,...b)=>({k:"list",h,b}), Cs=(h,c)=>({k:"cards",h,c}), Bs=(h,x,s="")=>({k:"big",h,x,s}), V=k=>({k});
+const Q=(q,o,why)=>({q,o,why});   // first option is the right one; options are shuffled on screen
+const CLASSES=[
+{id:"ai",name:"AI Class",t:"leo",color:"#6D3BE8",blurb:"What AI is, how it learns, and how to use it smart and safe.",stages:[
+ {t:"What is AI?",sub:"A computer program that learns patterns",lines:[
+  ["Hi {name}! I'm Mr. Leo, your AI teacher. Today's big question: what is AI?",null],
+  ["AI means artificial intelligence. It's a computer program that learns patterns from lots of examples, so it can make good guesses.",Ls("AI = a pattern learner","Artificial means made by people","Intelligence means able to learn and solve problems","AI learns from lots of examples")],
+  ["You already meet AI! It picks videos to show you, turns your voice into text, and unlocks some phones with a face.",Cs("AI around you",[["Videos","picks what to show next"],["Voice helpers","turn talk into text"],["Face unlock","matches your face"],["Maps","guess the fastest road"]])],
+  ["But AI isn't alive like you or a pet. It's a program running on computers, following patterns it learned.",Bs("Is AI alive?","No","It's a program running on computers")],
+  ["Now it's your turn. Get 2 out of 3 right and Stage 2 unlocks!",null]],
+  quiz:[Q("What does AI learn from?",["Lots of examples","Magic spells","Eating snacks"],"AI looks at many examples and finds patterns."),
+        Q("Which one uses AI?",["A phone that unlocks with your face","A wooden chair","A paper book"],"Face unlock matches your face using AI."),
+        Q("Is AI alive like a pet?",["No, it's a computer program","Yes, it breathes","Only at night"],"AI is a program. It isn't alive.")]},
+ {t:"How AI learns",sub:"Training data, labels, practice",lines:[
+  ["Welcome back, {name}! Today you'll see how AI learns. It's a bit like how you learned to spot a cat.",null],
+  ["First, people collect examples. Each one gets a label, like cat or dog. Together, this is called training data.",Cs("Training data",[["Photo 1","label: cat"],["Photo 2","label: dog"],["Photo 3","label: cat"],["Photo 4","label: dog"]])],
+  ["Then the AI practises. It makes a guess, checks the label, and fixes its mistake. Again and again, thousands of times.",Ls("How training works","Look at an example","Make a guess","Check the label","Fix the mistake, then repeat")],
+  ["More examples, and more different examples, make a smarter AI. If it only ever saw orange cats, it might miss a black cat!",Bs("The big rule","More + different examples = better AI")],
+  ["Quiz time! Two right answers unlock Stage 3.",null]],
+  quiz:[Q("What is training data?",["Examples with labels","A train timetable","A video game level"],"Training data is examples, each with a label."),
+        Q("An AI only ever saw orange cats. What might go wrong?",["It may not spot a black cat","It will learn to fly","Nothing can go wrong"],"It needs different examples to learn well."),
+        Q("How does an AI get better while training?",["It guesses, checks, and fixes mistakes","It sleeps more","It eats batteries"],"Guess, check, fix, repeat. That's training.")]},
+ {t:"Using AI wisely",sub:"Check it, keep things private, keep thinking",lines:[
+  ["Hi {name}! Last AI stage. Today: how to use AI smart and safe.",null],
+  ["Rule one: AI can be wrong. It can sound very sure and still make a mistake. So check important facts with a book, a teacher, or a grown-up.",Ls("Rule 1: Check it","AI can make mistakes","It can sound sure and still be wrong","Check with a book, teacher or grown-up")],
+  ["Rule two: keep private things private. Never tell an AI your home address, your school's name, or a password.",Ls("Rule 2: Keep it private","No home address","No school name","No passwords")],
+  ["Rule three: AI is a helper, not a replacement for your brain. Use it to learn, then do the thinking yourself.",Bs("Rule 3","AI helps. You think.")],
+  ["Pass this quiz and you finish the whole AI class!",null]],
+  quiz:[Q("An AI gives you a fact for homework. What should you do?",["Check it in a book or with a teacher","Copy it without checking","Throw your homework away"],"AI can be wrong, so check important facts."),
+        Q("Which one is OK to tell an AI?",["Your favourite animal","Your home address","Your password"],"Keep addresses and passwords private."),
+        Q("What's the best way to use AI?",["As a helper while you still think","To do all your thinking","Never ask it anything"],"AI helps. You think.")]}
+]},
+{id:"code",name:"Coding Class",t:"byte",color:"#0FA3B1",blurb:"Give a robot instructions, use loops, and make choices with if-then.",stages:[
+ {t:"Code is instructions",sub:"Order matters",lines:[
+  ["Hey {name}! I'm Ms. Byte. Let's code! Code is a list of instructions that a computer follows exactly.",null],
+  ["A computer does exactly what you say, in order. Like a recipe: crack the egg, then cook it. Swap the steps, and breakfast goes wrong!",Cs("Order matters",[["1","Crack the egg"],["2","Pour it in the pan"],["3","Cook it"],["Oops!","Cook first? No egg!"]])],
+  ["Steps in order that solve a problem have a special name: an algorithm.",Bs("New word","Algorithm","Steps, in order, that solve a problem")],
+  ["Watch this robot. To reach the star, we tell it: right, right, up, up. Go robot!",V("demo")],
+  ["Now you code! Tap the arrows to build a program, then press Run. Reach the star to unlock Stage 2.",null]],
+  game:{size:5,start:[0,4],star:[3,1],rocks:[[1,3],[2,4],[1,1],[2,1]],loops:false}},
+ {t:"Loops",sub:"Repeat without rewriting",lines:[
+  ["Welcome back, {name}! Today: loops. A loop repeats steps, so you don't have to write them again and again.",null],
+  ["Instead of right, right, right, right, we write: right, repeat 4 times. Shorter, and easier to read!",Bs("A loop","→ → → →  =  → ×4")],
+  ["Loops are everywhere. A clock ticks over and over. A song repeats its chorus. A game checks your buttons again and again.",Cs("Loops everywhere",[["Clock","tick, repeat"],["Songs","chorus, repeat"],["Games","check buttons, repeat"],["Brushing","up, down, repeat"]])],
+  ["In this level, tap the number on a block to make it repeat. Reach the star using 3 blocks or fewer to unlock Stage 3!",null]],
+  game:{size:5,start:[0,4],star:[4,0],rocks:[[3,4],[0,1],[1,1],[3,2],[4,2]],loops:true,maxBlocks:3}},
+ {t:"If-then",sub:"Code that makes choices",lines:[
+  ["Hi {name}! Final coding stage. Today: if-then. Code can make decisions!",null],
+  ["If it is raining, then take an umbrella. The computer checks a condition. If it's true, it does the action.",Bs("If … then …","IF raining → umbrella")],
+  ["Games use this all the time. If you touch a coin, add 1 point. If your lives reach zero, game over.",Ls("Inside a game","IF touch coin → score + 1","IF lives = 0 → game over","IF jump key pressed → jump")],
+  ["Add else for the other choice. If it's sunny, wear a hat. Else, wear a jacket.",Bs("IF … ELSE","IF sunny → hat\nELSE → jacket")],
+  ["Get 2 out of 3 to finish coding class!",null]],
+  quiz:[Q("Code: IF score = 10 THEN say \"You win!\". Your score is 10. What happens?",["It says \"You win!\"","Nothing happens","The game turns off"],"The condition is true, so the action runs."),
+        Q("IF raining THEN umbrella ELSE sunglasses. It's sunny. What do you take?",["Sunglasses","An umbrella","Both"],"It's not raining, so the ELSE part runs."),
+        Q("What does a computer check in an IF?",["A condition that is true or false","Only the weather","Your shoes"],"An IF checks whether a condition is true.")]}
+]},
+{id:"space",name:"Space Class",t:"luna",color:"#2A2E6E",blurb:"Fly past the planets, learn the Moon's shapes, and launch a rocket.",stages:[
+ {t:"Our solar system",sub:"The Sun and 8 planets",lines:[
+  ["Hello {name}! I'm Captain Luna. Buckle up, we're flying through our solar system!",null],
+  ["In the middle is the Sun. It's a star: a giant ball of hot, glowing gas.",Bs("The Sun","A star","A huge ball of hot, glowing gas")],
+  ["Eight planets travel around the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",V("planets")],
+  ["Jupiter is the biggest planet. Mercury is the smallest, and the closest to the Sun. Earth is number three.",Cs("Record breakers",[["Biggest","Jupiter"],["Smallest","Mercury"],["Closest to the Sun","Mercury"],["Our home","Earth, number 3"]])],
+  ["Quiz time! Get 2 out of 3 and Stage 2 opens.",null]],
+  quiz:[Q("How many planets travel around the Sun?",["8","3","12"],"Mercury to Neptune: 8 planets."),
+        Q("What is the Sun?",["A star","A planet","A moon"],"The Sun is a star, a ball of hot glowing gas."),
+        Q("Which planet is the biggest?",["Jupiter","Mercury","Mars"],"Jupiter is the biggest planet.")]},
+ {t:"Moon phases",sub:"Why the Moon changes shape",lines:[
+  ["Hi {name}! Have you noticed the Moon changes shape? Let's find out why.",null],
+  ["The Moon doesn't make its own light. It shines because sunlight bounces off it.",Bs("Moonlight","Reflected sunlight")],
+  ["As the Moon travels around Earth, we see different amounts of its sunny side. These shapes are called phases.",V("moon")],
+  ["From one new moon to the next takes about a month: around 29 and a half days.",Bs("One full cycle","≈ 29.5 days","about one month")],
+  ["Two out of three unlocks Stage 3!",null]],
+  quiz:[Q("Why does the Moon shine?",["It reflects sunlight","It has lamps inside","It's on fire"],"Moonlight is sunlight bouncing off the Moon."),
+        Q("What are the Moon's changing shapes called?",["Phases","Planets","Seasons"],"The shapes are called phases."),
+        Q("About how long is one full cycle of phases?",["About a month","About a day","About a year"],"About 29 and a half days.")]},
+ {t:"Rockets and gravity",sub:"Push down, go up",lines:[
+  ["Hey {name}, last space stage! Let's launch a rocket.",null],
+  ["Gravity is a pull. Earth's gravity pulls everything toward it. That's why a ball falls down.",Bs("Gravity","A pull toward Earth")],
+  ["A rocket pushes hot gas down, hard. And the gas pushes the rocket up. Push down, go up!",Ls("How a rocket flies","It burns fuel","Hot gas rushes down","That push sends the rocket up")],
+  ["On the Moon, gravity is weaker: about one sixth of Earth's. Astronauts there can bounce and jump much higher!",Bs("Moon gravity","≈ 1/6 of Earth's","So you can jump much higher")],
+  ["Pass this quiz to finish Space class!",null]],
+  quiz:[Q("What is gravity?",["A pull","A push from the wind","A kind of rocket"],"Gravity pulls things toward each other."),
+        Q("A rocket pushes gas down. Which way does the rocket go?",["Up","Down","It stays still"],"Push down, go up!"),
+        Q("Gravity on the Moon is…",["Weaker than on Earth","Stronger than on Earth","Exactly the same"],"Moon gravity is about one sixth of Earth's.")]}
+]},
+{id:"money",name:"Money Class",t:"penny",color:"#E08A00",blurb:"Needs and wants, saving up, and a simple plan for your money.",stages:[
+ {t:"Needs and wants",sub:"What you must have vs. nice to have",lines:[
+  ["Hi {name}! I'm Ms. Penny. Let's get money smart!",null],
+  ["A need is something you must have to live and stay safe: food, water, a home, and clothes.",Cs("Needs",[["Food","to grow"],["Water","to live"],["Home","to stay safe"],["Clothes","to stay warm"]])],
+  ["A want is nice to have, but you can live without it: toys, sweets, a new game.",Cs("Wants",[["Toys","fun"],["Sweets","yummy"],["Games","exciting"],["Fancy shoes","cool"]])],
+  ["Smart rule: pay for needs first, then wants.",Bs("Smart rule","Needs first,\nwants second")],
+  ["Quiz! Two right answers open Stage 2.",null]],
+  quiz:[Q("Which one is a need?",["Water","A toy car","Candy"],"You need water to live."),
+        Q("Which one is a want?",["A new video game","Food","A safe home"],"A game is fun, but you can live without it."),
+        Q("What should you pay for first?",["Needs","Wants","Neither"],"Needs first, wants second.")]},
+ {t:"Saving up",sub:"Little by little adds up",lines:[
+  ["Welcome back, {name}! Today: saving. That means keeping money for later.",null],
+  ["Say a toy costs 20 dollars, and you save 5 dollars every week. How many weeks will it take?",V("jar")],
+  ["5, 10, 15, 20. Four weeks! Saving a little each time adds up.",Bs("Count it","5 + 5 + 5 + 5 = 20","4 weeks of saving")],
+  ["A bank keeps money safe. Many savings accounts even pay you a little extra. That's called interest.",Bs("Interest","Extra money a bank pays you for saving")],
+  ["Your turn! Two right answers unlock Stage 3.",null]],
+  quiz:[Q("You save 2 dollars a week. How much after 5 weeks?",["10 dollars","7 dollars","25 dollars"],"2 + 2 + 2 + 2 + 2 = 10."),
+        Q("A book costs 12 dollars. You save 3 dollars a week. How many weeks?",["4","3","36"],"3, 6, 9, 12. Four weeks."),
+        Q("What is interest?",["Extra money a bank pays for saving","A kind of coin","A shop sale"],"Interest is extra money for saving.")]},
+ {t:"Spend, save, share",sub:"Your first budget",lines:[
+  ["Hi {name}! Last money stage: a plan for your money. It's called a budget.",null],
+  ["A budget gives every dollar a job. A simple plan: spend some, save some, share some.",Cs("Three jobs",[["Spend","things you want now"],["Save","goals for later"],["Share","help others"]])],
+  ["Got 10 dollars? Try 5 to spend, 3 to save, and 2 to share. 5 plus 3 plus 2 makes 10.",Bs("Split 10 dollars","5 + 3 + 2 = 10")],
+  ["A good budget never plans to use more money than you have.",Bs("Budget rule","Plan ≤ money you have")],
+  ["Pass this quiz to finish Money class!",null]],
+  quiz:[Q("What is a budget?",["A plan for your money","A piggy bank","A shop"],"A budget gives every dollar a job."),
+        Q("You have 10 dollars. You spend 6 and save 3. How much is left to share?",["1 dollar","3 dollars","0 dollars"],"10 − 6 − 3 = 1."),
+        Q("You have 8 dollars. Which plan works?",["Spend 4, save 3, share 1","Spend 6, save 4, share 2","Spend 9, save 0, share 0"],"4 + 3 + 1 = 8. The others need more than 8.")]}
+]},
+{id:"sci",name:"Science Lab",t:"fizz",color:"#E8572A",blurb:"Solids, liquids and gases, how plants eat, and magnets.",stages:[
+ {t:"Solid, liquid, gas",sub:"Tiny particles on the move",lines:[
+  ["Hello {name}! Dr. Fizz here. Goggles on, let's do science!",null],
+  ["Everything is made of tiny bits called particles. How they move decides if something is a solid, a liquid, or a gas.",V("states")],
+  ["Solid: packed tight, keeps its shape, like ice. Liquid: slides around and takes the shape of its cup, like water. Gas: zooms apart and spreads out, like steam.",Ls("Three states","Solid keeps its shape","Liquid takes the shape of its container","Gas spreads out to fill space")],
+  ["Heat can change one into another. Ice melts into water. Water boils into steam.",Bs("Add heat","Ice → Water → Steam")],
+  ["Experiment time! Get 2 of 3 to unlock Stage 2.",null]],
+  quiz:[Q("Which one is a solid?",["An ice cube","Juice","Steam"],"Ice keeps its shape, so it's a solid."),
+        Q("A liquid takes the shape of…",["Its container","A star","Nothing at all"],"Pour water in a cup and it takes the cup's shape."),
+        Q("What happens when ice gets warm?",["It melts into water","It turns into wood","It gets colder"],"Heat melts ice into water.")]},
+ {t:"How plants eat",sub:"Making food from sunlight",lines:[
+  ["Hi {name}! Plants make their own food. Let's see how.",null],
+  ["A plant needs sunlight, water, and air. Its roots also take in nutrients from the soil.",Cs("A plant needs",[["Sunlight","energy"],["Water","from the roots"],["Air","carbon dioxide"],["Soil","nutrients"]])],
+  ["Leaves use sunlight to turn water and carbon dioxide from the air into sugar for food. This is called photosynthesis.",Bs("New word","Photosynthesis","Making food from sunlight")],
+  ["And while they do it, plants give out oxygen, the gas we breathe. Thank you, plants!",Bs("Teamwork","Plants → oxygen → us")],
+  ["Two out of three unlocks Stage 3!",null]],
+  quiz:[Q("What do plants use to make their food?",["Sunlight","Moonlight","Music"],"Leaves catch sunlight to make food."),
+        Q("What is photosynthesis?",["How plants make food from sunlight","How plants sleep","How seeds fly"],"Photo means light. Plants make food with it."),
+        Q("Which gas do plants give out that we breathe?",["Oxygen","Smoke","Helium"],"Plants give out oxygen.")]},
+ {t:"Magnets",sub:"Invisible pushes and pulls",lines:[
+  ["Hey {name}! Today: magnets. Invisible pushes and pulls!",null],
+  ["Every magnet has two ends: a north pole and a south pole.",Bs("Two poles","N    S","north and south")],
+  ["Opposite poles attract: they pull together. The same poles repel: they push apart.",Cs("Pull or push?",[["N + S","pull together"],["N + N","push apart"],["S + S","push apart"]])],
+  ["Magnets pick up some metals, like iron, and steel paper clips. They don't pick up wood, plastic, or paper.",Ls("Will it stick?","Steel paper clip: yes","Iron nail: yes","Wood, plastic, paper: no")],
+  ["Pass this quiz to finish Science Lab!",null]],
+  quiz:[Q("What happens when a north pole meets a south pole?",["They pull together","They push apart","Nothing"],"Opposite poles attract."),
+        Q("Two north poles will…",["Push apart","Pull together","Melt"],"The same poles repel."),
+        Q("Which one will a magnet pick up?",["A steel paper clip","A wooden block","A paper cup"],"Magnets pick up iron and steel.")]}
+]},
+{id:"math",name:"Brain Tricks",t:"max",color:"#E63E74",blurb:"Math tricks that feel like magic: times 10, doubles, make 10.",stages:[
+ {t:"The times 10 trick",sub:"Add a zero",lines:[
+  ["Hi {name}! I'm Coach Max. Let's learn math tricks that feel like magic!",null],
+  ["To times a whole number by 10, just add a zero on the end. 7 times 10 is 70!",Bs("Trick","7 × 10 = 70")],
+  ["Why? Each digit moves one place to the left. 815 becomes 8150. The 8 grows from 800 to 8000!",Bs("Every digit moves left","815 × 10 = 8150")],
+  ["Try it in your head: 23 times 10. Yes, 230!",Bs("Your turn","23 × 10 = 230")],
+  ["Quiz time! 2 out of 3 unlocks Stage 2.",null]],
+  quiz:[Q("9 × 10 = ?",["90","19","900"],"Add a zero: 90."),
+        Q("45 × 10 = ?",["450","4510","55"],"Add a zero: 450."),
+        Q("When you times by 10, the digits move…",["One place left","One place right","Nowhere"],"Each digit moves one place left.")]},
+ {t:"Doubles and halves",sub:"Double, then double again",lines:[
+  ["Welcome back, {name}! Today: doubling and halving.",null],
+  ["Double means two lots of a number. Double 6 is 12. Double 25 is 50.",Bs("Double","6 + 6 = 12")],
+  ["Half means split into two equal parts. Half of 10 is 5. Half of 50 is 25.",Bs("Half","10 ÷ 2 = 5")],
+  ["Trick: to times by 4, double, then double again. 7 times 4: double 7 is 14, double 14 is 28!",Bs("× 4 trick","7 → 14 → 28","double, double again")],
+  ["Two out of three unlocks Stage 3!",null]],
+  quiz:[Q("Double 15 = ?",["30","25","150"],"15 + 15 = 30."),
+        Q("Half of 40 = ?",["20","10","80"],"40 ÷ 2 = 20."),
+        Q("8 × 4 with double-double = ?",["32","16","24"],"Double 8 is 16, double 16 is 32.")]},
+ {t:"Make 10",sub:"Number friends",lines:[
+  ["Hi {name}! Final brain stage: number friends that make 10.",null],
+  ["These pairs add up to 10: 1 and 9, 2 and 8, 3 and 7, 4 and 6, and 5 and 5.",Cs("Friends of 10",[["1 + 9","= 10"],["2 + 8","= 10"],["3 + 7","= 10"],["4 + 6","= 10"],["5 + 5","= 10"]])],
+  ["Use them to add fast. 8 plus 5: take 2 from the 5 to make 10, then add the 3 left over. 13!",Bs("Make a 10","8 + 5 = 10 + 3 = 13")],
+  ["Adding a long list? Find the tens first. 7 plus 4 plus 3: 7 and 3 make 10, plus 4 is 14.",Bs("Tens first","7 + 3 + 4 = 14")],
+  ["Pass this quiz to finish Brain Tricks!",null]],
+  quiz:[Q("Which number makes 10 with 6?",["4","5","6"],"6 + 4 = 10."),
+        Q("9 + 4 = ?",["13","12","14"],"9 + 1 makes 10, then 3 more: 13."),
+        Q("2 + 5 + 8 = ?",["15","14","16"],"2 + 8 makes 10, plus 5 is 15.")]}
+]}
+];
+
+/* ── state ────────────────────────────────────────────── */
+let S={name:"",prog:{},custom:[]};
+function save(){try{localStorage.setItem("ssClasses",JSON.stringify(S))}catch(e){}}
+function load(d){
+ let o=d&&d.S;
+ if(!o){try{o=JSON.parse(localStorage.getItem("ssClasses")||"null")}catch(e){}}
+ if(o&&typeof o==="object")S={name:String(o.name||""),prog:o.prog||{},custom:Array.isArray(o.custom)?o.custom:[]};
+}
+const kid=()=>S.name.trim()||"friend";
+const stars=(cid,i)=>(S.prog[cid]||[])[i]||0;
+const open=(cid,i)=>i===0||stars(cid,i-1)>0;
+const allClasses=()=>CLASSES.concat(S.custom);
+const findClass=id=>allClasses().find(c=>c.id===id);
+const starSVG=(on,sz=18)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?"#ffc53d":"#d8d2ea"}" stroke="${on?"#d99a00":"#bfb6dc"}" stroke-width="1.2"/></svg>`;
+const lockSVG=`<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.4"/></svg>`;
+
+/* ── hub ──────────────────────────────────────────────── */
+function renderHub(){
+ $("#kidName").value=S.name;
+ $("#grid").innerHTML=CLASSES.map(c=>{
+  const t=TEACH[c.t],done=c.stages.filter((_,i)=>stars(c.id,i)>0).length;
+  return`<button class="cc" data-c="${c.id}"><div class="hd" style="background:${c.color}"><h3>${c.name}</h3>${head(t)}</div>
+  <div class="bd"><div class="who">${t.name} <i>· AI teacher</i></div><p class="bl">${c.blurb}</p>
+  <div class="prog">${c.stages.map((_,i)=>`<span class="pip${stars(c.id,i)?" on":""}"></span>`).join("")}<span>${done} of ${c.stages.length} stages</span></div>
+  <span class="btn go" style="background:${c.color}">${done?"Continue":"Open class"}</span></div></button>`}).join("");
+ $("#cList").innerHTML=S.custom.map(c=>`<div class="cl">${head(TEACH[c.t])}<b>${esc(c.name)}<br><small style="color:var(--mut)">${stars(c.id,0)?"★ passed":"not passed yet"}</small></b><button class="btn" data-play="${esc(c.id)}">Call again</button></div>`).join("");
+}
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)showMap(b.dataset.c)});
+$("#nameForm").addEventListener("submit",e=>{e.preventDefault();S.name=$("#kidName").value.trim().slice(0,20);save();const b=e.submitter||$("#nameForm button");b.textContent="Saved!";setTimeout(()=>b.textContent="Save",1400)});
+$("#kidName").addEventListener("change",()=>{S.name=$("#kidName").value.trim().slice(0,20);save()});
+$("#pvPlay").addEventListener("click",()=>startCall("ai",0));
+$("#cList").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(b)startCall(b.dataset.play,0)});
+
+/* ── class map ────────────────────────────────────────── */
+let mapId=null;
+function showMap(cid){
+ mapId=cid;const c=findClass(cid),t=TEACH[c.t];
+ const m=$("#map");
+ m.innerHTML=`<div class="mh" style="background:${c.color}"><div class="wrap" style="flex-direction:column;align-items:start;gap:0">
+  <button class="back" id="mBack">← All classes</button>
+  <div style="display:flex;gap:16px;align-items:center">${head(t)}<div><h2>${esc(c.name)}</h2><div style="font-weight:800;opacity:.92">${t.name} · AI teacher</div></div></div></div></div>
+  <div class="wrap"><div class="steps">${c.stages.map((s,i)=>{const o=open(cid,i),st=stars(cid,i);
+   return`<div class="st${o?"":" lock"}"><div class="n" style="background:${c.color}">${o?i+1:lockSVG}</div>
+   <div class="tx"><h3>Stage ${i+1}: ${esc(s.t)}</h3><p>${o?esc(s.sub||""):"Pass Stage "+i+" to unlock"}</p><div class="stars">${[0,1,2].map(k=>starSVG(k<st)).join("")}</div></div>
+   <button class="btn" data-s="${i}" ${o?"":"disabled"} style="${o?"background:"+c.color:""}">${st?"Play again":"▶ Play"}</button></div>`}).join("")}</div>
+  <div class="rule">How to reach the next stage: ${c.stages.some(s=>s.game)?"answer 2 of 3 questions, or guide the robot to the star in coding levels.":"answer 2 of 3 questions right at the end of the call."} 3 right = 3 stars.</div><div style="height:40px"></div></div>`;
+ m.hidden=false;m.scrollTop=0;
+ $("#mBack").onclick=()=>{m.hidden=true;mapId=null;renderHub()};
+ m.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startCall(cid,+b.dataset.s));
+}
+
+/* ── sound ────────────────────────────────────────────── */
+let AC=null;
+function tone(f,d,type="sine",v=.12,when=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}}
+const sfx={ring:()=>{tone(523,.35,"sine",.08);tone(659,.35,"sine",.08,.38)},join:()=>{tone(523,.15);tone(784,.25,"sine",.12,.12)},ok:()=>{tone(784,.15,"triangle");tone(1047,.3,"triangle",.12,.12)},no:()=>tone(180,.3,"sawtooth",.06),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,"triangle",.12,i*.12)),step:()=>tone(440,.06,"square",.03),bump:()=>tone(120,.2,"square",.06)};
+
+/* ── voice ────────────────────────────────────────────── */
+let TTS=null;
+(async()=>{try{TTS=await window.claude?.use?.("tts");if(TTS)TTS.onState(({state})=>{if(curEngine==="tts")talking=state==="speaking"})}catch(e){TTS=null}})();
+let talking=false,curEngine=null,voiceOn=true,ccOn=true,curTeacher=null;
+let holdUntil=0,beatAt=0,idleAt=0,waveI=null,mouthAt=0;
+const BEATS=["exL","exR","exB","oneR","exL2","rest","exB"];
+function gesture(name,ms=1600){const svg=$("#tVid svg");if(!svg)return;clearInterval(waveI);setPose(svg,name);holdUntil=Date.now()+ms;
+ const pu=svg.querySelectorAll(".pu");pu.forEach(p=>p.style.transform=name==="point"?"translate(-3px,0)":name==="pointUp"?"translate(-2px,-2px)":"");
+ if(name==="wave"){let f=0;waveI=setInterval(()=>{const fa=svg.querySelector('.ua[data-s="R"] .fa');if(!fa||Date.now()>holdUntil){clearInterval(waveI);return}fa.style.transform=`translate(0px,62px) rotate(${(f++%2)?52:88}deg)`},280)}}
+setInterval(()=>{
+ const svg=$("#tVid svg");if(!svg)return;
+ const ok=talking&&!ctl?.paused,now=Date.now();
+ const mo=svg.querySelector(".mo"),mc=svg.querySelector(".mc");
+ if(ok){if(now>mouthAt){mouthAt=now+170+Math.random()*130;
+  if(Math.random()<.2){mo.setAttribute("opacity",0);mc.setAttribute("opacity",1)}
+  else{const V=[[9,4],[11,6],[13,8],[8,8],[11,5]][Math.random()*5|0],q=n=>svg.querySelector(n);
+   q(".mi").setAttribute("rx",V[0]);q(".mi").setAttribute("ry",V[1]);q(".mli").setAttribute("rx",V[0]+2.6);q(".mli").setAttribute("ry",V[1]+2.4);
+   q(".mt").setAttribute("rx",V[0]*.66);q(".mt").setAttribute("cy",192-V[1]*.62);q(".mtg").setAttribute("cy",192+V[1]*.45);q(".mtg").setAttribute("rx",V[0]*.55);
+   mo.setAttribute("opacity",1);mc.setAttribute("opacity",0)}}}
+ else{mo.setAttribute("opacity",0);mc.setAttribute("opacity",1)}
+ svg.classList.toggle("talk",ok);
+ if(now<holdUntil)return;
+ if(ok){idleAt=0;if(now>beatAt){let b;do b=BEATS[Math.random()*BEATS.length|0];while(b===svg.dataset.pose);setPose(svg,b);svg.querySelectorAll(".pu").forEach(p=>p.style.transform="");beatAt=now+1100+Math.random()*1300}}
+ else{if(!idleAt)idleAt=now+500;if(now>idleAt&&svg.dataset.pose!=="rest"&&svg.dataset.pose)setPose(svg,"rest")}
+},110);
+setInterval(()=>{const s=$("#pvFace svg");if(!s)return;setPose(s,s.dataset.pose==="wave"?"rest":"wave")},2600);
+setInterval(()=>{const s=$("#pvFace svg");if(!s||s.dataset.pose!=="wave")return;const fa=s.querySelector('.ua[data-s="R"] .fa');fa.style.transform=`translate(0px,62px) rotate(${fa.dataset.w==="1"?88:52}deg)`;fa.dataset.w=fa.dataset.w==="1"?"0":"1"},300);
+const readMs=s=>Math.max(1600,s.length*58);
+async function pausable(ms){let left=ms;while(left>0){if(ctl.cut||ctl.leave)return;if(!ctl.paused)left-=100;await sleep(100)}}
+async function speak(text){
+ curEngine=null;
+ if(!voiceOn){talking=true;await pausable(readMs(text));talking=false;return}
+ if(TTS){
+  curEngine="tts";
+  try{await TTS.speak(text,{voice:curTeacher.voice,language:"en"});talking=false;return}
+  catch(e){talking=false;if(ctl.cut||ctl.leave)return;if(e&&e.code==="not_granted")TTS=null;else if(e&&e.code==="rate_limited"){await sleep(800)}else TTS=null}
+ }
+ if("speechSynthesis" in window&&window.SpeechSynthesisUtterance){
+  curEngine="web";
+  const ok=await new Promise(res=>{
+   try{
+    const u=new SpeechSynthesisUtterance(text),vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    if(vs.length)u.voice=vs[Math.abs(curTeacher.name.length*7)%vs.length];
+    u.pitch=curTeacher.pitch;u.rate=.98;let started=false;
+    u.onstart=()=>{started=true;talking=true};u.onend=u.onerror=()=>{talking=false;res(started)};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+    setTimeout(()=>{if(!started){speechSynthesis.cancel();res(false)}},2500);
+   }catch(e){res(false)}
+  });
+  if(ok||ctl.cut||ctl.leave)return;
+ }
+ curEngine="timer";talking=true;await pausable(readMs(text));talking=false;
+}
+function stopSpeech(){try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}talking=false}
+
+/* ── call engine ──────────────────────────────────────── */
+let ctl=null,timerI=null;
+const LEAVE={leave:1};
+const caption=t=>{$("#cap").innerHTML=t?`<b>${esc(curTeacher.name)}:</b> ${esc(t)}`:""};
+async function gate(){while(ctl.paused&&!ctl.leave)await sleep(120);if(ctl.leave)throw LEAVE}
+async function say(raw){
+ const text=raw.replace(/\{name\}/g,kid());
+ for(;;){
+  await gate();ctl.cut=null;caption(text);ctl.line=text;
+  await speak(text);
+  if(ctl.leave)throw LEAVE;
+  if(ctl.cut==="again"){ctl.cut=null;continue}
+  ctl.cut=null;return;
+ }
+}
+function setMode(m,tall){$("#stage").className=m+(tall?" tall":"")}
+function slideHTML(s,c){
+ const ac=c.color;
+ if(s.k==="list")return`<div class="sl" style="--ac:${ac}"><h4>${esc(s.h)}</h4><ul>${s.b.map((b,i)=>`<li style="animation-delay:${.15+i*.35}s">${esc(b)}</li>`).join("")}</ul></div>`;
+ if(s.k==="cards"){const cols=[ac,"#3b9bff","#1fae66","#f7a522","#ff5a8a"];return`<div class="sl"><h4>${esc(s.h)}</h4><div class="cards">${s.c.map(([a,b],i)=>`<div class="card" style="background:${cols[i%5]};animation-delay:${.1+i*.25}s"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></div>`}
+ if(s.k==="big")return`<div class="sl" style="--ac:${ac}"><h4>${esc(s.h)}</h4><div class="bigx">${esc(s.x).replace(/\n/g,"<br>")}</div>${s.s?`<div class="bigs">${esc(s.s)}</div>`:""}</div>`;
+ if(s.k==="planets"){
+  const P=[["Mercury",5,"#b5a79a"],["Venus",9,"#e8c27a"],["Earth",9.5,"#3b9bff"],["Mars",6.5,"#e0643c"],["Jupiter",26,"#d9a066"],["Saturn",21,"#e8cf8a"],["Uranus",14,"#8fe0e8"],["Neptune",13.5,"#4f6bff"]];
+  let x=96,g="";P.forEach(([n,r,c],i)=>{x+=r+14;g+=`<g class="bob" style="animation-delay:${i*.2}s;transform-box:fill-box"><circle cx="${x}" cy="120" r="${r}" fill="${c}"/>${n==="Saturn"?`<ellipse cx="${x}" cy="120" rx="${r+12}" ry="5" fill="none" stroke="#c9a85a" stroke-width="3"/>`:""}${n==="Earth"?`<path d="M${x-5} ${116}q4-4 8 0t2 6" fill="#3dd68c"/>`:""}</g><text x="${x}" y="${i%2?198:166}" text-anchor="middle" font-size="11" font-weight="800" fill="#221a3d" font-family="Nunito">${n}</text>`;x+=r+6});
+  return`<div class="sl"><h4>8 planets around the Sun</h4><svg class="viz" viewBox="0 0 ${x+10} 210"><circle cx="20" cy="120" r="80" fill="#ffc53d"/><circle cx="20" cy="120" r="92" fill="#ffc53d" opacity=".25"/><text x="30" y="126" font-size="15" font-weight="800" fill="#7a4a00" font-family="Nunito">Sun</text>${g}</svg><div class="bigs">Order from the Sun: My Very Easy Method Just Speeds Up Naming</div></div>`}
+ if(s.k==="moon"){
+  const F=[[0,"New"],[.25,"Crescent"],[.5,"Half"],[.75,"Gibbous"],[1,"Full"]];
+  return`<div class="sl" style="background:#11163d;color:#fff"><h4 style="color:#ffc53d">The Moon's phases</h4><svg class="viz" viewBox="0 0 520 170">${F.map(([f,n],i)=>{const cx=56+i*102,cy=74,r=40,rx=r*Math.abs(1-2*f),sw=f<.5?0:1;return`<g class="bob" style="animation-delay:${i*.25}s;transform-box:fill-box"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2e3566"/>${f>0?`<path d="M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${rx.toFixed(1)} ${r} 0 0 ${sw} ${cx} ${cy-r}Z" fill="#f4f1dc"/>`:""}</g><text x="${cx}" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Nunito">${n}</text>`}).join("")}</svg><div class="bigs" style="color:#c8d2ff">The lit part grows, then shrinks again</div></div>`}
+ if(s.k==="states"){
+  const box=(name,cls,n)=>`<div style="flex:1;min-width:120px;text-align:center"><div class="pbox ${cls}">${Array.from({length:n},(_,i)=>`<i style="--d:${(i*.37)%1.5}s;--x:${(i*53)%100}%;--y:${(i*37)%100}%"></i>`).join("")}</div><b style="font:800 22px var(--hd)">${name}</b></div>`;
+  return`<div class="sl"><h4>Particles on the move</h4><style>.pbox{position:relative;height:130px;border:4px solid #6d3be8;border-top:0;border-radius:0 0 18px 18px;margin:0 auto 6px;max-width:170px;overflow:hidden;background:#f3efff}.pbox i{position:absolute;width:16px;height:16px;border-radius:50%;background:#3b9bff}.sol{display:grid;grid-template-columns:repeat(4,16px);gap:3px;align-content:end;justify-content:center;padding-bottom:6px}.sol i{position:static;animation:jig .25s infinite alternate}.liq i{left:var(--x);bottom:calc(var(--y)*.4);animation:slide 2s var(--d) infinite alternate ease-in-out}.gas i{left:var(--x);top:var(--y);animation:fly 1.6s var(--d) infinite alternate ease-in-out;background:#ff5a8a}@keyframes jig{to{transform:translate(1.5px,-1px)}}@keyframes slide{to{transform:translateX(26px)}}@keyframes fly{to{transform:translate(40px,-50px)}}</style><div class="viz" style="display:flex;gap:12px;flex-wrap:wrap">${box("Solid","sol",16)}${box("Liquid","liq",14)}${box("Gas","gas",7)}</div></div>`}
+ if(s.k==="jar")return`<div class="sl"><h4>Save $5 a week for a $20 toy</h4><svg class="viz" viewBox="0 0 460 200">${[1,2,3,4].map(w=>{const x=20+(w-1)*110,h=w*30;return`<rect x="${x}" y="40" width="80" height="130" rx="14" fill="#f3efff" stroke="#6d3be8" stroke-width="4"/><rect x="${x+4}" y="${166-h}" width="72" height="${h}" rx="10" fill="#f7c948"><animate attributeName="height" from="0" to="${h}" dur=".6s" begin="${w*.5}s" fill="freeze"/><animate attributeName="y" from="166" to="${166-h}" dur=".6s" begin="${w*.5}s" fill="freeze"/></rect><text x="${x+40}" y="30" text-anchor="middle" font-weight="800" font-size="15" font-family="Nunito" fill="#221a3d">Week ${w}</text><text x="${x+40}" y="194" text-anchor="middle" font-weight="800" font-size="18" font-family="Nunito" fill="${w===4?"#1fae66":"#221a3d"}">$${w*5}${w===4?" ✓":""}</text>`}).join("")}</svg></div>`;
+ if(s.k==="demo"){
+  const c=46,cells=[];for(let y=0;y<3;y++)for(let x=0;x<4;x++)cells.push(`<rect x="${x*(c+4)}" y="${y*(c+4)}" width="${c}" height="${c}" rx="8" fill="#fff"/>`);
+  return`<div class="sl"><h4>Program: → → ↑ ↑</h4><style>@keyframes walk{0%,10%{transform:translate(0,100px)}30%{transform:translate(50px,100px)}50%{transform:translate(100px,100px)}70%{transform:translate(100px,50px)}90%,100%{transform:translate(100px,0)}}</style><svg class="viz" viewBox="-6 -6 206 156" style="max-height:260px"><rect x="-6" y="-6" width="206" height="156" rx="12" fill="#e9e3ff"/>${cells.join("")}<path transform="translate(123 23)" d="M0-16l4.7 9.6 10.5 1.5-7.6 7.4 1.8 10.5L0 8l-9.4 5 1.8-10.5-7.6-7.4 10.5-1.5z" fill="#ffc53d"/><g style="animation:walk 4s infinite"><g transform="translate(23 23)">${robotSVG()}</g></g></svg></div>`}
+ return"";
+}
+function robotSVG(){return`<rect x="-15" y="-13" width="30" height="26" rx="8" fill="#0fa3b1"/><rect x="-10" y="-7" width="20" height="11" rx="4" fill="#e1f3f5"/><circle cx="-4" cy="-1.5" r="2.4" fill="#221a3d"/><circle cx="4" cy="-1.5" r="2.4" fill="#221a3d"/><line x1="0" y1="-13" x2="0" y2="-19" stroke="#0fa3b1" stroke-width="3"/><circle cx="0" cy="-20" r="3" fill="#ff5a8a"/>`}
+function showSlide(s,c){
+ if(!s){setMode("face");return}
+ const was=$("#stage").className;$("#scrIn").innerHTML=slideHTML(s,c);$("#scrIn").scrollTop=0;setMode("share");if(!/share/.test(was))gesture($("#stage").clientWidth<700?"pointUp":"point",1500);
+}
+
+async function startCall(cid,si){
+ const c=findClass(cid);if(!c)return;
+ if(!open(cid,si)&&!c.custom)return;
+ const st=c.stages[si],t=TEACH[c.t];curTeacher=t;
+ ctl={cut:null,leave:false,paused:false,c,si,t0:0};
+ $("#call").hidden=false;document.body.style.overflow="hidden";
+ $("#cTitle").textContent=`${c.name} · Stage ${si+1}: ${st.t}`;
+ $("#shName").textContent=`${t.name} is sharing a screen`;
+ $("#tVid").innerHTML=video(t);$("#tTag").innerHTML=`${esc(t.name)} <i>· AI teacher</i>`;
+ $("#meI").textContent=(S.name.trim()[0]||"?").toUpperCase();
+ $("#endc").hidden=true;caption("");setMode("face");$("#tTile").style.opacity=0;
+ ["bPause","bHand"].forEach(id=>$("#"+id).disabled=true);
+ $("#bPause").setAttribute("aria-pressed","false");
+ const r=$("#ring");r.hidden=false;
+ r.innerHTML=`<div><div class="rh"><i></i><i></i>${head(t)}</div><h3>Calling ${esc(t.name)}…</h3><p>AI teacher · ${esc(c.name)}</p><button class="btn" style="background:#ff3b4e" id="rCancel">Cancel</button></div>`;
+ $("#rCancel").onclick=leaveCall;
+ try{
+  for(let k=0;k<3;k++){sfx.ring();await sleep(800);if(ctl.leave)throw LEAVE}
+  r.hidden=true;sfx.join();$("#tTile").style.opacity=1;$("#tTile").classList.remove("cam-on");void $("#tTile").offsetWidth;$("#tTile").classList.add("cam-on");
+  ctl.t0=Date.now();clearInterval(timerI);timerI=setInterval(()=>{const s=Math.floor((Date.now()-ctl.t0)/1000);$("#cTime").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500);
+  ["bPause","bHand"].forEach(id=>$("#"+id).disabled=false);
+  await sleep(700);gesture("wave",2600);
+  for(const [line,slide] of st.lines){showSlide(slide,c);await say(line)}
+  const res=st.game?await runGame(st.game,c):await runQuiz(st.quiz,c);
+  await finish(c,si,res);
+ }catch(e){if(e!==LEAVE)console.error(e)}
+}
+function leaveCall(){
+ if(!ctl)return;ctl.leave=true;stopSpeech();ctl.reject&&ctl.reject(LEAVE);
+ clearInterval(timerI);$("#cTime").textContent="00:00";$("#call").hidden=true;document.body.style.overflow="";
+ caption("");$("#scrIn").innerHTML="";
+ if(mapId)showMap(mapId);renderHub();
+}
+$("#bLeave").onclick=leaveCall;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#call").hidden)leaveCall()});
+$("#bPause").onclick=()=>{if(!ctl)return;ctl.paused=!ctl.paused;$("#bPause").setAttribute("aria-pressed",ctl.paused);$("#bPause em").textContent=ctl.paused?"Resume":"Pause";
+ try{if(curEngine==="tts"&&TTS)ctl.paused?TTS.pause():TTS.resume();if(curEngine==="web")ctl.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}};
+$("#bHand").onclick=()=>{if(!ctl||!talking&&!ctl.line)return;const h=document.createElement("div");h.className="hand";h.textContent="✋ "+kid()+" raised a hand: say that again!";$("#stage").appendChild(h);setTimeout(()=>h.remove(),2200);ctl.cut="again";stopSpeech()};
+$("#bCC").onclick=()=>{ccOn=!ccOn;$("#bCC").setAttribute("aria-pressed",ccOn);$("#cap").classList.toggle("off",!ccOn)};
+$("#bVoice").onclick=()=>{voiceOn=!voiceOn;$("#bVoice").setAttribute("aria-pressed",voiceOn);if(!voiceOn&&ctl){ctl.cut="again";stopSpeech()}};
+
+/* ── quiz ─────────────────────────────────────────────── */
+const PRAISE=["Yes! Brilliant.","Correct! Nice thinking.","You got it!","Spot on!"];
+async function runQuiz(qs,c){
+ let ok=0;const marks=[];
+ for(let i=0;i<qs.length;i++){
+  await gate();
+  const q=qs[i],opts=shuffle(q.o.map((o,j)=>({o,right:j===0})));
+  $("#scrIn").innerHTML=`<div class="sl"><div style="display:flex;justify-content:space-between;align-items:center"><span class="qn">Question ${i+1} of ${qs.length} · need 2 right to pass</span><span class="score">${qs.map((_,k)=>`<i class="${marks[k]||""}"></i>`).join("")}</span></div><p class="q">${esc(q.q)}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.o)}</button>`).join("")}</div><p class="hint" id="why"></p></div>`;
+  setMode("share",true);
+  const pick=new Promise((res,rej)=>{ctl.reject=rej;$("#scrIn").querySelectorAll(".opt").forEach(b=>b.onclick=()=>res(+b.dataset.k))});
+  const asking=say(q.q).catch(()=>{});
+  const k=await pick;ctl.reject=null;
+  if(talking||curEngine){ctl.cut="skip";stopSpeech()}await asking;ctl.cut=null;
+  const btns=$("#scrIn").querySelectorAll(".opt");btns.forEach(b=>b.disabled=true);
+  const right=opts.findIndex(o=>o.right);btns[right].classList.add("ok");
+  $("#why").textContent=q.why;
+  if(opts[k].right){ok++;marks[i]="ok";sfx.ok();gesture("thumb",1900);await say(PRAISE[i%PRAISE.length]+" "+q.why)}
+  else{marks[i]="no";btns[k].classList.add("no");sfx.no();gesture("shrug",1700);await say("Not quite. The answer is "+opts[right].o+". "+q.why)}
+  $("#scrIn .score").innerHTML=qs.map((_,k2)=>`<i class="${marks[k2]||""}"></i>`).join("");
+  await sleep(500);
+ }
+ return{pass:ok>=2,stars:ok===3?3:ok===2?2:0,got:ok,of:qs.length,kind:"quiz"};
+}
+
+/* ── robot coding game ────────────────────────────────── */
+function bfs(g){const key=(x,y)=>x+","+y,rock=new Set(g.rocks.map(r=>key(...r))),seen=new Map([[key(...g.start),0]]),q=[g.start];
+ while(q.length){const [x,y]=q.shift(),d=seen.get(key(x,y));if(x===g.star[0]&&y===g.star[1])return d;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(nx<0||ny<0||nx>=g.size||ny>=g.size||rock.has(k)||seen.has(k))continue;seen.set(k,d+1);q.push([nx,ny])}}return 99}
+const DIRS={"→":[1,0],"←":[-1,0],"↑":[0,-1],"↓":[0,1]};
+function runGame(g,c){
+ return new Promise((resolve,reject)=>{
+  ctl.reject=reject;
+  const best=bfs(g);let prog=[],busy=false,tries=0;
+  const SW=$("#stage").clientWidth,SH=$("#stage").clientHeight,phone=SW<700;
+  const cs=Math.max(30,Math.floor(phone?Math.min(52,(SW-70)/g.size,(SH*.75-330)/g.size):Math.min(52,(SW*.71*.5)/g.size,(SH-150)/g.size)));
+  const rock=new Set(g.rocks.map(r=>r.join(",")));
+  let cells="";for(let y=0;y<g.size;y++)for(let x=0;x<g.size;x++){const isStar=x===g.star[0]&&y===g.star[1];cells+=`<div class="cell${rock.has(x+","+y)?" rock":""}">${isStar?`<svg width="${cs*.7}" height="${cs*.7}" viewBox="-17 -17 34 34"><path d="M0-16l4.7 9.6 10.5 1.5-7.6 7.4 1.8 10.5L0 8l-9.4 5 1.8-10.5-7.6-7.4 10.5-1.5z" fill="#ffc53d"/></svg>`:""}</div>`}
+  $("#scrIn").innerHTML=`<div class="sl"><h4>${g.loops?"Loop level":"Code the robot"}</h4><div class="game" style="--c:${cs}px"><div class="board" style="grid-template-columns:repeat(${g.size},var(--c))">${cells}<div class="robot" id="rob"><svg width="${cs*.8}" height="${cs*.8}" viewBox="-20 -22 40 40">${robotSVG()}</svg></div></div>
+  <div class="gctl"><div class="hint">${g.loops?`Tap a block's ×1 to make it repeat. Use ${g.maxBlocks} blocks or fewer.`:"Tap arrows to add steps. Grey squares are rocks."}</div>
+  <div class="arrows">${Object.keys(DIRS).map(d=>`<button data-d="${d}" aria-label="add ${d}">${d}</button>`).join("")}</div>
+  <div class="prog2" id="prog"></div><div class="grow"><button class="go1" id="gRun">▶ Run</button><button class="go2" id="gUndo">Undo</button><button class="go2" id="gClr">Clear</button></div></div></div></div>`;
+  setMode("share",true);
+  const rob=$("#rob"),place=([x,y])=>rob.style.transform=`translate(${x*(cs+4)}px,${y*(cs+4)}px)`;place(g.start);
+  const draw=()=>{$("#prog").innerHTML=prog.length?prog.map((b,i)=>`<span class="blk" data-i="${i}">${b.d}${g.loops?`<button data-n="${i}">×${b.n}</button>`:""}</span>`).join(""):`<em>Your program is empty</em>`};
+  draw();
+  $("#scrIn").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(busy||prog.length>=12)return;sfx.step();prog.push({d:b.dataset.d,n:1});draw()});
+  $("#prog").onclick=e=>{const b=e.target.closest("[data-n]");if(!b||busy)return;const p=prog[+b.dataset.n];p.n=p.n%4+1;draw()};
+  $("#gUndo").onclick=()=>{if(!busy){prog.pop();draw()}};
+  $("#gClr").onclick=()=>{if(!busy){prog=[];draw();place(g.start)}};
+  $("#gRun").onclick=async()=>{
+   if(busy||!prog.length)return;busy=true;tries++;stopSpeech();ctl.cut="skip";
+   let [x,y]=g.start,hit=null;place(g.start);await sleep(300);
+   outer:for(let i=0;i<prog.length;i++){
+    const el=$("#prog").children[i];el&&el.classList.add("run");
+    for(let r=0;r<prog[i].n;r++){
+     const [dx,dy]=DIRS[prog[i].d],nx=x+dx,ny=y+dy;
+     if(nx<0||ny<0||nx>=g.size||ny>=g.size||rock.has(nx+","+ny)){hit=nx<0||ny<0||nx>=g.size||ny>=g.size?"edge":"rock";rob.classList.add("bump");sfx.bump();await sleep(320);rob.classList.remove("bump");break outer}
+     x=nx;y=ny;place([x,y]);sfx.step();await sleep(300);
+     if(x===g.star[0]&&y===g.star[1])break outer;
+    }
+    el&&el.classList.remove("run");
+   }
+   $("#prog").querySelectorAll(".run").forEach(e=>e.classList.remove("run"));
+   ctl.cut=null;
+   const at=x===g.star[0]&&y===g.star[1],moves=prog.reduce((a,b)=>a+b.n,0);
+   try{
+    if(at&&g.maxBlocks&&prog.length>g.maxBlocks){sfx.no();await say(`You reached the star, but you used ${prog.length} blocks. Tap the number on a block to repeat it, and try again with ${g.maxBlocks} or fewer!`);busy=false;return}
+    if(at){sfx.win();ctl.reject=null;resolve({pass:true,stars:g.loops?(tries===1?3:2):(moves<=best&&tries<=2?3:2),got:1,of:1,kind:"game",moves,best,blocks:prog.length,loops:g.loops,maxB:g.maxBlocks});return}
+    if(hit)gesture("shrug",1500);
+    if(hit==="rock")await say("Bonk! The robot hit a rock. Change your program and run it again.");
+    else if(hit==="edge")await say("Whoa, that's the edge of the board! Try a different step.");
+    else await say("Close! The robot stopped before the star. Add more steps and run again.");
+   }catch(e){return}
+   busy=false;
+  };
+  say(g.loops?`Here's your level, {name}. Build the path, and make blocks repeat. Remember: ${g.maxBlocks} blocks or fewer.`:"Here's your level, {name}. Avoid the grey rocks and reach the star.").catch(()=>{});
+ });
+}
+
+/* ── end of call ──────────────────────────────────────── */
+async function finish(c,si,res){
+ const prev=stars(c.id,si),next=si+1<c.stages.length;
+ if(res.pass){S.prog[c.id]=S.prog[c.id]||[];S.prog[c.id][si]=Math.max(prev,res.stars);save()}
+ setMode("face");
+ if(res.pass){
+  sfx.win();gesture("cheer",3200);
+  if(next)await say(`Amazing work, {name}! You earned ${res.stars} stars. Stage ${si+2} is now unlocked. Tap it on your class map, and I'll see you there!`);
+  else await say(`You did it, {name}! You finished the whole ${c.name}. Pick a new class, or make your own. Bye for now!`);
+ }else{
+  await say(`You got ${res.got} out of ${res.of}, {name}. You need 2 to unlock the next stage. Watch again or try the quiz once more. You can do it!`);
+ }
+ clearInterval(timerI);
+ const e=$("#endc");e.hidden=false;
+ e.innerHTML=`<div class="box"><h3>${res.pass?(next?"Stage "+(si+2)+" unlocked!":"Class complete!"):"Almost there!"}</h3>
+ <div class="bigstars">${[0,1,2].map(k=>starSVG(k<(res.pass?res.stars:0),40)).join("")}</div>
+ <p>${res.kind==="game"?(res.loops?`Robot reached the star with ${res.blocks} blocks (limit ${res.maxB}).`:`Robot reached the star in ${res.moves} moves (shortest possible: ${res.best}).`):`${res.got} of ${res.of} right.`} Call time ${$("#cTime").textContent}.</p>
+ <div class="row">${res.pass&&next?`<button class="btn" id="eNext" style="background:${c.color}">▶ Play Stage ${si+2}</button>`:""}${!res.pass?`<button class="btn" id="eRetry" style="background:${c.color}">Try again</button>`:""}<button class="btn y" id="eBack">${c.custom?"Back to classes":"Class map"}</button></div></div>`;
+ const back=()=>{leaveCall();if(!c.custom)showMap(c.id)};
+ $("#eBack").onclick=back;
+ $("#eNext")&&($("#eNext").onclick=()=>{leaveCall();startCall(c.id,si+1)});
+ $("#eRetry")&&($("#eRetry").onclick=()=>{leaveCall();startCall(c.id,si)});
+}
+
+/* ── custom class (asks Claude) ───────────────────────── */
+let SAMPLE=null,pickT="leo";
+(async()=>{try{SAMPLE=await window.claude?.use?.("sample")}catch(e){SAMPLE=null}})();
+const IDEAS=["Volcanoes","Dinosaurs","How the internet works","Sharks","Ancient Egypt","Rainbows"];
+$("#ideas").innerHTML=IDEAS.map(i=>`<button type="button">${i}</button>`).join("");
+$("#ideas").onclick=e=>{const b=e.target.closest("button");if(b)$("#cTopic").value=b.textContent};
+function renderPick(){$("#tpick").innerHTML=Object.entries(TEACH).map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${k===pickT}">${head(t)}${t.name}</button>`).join("")}
+$("#tpick").onclick=e=>{const b=e.target.closest("[data-t]");if(b){pickT=b.dataset.t;renderPick()}};
+$("#cBuild").onclick=async()=>{
+ const topic=$("#cTopic").value.trim(),st=$("#cStatus");
+ if(!topic){st.textContent="Type a topic first.";$("#cTopic").focus();return}
+ if(!SAMPLE){st.textContent="Custom classes need Claude, which isn't switched on in this view. The 6 classes above still work.";return}
+ st.textContent=`${TEACH[pickT].name} is preparing your class on "${topic}"…`;$("#cBuild").disabled=true;
+ const prompt=`You write one short lesson for a free children's learning app. A child aged ${$("#cAge").value} asked for a class about: ${JSON.stringify(topic)}.
+If the topic is not suitable for a child (violence, weapons, adult content, dangerous activities, scary content, personal data, hate), return {"ok":false,"reason":"one kind sentence suggesting a different topic"}.
+Otherwise return JSON exactly in this shape:
+{"ok":true,"title":"2 to 5 word class title","lines":[{"say":"...","slide":null},{"say":"...","slide":{"h":"short heading","b":["point","point","point"]}},{"say":"...","slide":{"h":"...","b":["...","..."]}},{"say":"...","slide":{"h":"...","b":["...","..."]}},{"say":"Now it's your turn. Get 2 out of 3 right to pass!","slide":null}],"quiz":[{"q":"question","o":["correct answer","wrong answer","wrong answer"],"why":"one short sentence"},{...},{...}]}
+Rules: the first line greets the child with the exact placeholder {name} and names the topic. Each "say" is at most 32 words, spoken aloud by a friendly teacher, simple words for the age. Bullet points are at most 8 words. Facts must be accurate and well established; skip anything uncertain. The first option of each question is always the correct one; the other two are clearly wrong but plausible. No emoji.`;
+ try{
+  const v=await SAMPLE.json(prompt,{modelTier:"default"});
+  if(!v||v.ok===false){st.textContent=(v&&v.reason)||"Let's try a different topic.";return}
+  const lines=(v.lines||[]).slice(0,7).map(l=>[String(l.say||"").slice(0,300),l.slide&&l.slide.h?Ls(String(l.slide.h).slice(0,60),...(l.slide.b||[]).slice(0,5).map(x=>String(x).slice(0,90))):null]).filter(l=>l[0]);
+  const quiz=(v.quiz||[]).slice(0,3).filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length>=2).map(q=>Q(String(q.q).slice(0,200),q.o.slice(0,4).map(x=>String(x).slice(0,80)),String(q.why||"").slice(0,200)));
+  if(lines.length<3||quiz.length<3)throw new Error("shape");
+  const id="my-"+Date.now(),cls={id,custom:true,name:String(v.title||topic).slice(0,40),t:pickT,color:"#6D3BE8",blurb:"Your own class",stages:[{t:String(v.title||topic).slice(0,40),sub:"Made just for you",lines,quiz}]};
+  S.custom.unshift(cls);S.custom=S.custom.slice(0,8);save();renderHub();
+  st.textContent="Ready! Your teacher is calling…";
+  startCall(id,0);
+ }catch(e){st.textContent=e&&e.code==="rate_limited"?"Too many classes at once. Wait a minute, then try again.":e&&e.code==="not_granted"?"Custom classes were turned off for this page.":"That didn't work. Try again, or pick a different topic."}
+ finally{$("#cBuild").disabled=false}
+};
+
+/* ── boot ─────────────────────────────────────────────── */
+function start(d){
+ load(d);
+ $("#pvFace").innerHTML=video(TEACH.leo);
+ if(!window.claude){$("#custom").hidden=true;$("#hubFacts3").hidden=true}
+ renderHub();renderPick();
+ window.claude?.hot?.snapshot?.(()=>({S}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<style>
+.hs{display:inline-block}
+#tVid svg,#pvFace svg{width:100%;height:100%;display:block}
+.avs .hed{transform-box:view-box;transform-origin:320px 214px;animation:sway 7s ease-in-out infinite}
+.avs.talk .hed{animation:sway 7s ease-in-out infinite,nod 1.15s ease-in-out infinite}
+.avs .bd{animation:breathe 4.2s ease-in-out infinite}
+.avs .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+.avs .pu{transition:transform .35s}
+.avs.talk .brw{animation:brow 2.4s ease-in-out infinite}
+.ua,.fa,.hw{transform-box:view-box;transform-origin:0 0;transition:transform .55s cubic-bezier(.34,1.35,.5,1)}
+@keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.5deg)}}
+@keyframes nod{50%{translate:0 2.5px}}
+@keyframes breathe{50%{transform:translateY(1.5px)}}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes brow{40%{transform:translateY(-3px)}}
+</style>
+</body></html>

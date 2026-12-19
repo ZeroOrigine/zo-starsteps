@@ -42,6 +42,17 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v33 (2026-12-19): Classes with an AI teacher on a video call
+- classes/index.html: one self-contained page. 6 classes x 3 stages (AI, Coding, Space, Money, Science Lab,
+  Brain Tricks). Press play -> "Calling..." -> an animated cartoon teacher (SVG, arms + hands: wave, explain,
+  point at the shared screen, thumbs up, shrug, cheer; mouth moves while speaking) explains with captions and a
+  shared screen, then a 3-question quiz (2 right to pass) or a robot-coding level (Coding 1-2). Passing unlocks
+  the next stage. Voice = Web Speech (device voice). Progress: localStorage "ssClasses".
+  The "make your own class" section needs Claude (artifact runtime) and is hidden on this site.
+- play/classes.js: "Classes" tab after Books + "Join a class" Today card. ux.css: .tab-classes styled like .tab-books.
+- sw.js starsteps-v33, precaches /classes/ and /play/classes.js.
+- Claude artifact twin (with Claude voice + custom classes): https://claude.ai/artifact/YRuBCHn4tQp6jxGcjEorCt
+
 ## v23 (2026-10-06): three doors, Books Library, The Edge of Knowing
 Home page: "Three ways in" section (Play · Library · Edge of Knowing), nav + footer links, new meta description.
 Shared bar for the two new pages: js/doors.css (.ss-doors, .light variant).
