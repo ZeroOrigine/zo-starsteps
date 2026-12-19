@@ -457,3 +457,16 @@ html.ss-store .book-card{display:flex}
 .nc-ico{background:rgba(143,184,255,.12)}
 .nc-orb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#cfe4ff 30%,#4b6fd6 70%,#141a3a 100%);box-shadow:0 0 14px rgba(143,184,255,.9)}
 html.ss-store .nova-card{display:flex}
+
+/* ══ v34 (2026-12-19): 9 tabs on a phone. Labels stay 12px and never touch: the bar scrolls sideways,
+   a fade on the edge shows there is more, and the current tab is scrolled into view (play/classes.js). ══ */
+@media (max-width:640px){
+  #tabbar{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    justify-content:flex-start;overscroll-behavior-x:contain}
+  #tabbar::-webkit-scrollbar{display:none}
+  #tabbar .tab{flex:1 0 66px;min-width:66px;padding:6px 4px;scroll-snap-align:start}
+  #tabbar .tab span{white-space:nowrap}
+  #tabbar.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
+  #tabbar.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 46px);mask-image:linear-gradient(90deg,transparent,#000 46px)}
+  #tabbar.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 46px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,transparent,#000 46px,#000 calc(100% - 46px),transparent)}
+}

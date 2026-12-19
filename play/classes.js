@@ -13,6 +13,12 @@
   a.innerHTML='<span class="tico" aria-hidden="true">'+ICON+'</span><span>Classes</span>';
   var books=bar.querySelector(".tab-books"), games=bar.querySelector('.tab[data-tab="games"]'), ref=books||games;
   if(ref&&ref.nextSibling)bar.insertBefore(a,ref.nextSibling); else bar.appendChild(a);
+  /* the bar scrolls on phones (ux.css v34): fade the edge that has more tabs, keep the current tab in view */
+  function edges(){var m=bar.scrollWidth-bar.clientWidth;bar.classList.toggle("more-r",m>2&&bar.scrollLeft<m-2);bar.classList.toggle("more-l",m>2&&bar.scrollLeft>2);}
+  function showCur(){var c=bar.querySelector('.tab[aria-current]');if(c&&bar.scrollWidth>bar.clientWidth){var l=c.offsetLeft-(bar.clientWidth-c.offsetWidth)/2;bar.scrollTo({left:Math.max(0,l)});}edges();}
+  bar.addEventListener("scroll",edges,{passive:true});addEventListener("resize",edges);
+  new MutationObserver(showCur).observe(bar,{subtree:true,attributes:true,attributeFilter:["aria-current"]});
+  setTimeout(showCur,300);
   var cont=document.getElementById("contBtn"); if(!cont)return;
   var n=prog(), card=document.createElement("a"); card.className="book-card class-card"; card.setAttribute("data-sec","today"); card.href="/classes/?from=play";
   card.innerHTML='<span class="bc-ico" aria-hidden="true">'+ICON+'</span><span class="bc-txt"><b></b><span></span></span><span class="bc-go" aria-hidden="true">&#8594;</span>';

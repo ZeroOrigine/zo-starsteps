@@ -42,6 +42,13 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v34 (2026-12-19): tab bar on phones + textured teachers
+- ux.css: below 641px the 9-tab bar scrolls sideways (tabs 66px+, labels stay 12px, never overlap); an edge fade
+  (.more-l/.more-r, set by play/classes.js) shows more tabs; the current tab is scrolled into view.
+- classes/index.html: teachers get texture tiles (fabric weave, wood grain, wall plaster, skin, hair strands;
+  PNG data URIs as SVG patterns, ~46 KB) and 3D-style shading (cylinder sleeves, torso light/shadow, forehead and
+  nose highlights, rim light, under-hair shadow, desk contact shadow); shorter, wider necks. sw.js starsteps-v34.
+
 ## v33 (2026-12-19): Classes with an AI teacher on a video call
 - classes/index.html: one self-contained page. 6 classes x 3 stages (AI, Coding, Space, Money, Science Lab,
   Brain Tricks). Press play -> "Calling..." -> an animated cartoon teacher (SVG, arms + hands: wave, explain,
