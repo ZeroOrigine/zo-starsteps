@@ -42,6 +42,20 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v36 (2026-12-19): cartoon teachers back (balanced bodies) + recorded voices that play everywhere
+- The real-looking video teachers (v35) were replaced by the textured cartoon teachers at the owner's request;
+  head scaled to 0.86 about the chin, bigger hands, slimmer neck, figure framed at 1.28x. classes/v/ removed.
+- Voice: classes/a/<key>.mp3 = 289 recorded lines (Kokoro TTS: leo am_michael, byte af_bella, luna af_heart,
+  penny bf_emma, fizz bm_george, max am_puck; 48 kbps mono, loudness-normalised, 8.8 MB). key = FNV-1a 32 of
+  "<teacher>|<line with ', {name}' removed>" (akey() in the page); a/keys.js lists the keys. Math lines were
+  recorded with words (times, divided by, equals, plus). allLines() in the page enumerates every built-in line:
+  regenerate the files whenever lesson text changes (lines not in keys.js fall back to the device voice).
+- Why: Web Speech was silent on iPhone/iPad (speech not started inside the tap) and on devices whose voices load
+  slowly. Now unlockAudio() runs inside the Play tap (silent clip + empty utterance + AudioContext.resume), the
+  file plays through one reused <audio> element (plays with the iPhone silent switch on), and if a browser still
+  blocks it a "Tap to hear <teacher>" button appears. Device-voice fallback waits for voices and no longer cancels
+  after 2.5 s. sw.js starsteps-v36 (audio not precached).
+
 ## v35 (2026-12-19): real-looking video teachers
 - classes/v/: per teacher <k>.jpg (poster/thumbnail), <k>_talk.mp4 (16 s, speaking with hand gestures) and
   <k>_idle.mp4 (8 s, listening). AI-generated (Cloudinary FLUX stills -> image-to-video), 960x540 H.264, each
