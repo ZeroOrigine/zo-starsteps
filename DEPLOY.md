@@ -52,6 +52,13 @@ netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for 
 - play/classes.js: "Classes" tab after Books + "Join a class" Today card. ux.css: .tab-classes styled like .tab-books.
 - sw.js starsteps-v33, precaches /classes/ and /play/classes.js.
 - Claude artifact twin (with Claude voice + custom classes): https://claude.ai/artifact/YRuBCHn4tQp6jxGcjEorCt
+- Deployed 2026-12-19 (deploy 6b26990f4770429f47b61c34) WITHOUT the CLI token, through the Netlify MCP connector:
+  stage = deploy/{netlify.toml (publish "public", /emoji/* immutable header), package.json (@netlify/blobs),
+  netlify/edge-functions/, public/ = this repo minus apps backend docs tools store android ios DEPLOY.md
+  STORE_LAUNCH_KIT.md, plus the 447 binaries this repo does not hold (444 /emoji/*.webp named from fe.js MAP,
+  /img/pip.webp app-path.webp app-lesson.webp, /vendor/supabase-2.117.2.js) downloaded from the live site}.
+  Result: 8 changed files, 2 edge functions, every sitemap URL 200. Known gap: the old deploy had 3 header
+  rules, this one 1 (emoji cache); the other two were not in this repo.
 
 ## v23 (2026-10-06): three doors, Books Library, The Edge of Knowing
 Home page: "Three ways in" section (Play · Library · Edge of Knowing), nav + footer links, new meta description.
