@@ -42,6 +42,25 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v37 (2026-12-19): Classes as a phone home screen, 1,008 live classes, 6 languages
+- classes/index.html is laid out like a kid's phone: 12 subject apps (classes/catalog.js: 1,008 topic titles,
+  84 per app), a "Star Classes" widget (the 6 hand-made classes, 18 stages, recorded voices), an "Up next" call,
+  a dock (Teachers = contacts, Messages = one class suggestion per teacher per day, Search = any topic, Settings =
+  name, age 5-7 / 8-10 / 11-12, language, teacher voice) and one incoming-call banner per visit.
+- classes/i18n.js holds every fixed app text in en, hi, es, fr, pt, zh. The English lines the recorded voices say
+  must stay word-for-word (all 312 still match a/keys.js; checked 2026-12-19).
+- Live classes come from Supabase edge function `classes` (backend/functions/classes/index.ts, project
+  eidwmxkkfnrgsiuingtm, verify_jwt off): lesson written in English by Claude, fact-checked, rewritten once if the
+  check finds problems, then translated and the translation reviewed; cached in public.class_lessons so each
+  lesson is written once and then free for everyone. Topic titles and hand-made classes are translated through
+  action "strings" (pre-warmed for all 5 languages on 2026-12-19). Limits: 25 new AI writes per device per day,
+  3000 overall (env CLASSES_DAILY_LIMIT / CLASSES_GLOBAL_LIMIT). Model: CLASSES_MODEL (default claude-sonnet-5);
+  with the current key only claude-haiku-4-5 answers, so everything runs on Haiku.
+- Voice: recorded MP3s for the English hand-made classes; everything else uses the device voice in the chosen
+  language (en-US, hi-IN, es-ES, fr-FR, pt-BR, zh-CN), or the Claude voice inside the artifact.
+- First visit reads name, language and grade from the game's save (localStorage "starsteps.v2").
+- play/classes.js card text updated. sw.js starsteps-v37 (precaches classes/i18n.js and classes/catalog.js).
+
 ## v36 (2026-12-19): cartoon teachers back (balanced bodies) + recorded voices that play everywhere
 - The real-looking video teachers (v35) were replaced by the textured cartoon teachers at the owner's request;
   head scaled to 0.86 about the chin, bigger hands, slimmer neck, figure framed at 1.28x. classes/v/ removed.

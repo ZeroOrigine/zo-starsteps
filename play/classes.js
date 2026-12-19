@@ -8,7 +8,7 @@
   var bar=document.getElementById("tabbar"); if(!bar)return;
   var ICON='<svg viewBox="0 0 40 40" width="1em" height="1em" aria-hidden="true"><rect x="4" y="9" width="24" height="22" rx="5" fill="#6D3BE8"/><path d="M28 17l8-5v16l-8-5z" fill="#6D3BE8"/><circle cx="16" cy="17" r="4.2" fill="#FFD9B8"/><path d="M8.5 28c1.4-4.3 4.2-6.2 7.5-6.2s6.1 1.9 7.5 6.2" fill="#FFC53D"/><circle cx="31" cy="9" r="3.4" fill="#FF3B4E"/></svg>';
   function prog(){var p={};try{p=JSON.parse(localStorage.getItem("ssClasses")||"{}")||{};}catch(e){}
-    var n=0,pr=p.prog||{};Object.keys(pr).forEach(function(k){(pr[k]||[]).forEach(function(v){if(v>0)n++;});});return n;}
+    var n=0,pr=p.prog||{};Object.keys(pr).forEach(function(k){(pr[k]||[]).forEach(function(v){if(v>0)n++;});});return n;} /* Star class stages and live classes both count */
   var a=document.createElement("a"); a.className="tab tab-classes"; a.href="/classes/?from=play";
   a.innerHTML='<span class="tico" aria-hidden="true">'+ICON+'</span><span>Classes</span>';
   var books=bar.querySelector(".tab-books"), games=bar.querySelector('.tab[data-tab="games"]'), ref=books||games;
@@ -23,7 +23,7 @@
   var n=prog(), card=document.createElement("a"); card.className="book-card class-card"; card.setAttribute("data-sec","today"); card.href="/classes/?from=play";
   card.innerHTML='<span class="bc-ico" aria-hidden="true">'+ICON+'</span><span class="bc-txt"><b></b><span></span></span><span class="bc-go" aria-hidden="true">&#8594;</span>';
   card.querySelector("b").textContent=n?"Back to class":"Join a class with an AI teacher";
-  card.querySelector(".bc-txt span").textContent=n?n+" of 18 stages passed. Your teacher is waiting on the call.":"AI, coding, space, money, science and math tricks. Press play and your teacher joins the call.";
+  card.querySelector(".bc-txt span").textContent=n?n+(n>1?" classes":" class")+" passed. Your teachers are waiting on the call.":"1,008 free classes in 12 subject apps, in 6 languages. Tap one and your AI teacher calls you.";
   var after=document.querySelector(".book-card:not(.nova-card)")||document.getElementById("superCta")||cont;
   after.parentNode.insertBefore(card,after.nextSibling);
 })();
