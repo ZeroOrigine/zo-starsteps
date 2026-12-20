@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Star Steps Classes</title>
-<meta name="claude:search" content="Free classes for kids, 13 subject apps hold 9,600+ classes and 13 teachers, including Languages and Sign Language, each with a 25-stage Star Class, on a home screen that fills a laptop, tablet or phone. An animated AI teacher joins a video call, explains the lesson on a shared screen, then gives a quiz. Every class works in English, Hindi, Spanish, French, Portuguese and Chinese.">
+<meta name="claude:search" content="Free classes for kids, 14 subject apps hold 10,000+ classes and 14 teachers, including Languages, Sign Language and Craft, each with a 25-stage Star Class, on a home screen that fills a laptop, tablet or phone. An animated AI teacher joins a video call, explains the lesson on a shared screen, then gives a quiz. Every class works in English, Hindi, Spanish, French, Portuguese and Chinese.">
 <link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b1666"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -466,11 +466,12 @@ const TEACH={
  amara:{name:"Dr. Amara",   skin:"#6E4329",hair:"#120C0A",style:"bun",   shirt:"#F4F4F6",coat:1,glasses:0,room:"#EAF6F7",decor:"lab",voice:"airy",pitch:1.1,fx:0.51,fy:0.4,lash:1},
  raj:  {name:"Professor Raj",skin:"#B9825A",hair:"#8A8A8A",style:"short",shirt:"#8B5A2B",glasses:1,room:"#F4ECDD",decor:"window",voice:"rounded",pitch:.85,fx:0.5,fy:0.36},
  iris: {name:"Ms. Iris",    skin:"#F1C9A5",hair:"#B5462A",style:"curly", shirt:"#8E4FD1",glasses:0,room:"#F7ECFA",decor:"window",voice:"glassy", pitch:1.15,fx:0.47,fy:0.36,lash:1},
+ mila: {name:"Ms. Mila",    skin:"#F1C7A3",hair:"#C2562B",style:"curly", shirt:"#2FB38A",glasses:0,room:"#FFF6E6",decor:"window",voice:"buttery",pitch:1.1,fx:0.5,fy:0.36,lash:1},
  sofia:{name:"Ms. Sofia",   skin:"#D9A27C",hair:"#3B2416",style:"long",  shirt:"#E0457B",glasses:0,room:"#FFF0F3",decor:"window",voice:"airy",pitch:1.12,fx:0.5,fy:0.35,lash:1},
  theo: {name:"Mr. Theo",    skin:"#E3B48D",hair:"#6B4226",style:"short", shirt:"#2E4A8C",glasses:1,room:"#EAEFFA",decor:"code",  voice:"buttery",pitch:1.0,fx:0.5,fy:0.36}
 };
 const keyOf=t=>Object.keys(TEACH).find(k=>TEACH[k]===t);
-const EYE={leo:"#4a2e1c",byte:"#3a2414",luna:"#3f7fbf",penny:"#3a2414",fizz:"#5b7f9e",max:"#6a4320",rosa:"#4a2e1c",kai:"#2a1a10",amara:"#2a1a10",raj:"#3a2414",iris:"#4f8a5b",theo:"#3f6fa8",sofia:"#3a2414"};
+const EYE={leo:"#4a2e1c",byte:"#3a2414",luna:"#3f7fbf",penny:"#3a2414",fizz:"#5b7f9e",max:"#6a4320",rosa:"#4a2e1c",kai:"#2a1a10",amara:"#2a1a10",raj:"#3a2414",iris:"#4f8a5b",theo:"#3f6fa8",sofia:"#3a2414",mila:"#4f8a5b"};
 let UID=0;
 function decor(t){
  const d=t.decor,wall=shade(t.room,-10);
@@ -691,8 +692,13 @@ const SCENES={
   [1,P_.shelf(P_.books(["#7b4bff","#ff6b8a","#0fa3b1","#ffd54a","#1fae66","#ff8a3d","#7b4bff","#2f5d8a"])),[470,90,150],[245,230,115]],
   [1,P_.letters(),[20,170,130],[5,240,105]],
   [0,P_.lamp(),[540,0,80],[20,20,70]]]}
+ ,craft:{wall:["#fff3dd","#ffe2b8"],light:"#fffaf0",props:[
+  [0,P_.bubble("✂"),[40,15,120],[100,30,160]],
+  [1,P_.shelf(P_.books(["#7b4bff","#ff6b8a","#0fa3b1","#ffd54a","#1fae66","#ff8a3d","#7b4bff","#2f5d8a"])),[470,90,150],[245,230,115]],
+  [1,P_.letters(),[20,170,130],[5,240,105]],
+  [0,P_.lamp(),[540,0,80],[20,20,70]]]}
 };
-const SUBJ_OF_TEACHER={leo:"ai",byte:"code",luna:"space",penny:"money",fizz:"sci",max:"math",rosa:"animals",kai:"earth",amara:"body",raj:"history",iris:"art",theo:"words",sofia:"langs"};
+const SUBJ_OF_TEACHER={leo:"ai",byte:"code",luna:"space",penny:"money",fizz:"sci",max:"math",rosa:"animals",kai:"earth",amara:"body",raj:"history",iris:"art",theo:"words",sofia:"langs",mila:"craft"};
 function scene(subj,tall){
  const S2=SCENES[subj]||SCENES.ai,W=tall?360:640,H=tall?640:360,u="sc"+(++UID);
  const place=(g,p)=>`<g transform="translate(${p[0]} ${p[1]}) scale(${p[2]/100})">${g}</g>`;
@@ -982,6 +988,7 @@ const CLASSES=[
 ];
 /* stages 9 to 25 and the Languages Star Class: the teacher writes each one live the first time any child opens it, then it is shared */
 (()=>{const X={"ai": ["How computers see", "Teaching a robot to sort", "Speech: from sound to words", "AI that writes stories", "AI in games", "Self-driving cars", "AI doctors' helpers", "AI and the weather", "Fairness: when data is unfair", "Deepfakes and spotting fakes", "Prompts: asking AI well", "AI and art", "Neural networks: tiny brain cells", "How AI translates languages", "AI in space", "Robots that help at home", "Design your own AI helper"], "code": ["Lists", "Counting with loops", "Random numbers", "Drawing with code", "Making a game character move", "Score and lives", "Sorting things", "Searching fast", "Debugging like a detective", "Inputs and outputs", "How websites are built", "HTML: the bones of a page", "CSS: colours and style", "Talking to the internet", "Keeping code tidy", "Coding with friends", "Plan and build a mini game"], "space": ["The Sun: our star", "Mercury and Venus", "Earth: the living planet", "Mars up close", "Jupiter the giant", "Saturn and its rings", "Uranus and Neptune", "Dwarf planets and Pluto", "Comets and asteroids", "Meteors and shooting stars", "Telescopes", "The Big Bang", "Seasons and tilt", "Eclipses", "Astronauts' training", "Space stations", "Plan a trip to the Moon"], "money": ["What money is made of", "Coins around the world", "Prices and value", "Making a budget", "Saving goals", "Interest that grows", "Borrowing and paying back", "Cards and digital money", "Scams and staying safe", "Jobs and skills", "Taxes: paying for roads and schools", "Supply and demand", "Inventions that make money", "Running a lemonade stand", "Profit and loss", "Investing basics", "Plan your own business"], "sci": ["Atoms: the tiniest bits", "Mixtures and dissolving", "Acids and bases", "Chemical reactions", "Heat and temperature", "Melting and freezing", "Floating and sinking", "Air pressure", "Simple machines", "Levers and pulleys", "Energy: stored and moving", "Renewable energy", "The microscope", "Germs and cells", "Rainbows and colours", "Static electricity", "Design your own experiment"], "math": ["Place value", "Adding big numbers", "Subtracting with borrowing", "Times tables tricks", "Division sharing", "Remainders", "Fractions on a number line", "Decimals", "Percent", "Measuring length", "Time and clocks", "Money maths", "Area and perimeter", "Graphs and charts", "Odd and even", "Logic puzzles", "Maths in real life"], "animals": ["Pets and their needs", "Farm animals", "Jungle animals", "Desert animals", "Polar animals", "Animals at night", "Migration", "Hibernation", "Camouflage", "Animal babies", "How animals talk", "Teeth and diets", "Endangered animals", "Dinosaurs and birds", "Sea giants: whales", "Tiny helpers: bees", "Be a nature detective"], "earth": ["Mountains", "Rivers", "Deserts", "Rainforests", "Glaciers and ice", "Islands", "Caves", "Soil", "Seasons", "Clouds", "Storms and lightning", "Tornadoes and hurricanes", "Tides", "Maps and compasses", "Climate and change", "Recycling", "Make a green plan"], "body": ["Skin", "Teeth", "Eyes and seeing", "Ears and hearing", "Nose and smell", "Tongue and taste", "The stomach", "Kidneys", "Sleep", "Exercise", "Water and your body", "Healthy food", "Growing up", "Vaccines", "Feelings and the brain", "First aid basics", "Your healthy habits plan"], "history": ["Ancient Mesopotamia", "The first writing", "The Silk Road", "The Maya and the Aztecs", "Vikings", "The Mughal Empire", "Explorers and maps", "The printing press", "The Renaissance", "The Industrial Revolution", "Trains and steam", "Famous women in history", "Gandhi and peaceful change", "The World Wars, simply", "Space race", "The internet age", "Make your family timeline"], "art": ["Patterns", "Texture", "Portraits", "Landscapes", "Sculpture", "Clay modelling", "Printmaking", "Comics", "Animation", "Photography", "Art around the world", "Singing", "Rhythm games", "Music from many countries", "Writing a song", "Dance and movement", "Your art show"], "words": ["Pronouns", "Prepositions", "Conjunctions", "Plurals", "Prefixes and suffixes", "Synonyms and antonyms", "Homophones", "Paragraphs", "Speech marks", "Writing instructions", "Writing a letter", "Persuasive writing", "Reading for clues", "Fables and morals", "Myths and legends", "Editing your work", "Write and share a book"]};CLASSES.forEach(c=>(X[c.id]||[]).forEach(t=>c.stages.push({t,sub:"",live:1})));
+ CLASSES.push({id:"craft",name:"Craft Class",t:"mila",color:"#2FB38A",blurb:"Fold, cut, glue, paint, sew and weave: real crafts you can make at home, safely.",stages:["What is craft?", "Safe crafting: scissors and glue", "Paper folding basics", "Origami frog", "Paper snowflakes", "Pop-up cards", "Paper plate masks", "Toilet roll animals", "Cardboard robot", "Egg carton caterpillar", "Salt dough ornaments", "Pinch pots", "Potato stamps", "Leaf prints", "Marbled paper", "Simple sewing stitches", "Finger knitting", "Friendship bracelets", "Weaving on a card loom", "Rangoli patterns", "Kites", "Bird feeders", "Popsicle stick bridges", "Upcycling old clothes", "Plan and make your own craft"].map(t=>({t,sub:"",live:1}))});
  CLASSES.push({id:"langs",name:"Languages Class",t:"sofia",color:"#E0457B",blurb:"Say hello in many languages, learn Sign Language, Braille and Morse code, then have a tiny conversation.",stages:["Why learn a new language?", "Hello around the world", "Counting 1 to 10 in Spanish", "Colours in French", "Family words in Hindi", "Chinese: tones and ni hao", "Portuguese: greetings", "German: animals", "Japanese: hiragana basics", "Arabic: right to left", "Days of the week in Spanish", "Food words in French", "Sign Language: the alphabet A to M", "Sign Language: the alphabet N to Z", "Sign Language: hello, thank you, please", "Sign Language: family signs", "Sign Language: feelings", "Sign Language: numbers 1 to 10", "Braille: reading with fingers", "Morse code", "Asking questions in Spanish", "Talking about yourself in French", "Same word, many languages", "How babies learn to talk", "Have a tiny conversation"].map(t=>({t,sub:"",live:1}))})})();
 
 
@@ -1094,7 +1101,7 @@ async function trClass(c){
 const LIVE={};
 /* a live stage of a Star Class: written by the teacher from the stage title, kept in the class's own progress */
 async function liveStage(c,si){
- const tc=await trClass(c),v=await liveLesson(c.stages[si].t,c.id==="langs"?"langs":c.id,c.t,1),st=v.stages[0];
+ const tc=await trClass(c),v=await liveLesson(c.stages[si].t,c.id,c.t,1),st=v.stages[0];
  const o={...tc,stages:tc.stages.slice()};o.stages[si]={...st,t:tc.stages[si].t,sub:""};return o;
 }
 async function liveLesson(topic,k,tk,part=1){
@@ -1138,6 +1145,7 @@ const GLYPH={
  history:`<path d="M4 20h16M5 9.5h14M12 4l8 4.5H4zM7 9.5V18M12 9.5V18M17 9.5V18"/>`,
  art:`<path d="M9.5 17.5V6l10-2.2v11.5"/><circle cx="7" cy="17.5" r="2.6" fill="#fff"/><circle cx="17" cy="15.3" r="2.6" fill="#fff"/>`,
  me:`<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>`,
+ craft:`<circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.8 8.2L20 17.5M8.8 15.8L20 6.5"/>`,
  langs:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>`,
  words:`<path d="M4 5h16v11H9.5L4 20z"/><path d="M7.8 13.3l2-5 2 5M8.5 11.8h2.6M13.6 10.4c.8-.6 2.6-.6 2.6.9v2M16.2 12c-1.2-.2-2.8 0-2.8 1 0 .9 1.7 1 2.8.3"/>`,
  teach:`<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#fff" stroke="none"/>`,
@@ -1483,7 +1491,7 @@ const NV_PATH={
  zh:{F:["zh/zh_CN/huayan/medium/zh_CN-huayan-medium",0],M:["zh/zh_CN/huayan/medium/zh_CN-huayan-medium",0]}
 };
 /* teacher -> [voice, pitch]; pitch > 1 is a little higher (speed is kept the same) */
-const NV_T={leo:["M",.95],byte:["F",1.05],luna:["F",1],penny:["F",.95],fizz:["M",1.05],max:["M",1],rosa:["F",.98],kai:["M",1.02],amara:["F",1.08],raj:["M",.9],iris:["F",1.12],theo:["M",1.08],sofia:["F",1.1]};
+const NV_T={leo:["M",.95],byte:["F",1.05],luna:["F",1],penny:["F",.95],fizz:["M",1.05],max:["M",1],rosa:["F",.98],kai:["M",1.02],amara:["F",1.08],raj:["M",.9],iris:["F",1.12],theo:["M",1.08],sofia:["F",1.1],mila:["F",1.04]};
 const NV={w:null,n:0,P:{},ready:{},done:{},prog:{},broken:false};
 const nvCan=()=>onSite&&!NV.broken&&typeof Worker!=="undefined"&&typeof WebAssembly!=="undefined"&&"caches" in window&&typeof BigInt64Array!=="undefined";
 const nvOn=()=>nvCan()&&S.nat!==false;

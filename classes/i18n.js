@@ -13,7 +13,7 @@ en:{
  chipSimple:"Say it simpler",chipMore:"Tell me more",chipEx:"Give an example",chipWhy:"Why?",
  ask:"Ask", askT:"Ask {t} a question", askPh:"Type your question…", send:"Send", thinking:"{t} is thinking…", askLimit:"You asked a lot of questions today! Try again tomorrow.", askFail:"I couldn't answer that one. Try asking another way.", listen:"Speak", voiceDl:"Getting {t}'s voice ready… {p}%", voiceSkip:"Start now", nat:"Natural", phoneV:"Phone", dlVoices:"Download voices now", dlDone:"Natural voices are ready on this device.", dlSize:"Natural voices download once (about 80 MB for each language), then work without internet.", dlWait:"Downloading… {p}%",
  you:"You", pitch:"Every subject is an app. Every teacher is a contact. Tap a class and your AI teacher calls you, explains it on a shared screen, then gives you a quiz.", title:"Star Steps Classes", morning:"Good morning", afternoon:"Good afternoon", evening:"Good evening", friend:"friend",
- count:"9,600+ classes · 6 languages · free", upNext:"Up next", tapCall:"Tap to call", teachers:"Teachers", messages:"Messages",
+ count:"10,000+ classes · 6 languages · free", upNext:"Up next", tapCall:"Tap to call", teachers:"Teachers", messages:"Messages",
  search:"Search", settings:"Settings",meP:"Me",burst:"day streak!", star:"Star Classes", home:"Home", teaches:"teaches this app", classes:"classes", done:"done",
  searchPh:"What do you want to learn?", searchGo:"Call a teacher", searchHint:"Type anything: volcanoes, sharks, the Moon, fractions…",
  age:"Age", lang:"Language", name:"Your name", namePh:"Your first name", voice:"Teacher voice", on:"On", off:"Off", save:"Save", saved:"Saved!",
@@ -39,7 +39,7 @@ en:{
  close:"Close! The robot stopped before the star. Add more steps and run again.", gameIntro:"Here's your level, {name}. Avoid the grey rocks and reach the star.",
  gameLoop:"Here's your level, {name}. Build the path, and make blocks repeat. Remember: {m} blocks or fewer.",
  tooMany:"You reached the star, but you used {n} blocks. Tap the number on a block to repeat it, and try again with {m} or fewer!",
- subj:{ai:"AI & Robots",code:"Coding",space:"Space",money:"Money",sci:"Science Lab",math:"Math Tricks",animals:"Animals",earth:"Earth",body:"My Body",history:"History",art:"Art & Music",words:"Words",langs:"Languages"},
+ subj:{ai:"AI & Robots",code:"Coding",space:"Space",money:"Money",sci:"Science Lab",math:"Math Tricks",animals:"Animals",earth:"Earth",body:"My Body",history:"History",art:"Art & Music",words:"Words",langs:"Languages",craft:"Craft"},
  ages:{"5-7":"5 to 7","8-10":"8 to 10","11-12":"11 to 12"}
 },
 hi:{
@@ -47,7 +47,7 @@ hi:{
  chipSimple:"और आसान बताओ",chipMore:"और बताओ",chipEx:"एक उदाहरण दो",chipWhy:"ऐसा क्यों?",
  ask:"पूछो", askT:"{t} से सवाल पूछो", askPh:"अपना सवाल लिखो…", send:"भेजो", thinking:"{t} सोच रहे हैं…", askLimit:"आज तुमने बहुत सवाल पूछ लिए! कल फिर पूछना।", askFail:"इसका जवाब नहीं दे पाया। किसी और तरह से पूछो।", listen:"बोलो", voiceDl:"{t} की आवाज़ तैयार हो रही है… {p}%", voiceSkip:"अभी शुरू करो", nat:"असली जैसी", phoneV:"फ़ोन की", dlVoices:"आवाज़ें अभी डाउनलोड करो", dlDone:"असली जैसी आवाज़ें इस डिवाइस पर तैयार हैं।", dlSize:"असली जैसी आवाज़ें एक बार डाउनलोड होती हैं (हर भाषा के लिए लगभग 80 MB), फिर बिना इंटरनेट चलती हैं।", dlWait:"डाउनलोड हो रहा है… {p}%",
  you:"तुम", pitch:"हर विषय एक ऐप है। हर टीचर एक कॉन्टैक्ट है। किसी क्लास पर टैप करो, तुम्हारा AI टीचर तुम्हें कॉल करेगा, स्क्रीन पर समझाएगा, और फिर एक क्विज़ देगा।", title:"Star Steps क्लासेस", morning:"सुप्रभात", afternoon:"नमस्ते", evening:"शुभ संध्या", friend:"दोस्त",
- count:"9,600+ क्लासेस · 6 भाषाएँ · फ़्री", upNext:"अगली क्लास", tapCall:"कॉल करने के लिए टैप करो", teachers:"टीचर्स", messages:"मैसेज",
+ count:"10,000+ क्लासेस · 6 भाषाएँ · फ़्री", upNext:"अगली क्लास", tapCall:"कॉल करने के लिए टैप करो", teachers:"टीचर्स", messages:"मैसेज",
  search:"सर्च", settings:"सेटिंग्स",meP:"मैं",burst:"दिन की स्ट्रीक!", star:"Star क्लासेस", home:"होम", teaches:"यह ऐप पढ़ाते हैं", classes:"क्लासेस", done:"पूरी",
  searchPh:"तुम क्या सीखना चाहते हो?", searchGo:"टीचर को कॉल करो", searchHint:"कुछ भी लिखो: ज्वालामुखी, शार्क, चाँद, भिन्न…",
  age:"उम्र", lang:"भाषा", name:"तुम्हारा नाम", namePh:"अपना पहला नाम", voice:"टीचर की आवाज़", on:"चालू", off:"बंद", save:"सेव करो", saved:"सेव हो गया!",
@@ -72,7 +72,7 @@ hi:{
  close:"बहुत पास! रोबोट स्टार से पहले रुक गया। और कदम जोड़ो और फिर चलाओ।", gameIntro:"यह रहा तुम्हारा लेवल, {name}। ग्रे पत्थरों से बचो और स्टार तक पहुँचो।",
  gameLoop:"यह रहा तुम्हारा लेवल, {name}। रास्ता बनाओ और ब्लॉक दोहराओ। याद रखो: {m} या कम ब्लॉक।",
  tooMany:"तुम स्टार तक पहुँच गए, पर {n} ब्लॉक लगे। ब्लॉक का नंबर दबाकर उसे दोहराओ, और {m} या कम ब्लॉक से फिर कोशिश करो!",
- subj:{ai:"AI और रोबोट",code:"कोडिंग",space:"अंतरिक्ष",money:"पैसा",sci:"साइंस लैब",math:"मैथ ट्रिक्स",animals:"जानवर",earth:"पृथ्वी",body:"मेरा शरीर",history:"इतिहास",art:"कला और संगीत",words:"शब्द",langs:"भाषाएँ"},
+ subj:{ai:"AI और रोबोट",code:"कोडिंग",space:"अंतरिक्ष",money:"पैसा",sci:"साइंस लैब",math:"मैथ ट्रिक्स",animals:"जानवर",earth:"पृथ्वी",body:"मेरा शरीर",history:"इतिहास",art:"कला और संगीत",words:"शब्द",langs:"भाषाएँ",craft:"क्राफ़्ट"},
  ages:{"5-7":"5 से 7","8-10":"8 से 10","11-12":"11 से 12"}
 },
 es:{
@@ -80,7 +80,7 @@ es:{
  chipSimple:"Dilo más fácil",chipMore:"Cuéntame más",chipEx:"Dame un ejemplo",chipWhy:"¿Por qué?",
  ask:"Preguntar", askT:"Pregúntale a {t}", askPh:"Escribe tu pregunta…", send:"Enviar", thinking:"{t} está pensando…", askLimit:"¡Hoy hiciste muchas preguntas! Vuelve a intentarlo mañana.", askFail:"No pude responder esa. Prueba a preguntarlo de otra forma.", listen:"Hablar", voiceDl:"Preparando la voz de {t}… {p}%", voiceSkip:"Empezar ya", nat:"Natural", phoneV:"Teléfono", dlVoices:"Descargar voces ahora", dlDone:"Las voces naturales están listas en este dispositivo.", dlSize:"Las voces naturales se descargan una vez (unos 80 MB por idioma) y luego funcionan sin internet.", dlWait:"Descargando… {p}%",
  you:"Tú", pitch:"Cada materia es una app. Cada profe es un contacto. Toca una clase y tu profe IA te llama, te lo explica en una pantalla compartida y luego te hace un quiz.", title:"Clases Star Steps", morning:"Buenos días", afternoon:"Buenas tardes", evening:"Buenas noches", friend:"amigo",
- count:"9.600+ clases · 6 idiomas · gratis", upNext:"Siguiente", tapCall:"Toca para llamar", teachers:"Profes", messages:"Mensajes",
+ count:"10.000+ clases · 6 idiomas · gratis", upNext:"Siguiente", tapCall:"Toca para llamar", teachers:"Profes", messages:"Mensajes",
  search:"Buscar", settings:"Ajustes",meP:"Eu",burst:"dias seguidos!",meP:"Yo",burst:"¡días seguidos!", star:"Clases Star", home:"Inicio", teaches:"enseña esta app", classes:"clases", done:"hechas",
  searchPh:"¿Qué quieres aprender?", searchGo:"Llamar a un profe", searchHint:"Escribe lo que quieras: volcanes, tiburones, la Luna, fracciones…",
  age:"Edad", lang:"Idioma", name:"Tu nombre", namePh:"Tu nombre", voice:"Voz del profe", on:"Sí", off:"No", save:"Guardar", saved:"¡Guardado!",
@@ -105,7 +105,7 @@ es:{
  close:"¡Casi! El robot se paró antes de la estrella. Añade más pasos y ejecútalo otra vez.", gameIntro:"Aquí está tu nivel, {name}. Evita las rocas grises y llega a la estrella.",
  gameLoop:"Aquí está tu nivel, {name}. Construye el camino y haz que los bloques se repitan. Recuerda: {m} bloques o menos.",
  tooMany:"Llegaste a la estrella, pero usaste {n} bloques. Toca el número de un bloque para repetirlo, ¡y prueba con {m} o menos!",
- subj:{ai:"IA y robots",code:"Programación",space:"Espacio",money:"Dinero",sci:"Laboratorio",math:"Trucos de mates",animals:"Animales",earth:"La Tierra",body:"Mi cuerpo",history:"Historia",art:"Arte y música",words:"Palabras",langs:"Idiomas"},
+ subj:{ai:"IA y robots",code:"Programación",space:"Espacio",money:"Dinero",sci:"Laboratorio",math:"Trucos de mates",animals:"Animales",earth:"La Tierra",body:"Mi cuerpo",history:"Historia",art:"Arte y música",words:"Palabras",langs:"Idiomas",craft:"Manualidades"},
  ages:{"5-7":"5 a 7","8-10":"8 a 10","11-12":"11 a 12"}
 },
 fr:{
@@ -113,7 +113,7 @@ fr:{
  chipSimple:"Dis-le plus simplement",chipMore:"Dis-m'en plus",chipEx:"Donne un exemple",chipWhy:"Pourquoi ?",
  ask:"Demander", askT:"Pose une question à {t}", askPh:"Écris ta question…", send:"Envoyer", thinking:"{t} réfléchit…", askLimit:"Tu as posé beaucoup de questions aujourd'hui ! Réessaie demain.", askFail:"Je n'ai pas pu répondre. Essaie de demander autrement.", listen:"Parler", voiceDl:"Préparation de la voix de {t}… {p} %", voiceSkip:"Commencer", nat:"Naturelle", phoneV:"Téléphone", dlVoices:"Télécharger les voix", dlDone:"Les voix naturelles sont prêtes sur cet appareil.", dlSize:"Les voix naturelles se téléchargent une fois (environ 80 Mo par langue), puis marchent sans internet.", dlWait:"Téléchargement… {p} %",
  you:"Toi", pitch:"Chaque matière est une appli. Chaque prof est un contact. Touche un cours : ton prof IA t’appelle, t’explique tout sur un écran partagé, puis te pose un quiz.", title:"Cours Star Steps", morning:"Bonjour", afternoon:"Bon après-midi", evening:"Bonsoir", friend:"ami",
- count:"9 600+ cours · 6 langues · gratuit", upNext:"Prochain cours", tapCall:"Touche pour appeler", teachers:"Profs", messages:"Messages",
+ count:"10 000+ cours · 6 langues · gratuit", upNext:"Prochain cours", tapCall:"Touche pour appeler", teachers:"Profs", messages:"Messages",
  search:"Chercher", settings:"Réglages",meP:"Moi",burst:"jours d'affilée !", star:"Cours Star", home:"Accueil", teaches:"enseigne cette appli", classes:"cours", done:"faits",
  searchPh:"Qu'est-ce que tu veux apprendre ?", searchGo:"Appeler un prof", searchHint:"Écris ce que tu veux : volcans, requins, la Lune, fractions…",
  age:"Âge", lang:"Langue", name:"Ton prénom", namePh:"Ton prénom", voice:"Voix du prof", on:"Oui", off:"Non", save:"Enregistrer", saved:"Enregistré !",
@@ -138,7 +138,7 @@ fr:{
  close:"Presque ! Le robot s'est arrêté avant l'étoile. Ajoute des pas et relance.", gameIntro:"Voici ton niveau, {name}. Évite les rochers gris et atteins l'étoile.",
  gameLoop:"Voici ton niveau, {name}. Construis le chemin et fais répéter les blocs. N'oublie pas : {m} blocs ou moins.",
  tooMany:"Tu as atteint l'étoile, mais avec {n} blocs. Touche le nombre d'un bloc pour le répéter, et réessaie avec {m} ou moins !",
- subj:{ai:"IA et robots",code:"Programmation",space:"Espace",money:"Argent",sci:"Labo de sciences",math:"Astuces de maths",animals:"Animaux",earth:"La Terre",body:"Mon corps",history:"Histoire",art:"Art et musique",words:"Les mots",langs:"Langues"},
+ subj:{ai:"IA et robots",code:"Programmation",space:"Espace",money:"Argent",sci:"Labo de sciences",math:"Astuces de maths",animals:"Animaux",earth:"La Terre",body:"Mon corps",history:"Histoire",art:"Art et musique",words:"Les mots",langs:"Langues",craft:"Bricolage"},
  ages:{"5-7":"5 à 7","8-10":"8 à 10","11-12":"11 à 12"}
 },
 pt:{
@@ -146,7 +146,7 @@ pt:{
  chipSimple:"Fale mais fácil",chipMore:"Conte mais",chipEx:"Dê um exemplo",chipWhy:"Por quê?",
  ask:"Perguntar", askT:"Pergunte para {t}", askPh:"Escreva sua pergunta…", send:"Enviar", thinking:"{t} está pensando…", askLimit:"Você fez muitas perguntas hoje! Tente de novo amanhã.", askFail:"Não consegui responder essa. Tente perguntar de outro jeito.", listen:"Falar", voiceDl:"Preparando a voz de {t}… {p}%", voiceSkip:"Começar já", nat:"Natural", phoneV:"Celular", dlVoices:"Baixar vozes agora", dlDone:"As vozes naturais estão prontas neste aparelho.", dlSize:"As vozes naturais baixam uma vez (cerca de 80 MB por idioma) e depois funcionam sem internet.", dlWait:"Baixando… {p}%",
  you:"Você", pitch:"Cada matéria é um app. Cada professor é um contato. Toque numa aula e seu professor IA liga para você, explica numa tela compartilhada e depois faz um quiz.", title:"Aulas Star Steps", morning:"Bom dia", afternoon:"Boa tarde", evening:"Boa noite", friend:"amigo",
- count:"9.600+ aulas · 6 idiomas · grátis", upNext:"Próxima", tapCall:"Toque para ligar", teachers:"Professores", messages:"Mensagens",
+ count:"10.000+ aulas · 6 idiomas · grátis", upNext:"Próxima", tapCall:"Toque para ligar", teachers:"Professores", messages:"Mensagens",
  search:"Buscar", settings:"Ajustes", star:"Aulas Star", home:"Início", teaches:"ensina este app", classes:"aulas", done:"feitas",
  searchPh:"O que você quer aprender?", searchGo:"Ligar para um professor", searchHint:"Escreva o que quiser: vulcões, tubarões, a Lua, frações…",
  age:"Idade", lang:"Idioma", name:"Seu nome", namePh:"Seu primeiro nome", voice:"Voz do professor", on:"Sim", off:"Não", save:"Salvar", saved:"Salvo!",
@@ -171,7 +171,7 @@ pt:{
  close:"Quase! O robô parou antes da estrela. Adicione mais passos e rode de novo.", gameIntro:"Aqui está seu nível, {name}. Desvie das pedras cinza e chegue à estrela.",
  gameLoop:"Aqui está seu nível, {name}. Monte o caminho e faça os blocos repetirem. Lembre-se: {m} blocos ou menos.",
  tooMany:"Você chegou à estrela, mas usou {n} blocos. Toque no número de um bloco para repetir e tente de novo com {m} ou menos!",
- subj:{ai:"IA e robôs",code:"Programação",space:"Espaço",money:"Dinheiro",sci:"Laboratório",math:"Truques de matemática",animals:"Animais",earth:"Terra",body:"Meu corpo",history:"História",art:"Arte e música",words:"Palavras",langs:"Idiomas"},
+ subj:{ai:"IA e robôs",code:"Programação",space:"Espaço",money:"Dinheiro",sci:"Laboratório",math:"Truques de matemática",animals:"Animais",earth:"Terra",body:"Meu corpo",history:"História",art:"Arte e música",words:"Palavras",langs:"Idiomas",craft:"Artesanato"},
  ages:{"5-7":"5 a 7","8-10":"8 a 10","11-12":"11 a 12"}
 },
 zh:{
@@ -179,7 +179,7 @@ zh:{
  chipSimple:"说得更简单些",chipMore:"再多讲一点",chipEx:"举个例子",chipWhy:"为什么？",
  ask:"提问", askT:"向{t}提问", askPh:"写下你的问题……", send:"发送", thinking:"{t} 正在思考……", askLimit:"你今天问了好多问题！明天再来问吧。", askFail:"这个问题我没能回答。换个方式问问看。", listen:"说话", voiceDl:"正在准备{t}的声音…… {p}%", voiceSkip:"现在开始", nat:"自然", phoneV:"手机", dlVoices:"现在下载声音", dlDone:"自然声音已在这台设备上准备好。", dlSize:"自然声音只需下载一次（每种语言约 80 MB），之后无需联网也能用。", dlWait:"正在下载…… {p}%",
  you:"你", pitch:"每个科目都是一个应用，每位老师都是一个联系人。点一节课，你的 AI 老师就会打给你，在共享屏幕上讲解，然后给你出个小测验。", title:"Star Steps 课堂", morning:"早上好", afternoon:"下午好", evening:"晚上好", friend:"朋友",
- count:"9600+ 节课 · 6 种语言 · 免费", upNext:"下一节", tapCall:"点一下打电话", teachers:"老师", messages:"消息",
+ count:"10000+ 节课 · 6 种语言 · 免费", upNext:"下一节", tapCall:"点一下打电话", teachers:"老师", messages:"消息",
  search:"搜索", settings:"设置",meP:"我",burst:"天连续学习！", star:"Star 精品课", home:"主页", teaches:"教这个应用", classes:"节课", done:"已完成",
  searchPh:"你想学什么？", searchGo:"打给老师", searchHint:"想学什么都可以写：火山、鲨鱼、月亮、分数……",
  age:"年龄", lang:"语言", name:"你的名字", namePh:"你的名字", voice:"老师的声音", on:"开", off:"关", save:"保存", saved:"已保存！",
@@ -204,7 +204,7 @@ zh:{
  close:"差一点！机器人在星星前面停下了。再加几步，然后运行。", gameIntro:"{name}，这是你的关卡。躲开灰色石头，走到星星那里。",
  gameLoop:"{name}，这是你的关卡。搭好路线，让积木重复。记住：最多 {m} 块积木。",
  tooMany:"你到达了星星，但用了 {n} 块积木。点积木上的数字让它重复，再用 {m} 块或更少试一次！",
- subj:{ai:"AI 与机器人",code:"编程",space:"太空",money:"金钱",sci:"科学实验室",math:"数学妙招",animals:"动物",earth:"地球",body:"我的身体",history:"历史",art:"艺术与音乐",words:"语言文字",langs:"语言"},
+ subj:{ai:"AI 与机器人",code:"编程",space:"太空",money:"金钱",sci:"科学实验室",math:"数学妙招",animals:"动物",earth:"地球",body:"我的身体",history:"历史",art:"艺术与音乐",words:"语言文字",langs:"语言",craft:"手工"},
  ages:{"5-7":"5-7 岁","8-10":"8-10 岁","11-12":"11-12 岁"}
 }
 };
