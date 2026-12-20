@@ -14,7 +14,7 @@ const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const SITE = Deno.env.get("SITE_URL") ?? "https://starsteps.zeroorigine.com";
 const ALLOWED = (Deno.env.get("ALLOWED_ORIGINS") ?? SITE).split(",").map((s) => s.trim())
-  .concat(["https://starsteps.zeroorigine.com", "http://localhost:8765", "http://127.0.0.1:8765"]);
+  .concat(["https://starsteps.zeroorigine.com", "http://localhost:8765", "http://127.0.0.1:8765", "http://localhost:8766"]);
 const LIMIT = Number(Deno.env.get("CLASSES_DAILY_LIMIT") ?? 25);
 const GLOBAL = Number(Deno.env.get("CLASSES_GLOBAL_LIMIT") ?? 3000);
 const ASK_LIMIT = Number(Deno.env.get("CLASSES_ASK_LIMIT") ?? 40);
@@ -30,7 +30,7 @@ const LANGS: Record<string, string> = {
   zh: "Simplified Chinese (Mandarin, for children)",
 };
 const AGES: Record<string, string> = { "5-7": "5 to 7", "8-10": "8 to 10", "11-12": "11 to 12" };
-const SUBJECTS = ["ai", "code", "space", "money", "sci", "math", "animals", "earth", "body", "history", "art", "words", "langs"];
+const SUBJECTS = ["ai", "code", "space", "money", "sci", "math", "animals", "earth", "body", "history", "art", "words", "langs", "craft"];
 
 function cors(req: Request): Record<string, string> {
   const o = req.headers.get("origin") ?? "";
@@ -133,7 +133,7 @@ function cleanLesson(v: any, maxLines = 7, quizN = 3): any {
 }
 
 async function factCheck(key: string, lesson: any, lang: string): Promise<string[]> {
-  const sys = `You are a strict fact-checker for a children's lesson (written in ${LANGS[lang]}). Check: (1) every spoken line ("say") and every slide point is TRUE and well established; (2) in each quiz question the FIRST option is correct and the other two options are clearly wrong; (3) nothing is unsuitable for a child. Ignore style. Return only JSON: {"problems":["short description in English", ...]} with an empty list if everything is correct.`;
+  const sys = `You are a strict fact-checker for a children's lesson (written in ${LANGS[lang]}). Report ONLY real mistakes: (1) a spoken line ("say") or slide point that is FALSE; (2) a quiz question whose FIRST option is not correct, or where another option is ALSO correct; (3) anything unsuitable or unsafe for a child. Do NOT report: style, wording, a slide that leaves out a detail the teacher says, a wrong option that is merely believable, a quiz answer the lesson did not explain in full, or a pronunciation guide that is a reasonable simple approximation. Every problem you list must name a statement that is false or unsafe; if a statement is true and safe, it is not a problem. Return only JSON: {"problems":["short description in English", ...]} with an empty list if everything is correct.`;
   try {
     const lines = lesson.lines.map((l: any) => ({ say: l[0], slide: l[1] }));
     const raw = await claude(key, MODEL, sys, JSON.stringify({ lines, quiz: lesson.quiz }), 2000);
@@ -225,6 +225,13 @@ This is a LANGUAGE lesson. The topic names the language being learned (for examp
 - One line gives a short culture fact about where the language is spoken.
 - Line 9 recaps all the new words. The quiz asks what words mean or how to say something.
 - For SIGN LANGUAGE (American Sign Language unless another is named): describe each sign in simple steps: which hand shape, where the hand goes, and how it moves. Say that sign languages are full languages, and that different countries have different sign languages. Put the sign's English meaning inside « » with the hand steps after it.`;
+// craft lessons (subject "craft"): a real make-it-at-home activity, safely
+const CRAFTADD = `
+This is a CRAFT lesson: the child will make the thing named in the topic at home.
+- Line 2 lists what you need (cheap, safe household things: paper, card, glue stick, child-safe scissors, tape, crayons, string, recycled boxes and rolls). Never hot glue, craft knives, needles for young children, matches, candles, or anything sharp or hot.
+- Lines 3 to 8 are the steps, one clear step per line, in order. Say "ask a grown-up to help" for any cutting of thick card or any tricky step.
+- One line shares where the craft comes from or a fun fact about it.
+- Line 9 recaps the steps and suggests one way to make it your own (colours, a name, a pattern). The quiz asks about the steps, the materials and staying safe.`;
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
@@ -250,7 +257,7 @@ Deno.serve(async (req: Request) => {
       const sup = part === 3 || req.headers.has("authorization") ? await isSuper(req) : false;
       if (part === 3 && !sup) return json(req, 200, { ok: false, locked: true, reason: "super" });
       const lim = sup ? LIMIT * 4 : LIMIT, pk = (part === 1 ? "" : `|p${part}`) + (part === 3 ? "" : "|v2"), nL = part === 3 ? 10 : 11, nQ = part === 3 ? 5 : 3;
-      const sysP = (part === 3 ? PRIVATE(age) : RULES("en", age) + (part === 2 ? PART2 : "")) + (subject === "langs" ? LANGADD : "");
+      const sysP = (part === 3 ? PRIVATE(age) : RULES("en", age) + (part === 2 ? PART2 : "")) + (subject === "langs" ? LANGADD : subject === "craft" ? CRAFTADD : "");
       const ckey = lang === "en" ? `topic|${slug(topic)}|en|${age}${pk}` : `topic|${slug(topic)}|${lang}|${age}|t3${pk}`;
       const hit = await cached(ckey);
       if (hit) return json(req, 200, { ...hit, cached: true });
@@ -262,13 +269,14 @@ Deno.serve(async (req: Request) => {
         const ask = `Topic the child picked: ${JSON.stringify(topic)}${subject ? ` (subject: ${subject})` : ""}.`;
         let lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask, part === 3 ? 4000 : 3600)), nL, nQ);
         if (!lesson.ok) return json(req, 200, lesson.reason ? { ...lesson, reason: await tr1(key, lesson.reason, lang) } : lesson);
-        let problems = await factCheck(key, lesson, "en");
-        if (problems.length) {
-          lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask + `\nA reviewer found these problems in a first draft; avoid them all:\n- ${problems.join("\n- ")}`, part === 3 ? 4000 : 3600)), nL, nQ);
+        let problems = await factCheck(key, lesson, "en"), seen: string[] = [];
+        for (let round = 0; problems.length && round < 2; round++) {
+          seen = seen.concat(problems);
+          lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask + `\nA reviewer found these problems in earlier drafts; avoid them all:\n- ${seen.join("\n- ")}`, part === 3 ? 4000 : 3600)), nL, nQ);
           if (!lesson.ok) return json(req, 200, lesson);
           problems = await factCheck(key, lesson, "en");
-          if (problems.length) return json(req, 200, { ok: false, reason: "check_failed", problems });
         }
+        if (problems.length) return json(req, 200, { ok: false, reason: "check_failed", problems });
         en = { ...lesson, model: lastModel, checked: true };
         await store(enKey, "topic", "en", subject, en.title, en);
       }

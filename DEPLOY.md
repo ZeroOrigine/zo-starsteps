@@ -340,3 +340,4 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 - Classes: new Craft subject (Ms. Mila, 240 topics) and a 25-stage Craft Star Class. 14 subjects, 3,360 topics.
 - v51: Classes home: small time in the corner, Google-style search box with live results and voice search.
 - v52: avatars redrawn (rosy-cheek kid faces, 15 hairstyles, laughing mouths) + 15 character pictures copied from Nova (Jagdish's own artwork).
+- v53 (one combined deploy): Pip emotes redrawn exactly like the game Pip, with stronger animation; 35 avatar characters (15 from Nova + 20 new); face extras; avatar bobs and blinks; streak flame and avatar in the Classes top-right. Server: database social tables applied; classes function v19 (10-line lessons, Languages and Craft rules, fact-check only real mistakes, 3 tries).

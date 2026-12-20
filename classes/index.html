@@ -21,6 +21,12 @@ button{font:inherit;cursor:pointer;border:0}button:focus-visible,input:focus-vis
 .clock .ctop{position:absolute;left:4px;top:-6px;display:flex;gap:8px;align-items:baseline;text-align:left}
 .clock .ctop b{display:inline;font:800 17px/1 var(--hd)!important;letter-spacing:0;text-shadow:0 1px 3px #0008}
 .clock .ctop span{font-size:13px}
+.cme{position:absolute;right:4px;top:-12px;display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;z-index:5}
+.cfl{display:flex;align-items:center;gap:4px;background:#ffffff22;border:1px solid #ffffff33;border-radius:99px;padding:5px 11px 5px 9px;font:800 16px var(--hd);backdrop-filter:blur(6px)}
+.cfl.on svg{animation:cflk .6s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes cflk{to{transform:scale(1.12,1.18)}}
+.clock .cfl b{display:inline;font:800 16px/1 var(--hd)!important;letter-spacing:0;text-shadow:none}
+.cav{width:42px;height:42px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 4px 12px #0005;display:grid;place-items:center;background:#ffffff33}
+.cav svg{display:block;width:42px;height:42px}
 .hello{margin-top:26px!important;font-size:clamp(22px,3.4vw,30px)!important}
 .hsrch{position:relative;display:flex;align-items:center;gap:10px;max-width:620px;margin:14px auto 8px;background:#fff;color:#4b34c9;border-radius:99px;padding:6px 8px 6px 18px;box-shadow:0 8px 28px #0004}
 .hsrch input{flex:1;min-width:0;border:0;outline:0;background:none;font:800 18px Nunito,sans-serif;color:#1d1534;padding:10px 0}
@@ -259,7 +265,7 @@ body{background:#140c33}
   <div class="pin" id="pin">
    <div class="sbar" id="sbar"><span id="sTime">9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.7 10.7 0 0 0 8 .6 10.7 10.7 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.6c1.4 0 2.7.5 3.6 1.4l1.4-1.4A7 7 0 0 0 8 4.2a7 7 0 0 0-5 1.9l1.4 1.4c1-.9 2.2-1.4 3.6-1.4zM8 9.5l1.9 1.9L8 13.3 6.1 11.4z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
    <div class="home" id="home">
-    <div class="clock"><div class="ctop"><b id="cTimeBig">9:41</b><span id="cDate"></span></div><div class="hello" id="hello"></div><form class="hsrch" id="hForm" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="hQ" maxlength="70" autocomplete="off" enterkeyhint="go" aria-label="Search classes"><button type="button" class="hmic" id="hMic" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><ul class="hres" id="hRes" hidden></ul></form><div class="cnt" id="cnt"></div></div>
+    <div class="clock"><a class="cme" id="cMe" href="/profile/" aria-label="My profile"><span class="cfl"><svg width="18" height="21" viewBox="0 0 120 140"><path d="M60 4 C88 34 70 52 84 64 C92 44 104 56 104 80 C104 112 84 136 60 136 C36 136 16 112 16 82 C16 60 30 50 34 64 C40 44 36 26 60 4Z" fill="#ff7a1a"/><path d="M60 46 C74 64 66 74 76 82 C80 74 88 82 86 96 C84 118 72 128 60 128 C46 128 34 118 34 100 C34 88 42 82 46 90 C48 74 50 62 60 46Z" fill="#ffd24a"/></svg><b id="cStk">0</b></span><span class="cav" id="cAv"></span></a><div class="ctop"><b id="cTimeBig">9:41</b><span id="cDate"></span></div><div class="hello" id="hello"></div><form class="hsrch" id="hForm" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="hQ" maxlength="70" autocomplete="off" enterkeyhint="go" aria-label="Search classes"><button type="button" class="hmic" id="hMic" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><ul class="hres" id="hRes" hidden></ul></form><div class="cnt" id="cnt"></div></div>
     <button class="next glass" id="upNext"></button>
     <div class="grid" id="apps"></div>
     <div class="wid glass"><h3 id="starH"></h3><p id="starP"></p><div class="row6" id="starRow"></div></div>
@@ -462,7 +468,7 @@ body{background:#140c33}
 <script src="i18n.js"></script>
 <script src="catalog.js"></script>
 <script>/* shared profile, Pip and streak burst: only on the Star Steps site */
-if(/zeroorigine\.com$/.test(location.hostname)||location.hostname==="localhost")["/js/ss-account.js","/js/pip.js","/js/ss-social.js","/js/ss-streak.js"].forEach(u=>document.write('<script src="'+u+'"><\/script>'))</script>
+if(/zeroorigine\.com$/.test(location.hostname)||location.hostname==="localhost")["/js/ss-account.js","/js/pip.js","/js/ss-avatar.js","/js/ss-social.js","/js/ss-streak.js"].forEach(u=>document.write('<script src="'+u+'"><\/script>'))</script>
 <script src="videos.js"></script>
 <script src="a/keys.js"></script>
 <script>
@@ -1200,7 +1206,7 @@ function applySize(){const p=$("#pin");p.classList.remove("sz-s","sz-l");if(S.si
 async function renderHome(){
  applySize();
  tick();
- $("#cnt").textContent=T("count");
+ $("#cnt").textContent=T("count");drawCorner();
  $("#apps").innerHTML=SUBJECTS.map(s=>{const d=doneIn(s.k);return`<button class="app" data-app="${s.k}">${d?`<span class="bdg">${d}</span>`:""}${icon(s.k,s.c1,s.c2)}<em>${esc(subjName(s.k))}</em></button>`}).join("");
  const unread=TEACHERS().filter(k=>!S.read.includes(today()+k)).length;
  $("#dock").innerHTML=DOCK.map(([g,lab,c1,c2,scr])=>`<button data-scr="${scr}">${g==="msg"&&unread?`<span class="bdg red">${unread}</span>`:""}${icon(g,c1,c2,26)}<span>${esc(T(lab))}</span></button>`).join("");
@@ -1854,6 +1860,7 @@ async function finish(c,si,res){
  clearInterval(timerI);
  const e=$("#endc");e.hidden=false;
  if(dayN&&window.SSStreak)setTimeout(()=>SSStreak.show(Math.max(dayN,shared?shared.streak:0),T("burst")),500);
+ try{drawCorner()}catch(e){}
  const pre=ctl.pre;
  e.innerHTML=`<div class="box"><h3>${esc(res.pass?(next?T("unlocked",{n:si+2}):c.live?T("passed"):T("classDone")):T("almost"))}</h3>
  <div class="bigstars">${[0,1,2].map(k=>starSVG(k<(res.pass?res.stars:0),40)).join("")}</div>
@@ -1996,6 +2003,13 @@ async function openCert(k){
 }
 
 
+
+/* top-right: day streak and the child's own avatar, both open the profile */
+function drawCorner(){const el=$("#cMe");if(!el)return;
+ if(!onSite)el.href="https://starsteps.zeroorigine.com/profile/";
+ const n=Math.max(streakNow(),window.SSSocial?SSSocial.streak():0);$("#cStk").textContent=n;el.querySelector(".cfl").classList.toggle("on",n>0);
+ const p=window.SSSocial?SSSocial.profile():{};
+ $("#cAv").innerHTML=window.SSAvatar?SSAvatar.svg(p.avatar||{hair:"short",top:"star"},42):`<b style="font:800 18px var(--hd)">${esc((S.name.trim()[0]||"?").toUpperCase())}</b>`}
 /* home search: type and pick a class, or ask the teacher about anything */
 (()=>{const q=$("#hQ"),box=$("#hRes"),f=$("#hForm");if(!q)return;
  const ph=()=>{q.placeholder=T("searchPh")};ph();setInterval(ph,3000);
