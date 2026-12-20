@@ -42,6 +42,15 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v43 (2026-12-20): Classes page is no longer a phone; one video per topic
+- Classes home is a full-screen page: top bar (Teachers, Messages, Search, Settings) and one section of
+  class cards per subject, with "See all". No phone frame, status bar, app icons or dock.
+- Settings > Screen size: Small / Medium / Large (S.size, classes sz-s / sz-l on #pin).
+- classes/videos.js adds VTOP[subject][topic index] = [youtube id, title, channel]: 679 of 1,008 topics have
+  a checked on-topic video (search + channel allowlist + title match + oEmbed). The teacher plays it after
+  the 2nd line. Topics with no good video show none. Rebuild: yt/topics.py then yt/buildv.py (not in repo).
+- sw.js starsteps-v43.
+
 ## v41 (2026-12-20): Library gets real photos and reasoning pages
 - Every one of the 32 books gains 4 pages: "See it for real" (2 real photos), "How do we know?" (1 photo +
   the evidence), "The discovery" (1 photo + the story of who found it out), and a photo credits page.
