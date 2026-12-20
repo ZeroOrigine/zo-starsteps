@@ -6,6 +6,8 @@
 //                                                              stage, or a subject's topic titles)
 //   ask      {question, mode, line, history, topic, context, teacher, lang, age, device} -> the teacher answers
 //            a child during a call: any question on the topic, or simpler / more / example / why (checked, never cached)
+//   lesson part: 1 basics (default), 2 how it works, 3 Private Class (Super members only: longer, evidence,
+//   discovery story, common mistake, what-if, 5 questions). Super members also get 4x new classes and 5x questions.
 // New AI writes are limited per device per day (CLASSES_DAILY_LIMIT, default 25) and overall (CLASSES_GLOBAL_LIMIT, 3000).
 // The Claude key is the same one Nova uses: secret ANTHROPIC_API_KEY, or app_config.anthropic_api_key.
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -33,7 +35,7 @@ const SUBJECTS = ["ai", "code", "space", "money", "sci", "math", "animals", "ear
 function cors(req: Request): Record<string, string> {
   const o = req.headers.get("origin") ?? "";
   const ok = ALLOWED.includes(o) || /^https:\/\/[a-z0-9-]+\.claudeusercontent\.com$/.test(o) || /^https:\/\/([a-z0-9-]+\.)?claude\.ai$/.test(o);
-  return { "Access-Control-Allow-Origin": ok ? o : ALLOWED[0], "Access-Control-Allow-Headers": "content-type",
+  return { "Access-Control-Allow-Origin": ok ? o : ALLOWED[0], "Access-Control-Allow-Headers": "content-type, authorization",
     "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
 }
 function json(req: Request, status: number, body: unknown): Response {
@@ -64,6 +66,18 @@ async function take(device: string, limit = LIMIT): Promise<{ ok: boolean; globa
   if (!r.ok) return { ok: false, global: false };
   const rows = await r.json(); const row = Array.isArray(rows) ? rows[0] : rows;
   return { ok: !!row?.ok, global: Number(row?.global_used ?? 0) >= GLOBAL };
+}
+// Super members (Private Classes): the page sends the parent's Supabase session token; my_plan() says what they pay for
+async function isSuper(req: Request): Promise<boolean> {
+  if (Deno.env.get("CLASSES_PRIVATE_OPEN") === "1") return true;   // owner switch: open Private Classes to everyone (free preview, testing)
+  const auth = req.headers.get("authorization") ?? "";
+  if (!/^Bearer [A-Za-z0-9._-]{20,}$/.test(auth)) return false;
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/my_plan`, { method: "POST", headers: { apikey: SB_SERVICE, Authorization: auth, "Content-Type": "application/json" }, body: "{}" });
+    if (!r.ok) return false;
+    const rows = await r.json(); const row = Array.isArray(rows) ? rows[0] : rows;
+    return !!row && row.tier === "super" && !!row.entitled;
+  } catch { return false; }
 }
 async function sha(s: string): Promise<string> {
   const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
@@ -103,18 +117,18 @@ function parseJSON(t: string): any {
   throw new Error("no_json");
 }
 // one lesson: 4-6 spoken lines (first greets {name}, last invites the quiz), slides of 2-4 short points, 3 questions
-function cleanLesson(v: any): any {
+function cleanLesson(v: any, maxLines = 7, quizN = 3): any {
   if (!v || v.ok === false) return { ok: false, reason: clip(v?.reason, 200) || "Let's try a different topic." };
-  const lines = (Array.isArray(v.lines) ? v.lines : []).slice(0, 7).map((l: any) => {
+  const lines = (Array.isArray(v.lines) ? v.lines : []).slice(0, maxLines).map((l: any) => {
     const say = clip(l?.say, 320);
     const sl = l?.slide && l.slide.h ? { h: clip(l.slide.h, 60), b: (Array.isArray(l.slide.b) ? l.slide.b : []).slice(0, 4).map((x: any) => clip(x, 90)).filter(Boolean) } : null;
     return say ? [say, sl && sl.b.length ? sl : null] : null;
   }).filter(Boolean);
-  const quiz = (Array.isArray(v.quiz) ? v.quiz : []).slice(0, 3).map((q: any) => {
+  const quiz = (Array.isArray(v.quiz) ? v.quiz : []).slice(0, quizN).map((q: any) => {
     const o = (Array.isArray(q?.o) ? q.o : []).slice(0, 3).map((x: any) => clip(x, 80)).filter(Boolean);
     return q?.q && o.length === 3 && new Set(o).size === 3 ? { q: clip(q.q, 200), o, why: clip(q.why, 200) } : null;
   }).filter(Boolean);
-  if (lines.length < 4 || quiz.length < 3) throw new Error("shape");
+  if (lines.length < 4 || quiz.length < quizN) throw new Error("shape");
   return { ok: true, title: clip(v.title, 60), lines, quiz };
 }
 
@@ -122,7 +136,7 @@ async function factCheck(key: string, lesson: any, lang: string): Promise<string
   const sys = `You are a strict fact-checker for a children's lesson (written in ${LANGS[lang]}). Check: (1) every spoken line ("say") and every slide point is TRUE and well established; (2) in each quiz question the FIRST option is correct and the other two options are clearly wrong; (3) nothing is unsuitable for a child. Ignore style. Return only JSON: {"problems":["short description in English", ...]} with an empty list if everything is correct.`;
   try {
     const lines = lesson.lines.map((l: any) => ({ say: l[0], slide: l[1] }));
-    const raw = await claude(key, MODEL, sys, JSON.stringify({ lines, quiz: lesson.quiz }), 1500);
+    const raw = await claude(key, MODEL, sys, JSON.stringify({ lines, quiz: lesson.quiz }), 2000);
     const v = parseJSON(raw);
     return (Array.isArray(v.problems) ? v.problems : []).map((x: any) => clip(x, 200)).filter(Boolean).slice(0, 8);
   } catch (e) { console.error("factcheck", String(e)); return ["check_error: " + String((e as Error)?.message ?? e).slice(0, 60)]; }
@@ -162,6 +176,24 @@ async function tr1(key: string, text: string, lang: string): Promise<string> {
   try { return (await translate(key, [text], lang))[0]; } catch { return text; }
 }
 
+const PART2 = `\nThis is CLASS 2 of 3 on this topic ("How it works"). The child already knows the basics from class 1, so do not repeat them: go one level deeper. Explain HOW and WHY it works, step by step, cause then effect, with one everyday comparison. Quiz questions ask "why" or "what happens next", not simple names.`;
+const PRIVATE = (age: string) => `You write one PRIVATE CLASS for Star Steps, a one-to-one deep lesson for a paying member: an AI teacher explains a topic to one child on a pretend video call, then asks a 5-question quiz. It must be clearly richer than a normal class: real reasoning, the evidence, and the story of how people found it out.
+Language: English. Child's age: ${AGES[age] ?? "8 to 10"}.
+Safety: for children. If the topic is not suitable for a child, return {"ok":false,"reason":"<one kind sentence suggesting a nearby topic>"}.
+Accuracy: only well-established facts. Give a person's name or a date only if you are certain of it; otherwise say "long ago" or "scientists". If something is not settled, say scientists are still finding out.
+Return only JSON: {"ok":true,"title":"2-5 word class title","lines":[{"say":"...","slide":{"h":"short heading","b":["short point","short point","short point"]} or null}, ...],"quiz":[{"q":"question","o":["correct answer","wrong answer","wrong answer"],"why":"one short sentence giving the reason"} x5]}
+Exactly 9 lines, in this order:
+1. Greeting with the exact placeholder {name}; say this is their private class and ask one curious question about the topic. slide null.
+2. The big idea in plain words. Slide heading starts "The big idea".
+3. How it works, step by step, cause then effect. Slide heading starts "How it works".
+4. Go deeper: one more level of detail most children do not know. Slide heading starts "Go deeper".
+5. How do we know? The evidence, experiment or observation that shows it is true. Slide heading starts "How do we know?".
+6. The story: how people found this out or how it was first made. Slide heading starts "The story".
+7. A common mistake: something many people believe about this that is wrong, and why. Slide heading starts "Common mistake". The slide states the TRUTH, not the mistake.
+8. Think like a scientist: a "what would happen if" question, then the reasoned answer. Slide heading starts "What if".
+9. Invite the child to the quiz: 3 of 5 right to pass. slide null.
+Each "say" is spoken aloud: at most 40 words, short sentences, simple words, warm, no lists, no emoji, no markdown. Slide points at most 9 words; every slide point is TRUE.
+Quiz: 5 questions; at least 3 are reasoning questions ("why", "how do we know", "what would happen if"). The FIRST option is the correct one (the app shuffles); wrong options are believable but clearly wrong.`;
 const RULES = (lang: string, age: string) => `You write one short lesson for Star Steps Classes, a free learning app where an AI teacher explains a topic to a child on a pretend video call, then asks a 3-question quiz.
 Language: write EVERY word of the JSON values in ${LANGS[lang]}.
 Child's age: ${AGES[age] ?? "8 to 10"}.
@@ -199,20 +231,25 @@ Deno.serve(async (req: Request) => {
       const age = AGES[body?.age] ? String(body.age) : "8-10";
       const subject = SUBJECTS.includes(body?.subject) ? String(body.subject) : null;
       if (topic.length < 2) return json(req, 400, { error: "no_topic" });
-      const ckey = lang === "en" ? `topic|${slug(topic)}|en|${age}` : `topic|${slug(topic)}|${lang}|${age}|t3`;
+      const part = [2, 3].includes(Number(body?.part)) ? Number(body.part) : 1;
+      const sup = part === 3 || req.headers.has("authorization") ? await isSuper(req) : false;
+      if (part === 3 && !sup) return json(req, 200, { ok: false, locked: true, reason: "super" });
+      const lim = sup ? LIMIT * 4 : LIMIT, pk = part === 1 ? "" : `|p${part}`, nL = part === 3 ? 10 : 7, nQ = part === 3 ? 5 : 3;
+      const sysP = part === 3 ? PRIVATE(age) : RULES("en", age) + (part === 2 ? PART2 : "");
+      const ckey = lang === "en" ? `topic|${slug(topic)}|en|${age}${pk}` : `topic|${slug(topic)}|${lang}|${age}|t3${pk}`;
       const hit = await cached(ckey);
       if (hit) return json(req, 200, { ...hit, cached: true });
       if (!key) return json(req, 503, { error: "not_configured" });
-      const enKey = `topic|${slug(topic)}|en|${age}`;
+      const enKey = `topic|${slug(topic)}|en|${age}${pk}`;
       let en = lang === "en" ? null : await cached(enKey);
       if (!en) {
-        const t = await take(device); if (!t.ok) return busy(t.global);
+        const t = await take(device, lim); if (!t.ok) return busy(t.global);
         const ask = `Topic the child picked: ${JSON.stringify(topic)}${subject ? ` (subject: ${subject})` : ""}.`;
-        let lesson = cleanLesson(parseJSON(await claude(key, MODEL, RULES("en", age), ask, 2200)));
+        let lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask, part === 3 ? 4000 : 2200)), nL, nQ);
         if (!lesson.ok) return json(req, 200, lesson.reason ? { ...lesson, reason: await tr1(key, lesson.reason, lang) } : lesson);
         let problems = await factCheck(key, lesson, "en");
         if (problems.length) {
-          lesson = cleanLesson(parseJSON(await claude(key, MODEL, RULES("en", age), ask + `\nA reviewer found these problems in a first draft; avoid them all:\n- ${problems.join("\n- ")}`, 2200)));
+          lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask + `\nA reviewer found these problems in a first draft; avoid them all:\n- ${problems.join("\n- ")}`, part === 3 ? 4000 : 2200)), nL, nQ);
           if (!lesson.ok) return json(req, 200, lesson);
           problems = await factCheck(key, lesson, "en");
           if (problems.length) return json(req, 200, { ok: false, reason: "check_failed", problems });
@@ -225,7 +262,7 @@ Deno.serve(async (req: Request) => {
       const flat: string[] = [en.title];
       en.lines.forEach((l: any) => { flat.push(l[0]); if (l[1]) { flat.push(l[1].h); l[1].b.forEach((x: string) => flat.push(x)); } });
       en.quiz.forEach((q: any) => { flat.push(q.q); q.o.forEach((x: string) => flat.push(x)); flat.push(q.why); });
-      const t2 = await take(device); if (!t2.ok) return busy(t2.global);
+      const t2 = await take(device, lim); if (!t2.ok) return busy(t2.global);
       const tr = await review(key, flat, await translate(key, flat, lang), lang);
       let i = 0; const nx = () => tr[i++];
       const out: any = { ok: true, title: nx(), lines: [], quiz: [], checked: true, from: "en" };
@@ -265,7 +302,7 @@ Deno.serve(async (req: Request) => {
       const age = AGES[body?.age] ? String(body.age) : "8-10";
       if (q.length < 2) return json(req, 400, { error: "no_question" });
       if (!key) return json(req, 503, { error: "not_configured" });
-      const t = await take(device + "-ask", ASK_LIMIT); if (!t.ok) return busy(t.global);
+      const t = await take(device + "-ask", (await isSuper(req)) ? ASK_LIMIT * 5 : ASK_LIMIT); if (!t.ok) return busy(t.global);
       const want: Record<string, string> = {
         simple: "Say THE IDEA again in much simpler words, as if to a 5-year-old, with one comparison to something from everyday life (toys, food, home, playground). Keep its meaning; do not switch to another idea.",
         more: "Tell them 2 to 4 more interesting, true facts connected to THE IDEA and today's topic that were not already said.",

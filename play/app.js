@@ -13647,10 +13647,10 @@ const PRICE={
              note:"That works out at $5.00 a month, well over a third off paying monthly."}
   },
   super:{
-    monthly:{amt:"$12.99",per:"per month",tier:"$12.99 / month",
+    monthly:{amt:"$14.99",per:"per month",tier:"$14.99 / month",
              note:"One subscription covers up to 4 children."},
-    yearly: {amt:"$89.99",per:"per year",tier:"$89.99 / year",save:"Save 42%",
-             note:"That works out at $7.50 a month, over 40% off paying monthly."}
+    yearly: {amt:"$89.99",per:"per year",tier:"$89.99 / year",save:"Save 50%",
+             note:"That works out at $7.50 a month, 50% off paying monthly."}
   },
 };
 
@@ -15667,7 +15667,7 @@ const PHRASE={
   "每一课永远免费。Super 免去等待，并增添深度。"],
 "Monthly":["मासिक","Mensual","Mensuel","Mensal","按月"],
 "Yearly":["वार्षिक","Anual","Annuel","Anual","按年"],
-"Save 42%":["42% बचाएँ","Ahorra 42%","Économise 42%","Economize 42%","省 42%"],
+"Save 50%":["50% बचाएँ","Ahorra 50%","Économise 50%","Economize 50%","省 50%"],
 "Save 37%":["37% बचाएँ","Ahorra 37%","Économise 37%","Economize 37%","省 37%"],
 "per month":["प्रति माह","al mes","par mois","por mês","每月"],
 "One subscription covers up to 4 children.":["एक सदस्यता 4 बच्चों तक के लिए।","Una suscripción para hasta 4 niños.","Un abonnement pour 4 enfants maximum.","Uma assinatura para até 4 crianças.","一份订阅最多可供 4 个孩子使用。"],

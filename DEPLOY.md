@@ -42,6 +42,20 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v40 (2026-12-19): 3 classes per topic, Private Classes, class videos, Nova icon, rooms
+- Classes: every topic opens a topic screen with Class 1 (basics), Class 2 (how it works, unlocks after
+  Class 1 is passed) and a Private Class (Super only). 1,008 topics x 3 = 3,024 classes.
+- Private Class: edge function `classes` v16, lesson `part:3`, checked on the server with my_plan() and the
+  caller's bearer token. Not Super -> {ok:false,locked:true}. Secret CLASSES_PRIVATE_OPEN=1 opens it to all.
+- Class videos: classes/videos.js (38 YouTube videos, checked by oEmbed). Teacher plays one before the quiz
+  (youtube-nocookie embed). Ask box pauses the video. Settings has a Videos On/Off switch. Site only.
+- Teacher rooms: one animated background per subject (parts/scenes.js in the classes source).
+- Nova icon: animated constellation star (js/nova.js LOGO()).
+- Super monthly is $14.99 for new buyers (Stripe price_1UobOBLeCACOzc7T7emHwJ0c). Old $12.99 price stays
+  for existing subscribers (prices row super_monthly_live_legacy1299). Yearly unchanged at $89.99.
+  Stripe TEST mode price is still $12.99.
+- sw.js starsteps-v40.
+
 ## v39 (2026-12-19): clearer text + Ask the teacher answers anything about the topic
 - Bigger, higher-contrast captions (18px desktop / 16.5px phone, near-black box), slide points, quiz options,
   home labels and dock labels (style#readable at the end of classes/index.html).

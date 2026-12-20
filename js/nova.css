@@ -4,7 +4,31 @@
 .ssn-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ssn-ink)}
 .ssn-btn .ssn-orb{width:26px;height:26px}
 .ssn-btn[aria-expanded="true"]{display:none}
-.ssn-orb{display:inline-block;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#cfe4ff 28%,#4b6fd6 70%,#141a3a 100%);box-shadow:0 0 14px rgba(143,184,255,.85)}
+.ssn-orb{position:relative;display:inline-block;flex:0 0 auto;width:30px;height:30px;border-radius:50%;overflow:visible;
+ background:radial-gradient(circle at 50% 50%,#3a2014 0%,#1a1311 62%,#100c0b 100%);box-shadow:0 0 0 1.5px rgba(239,138,60,.55),0 0 14px rgba(239,138,60,.55)}
+.ssn-orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(1px 1px at 22% 30%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 76% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 78%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 18% 72%,#ffd9b0 50%,transparent 51%)}
+.ssn-orb .nv-logo{position:absolute;inset:-14%;width:128%;height:128%}
+.ssn-orb.big{width:40px;height:40px}
+.ssn-btn .ssn-orb{width:34px;height:34px}
+.nv-logo .nv-spin{transform-origin:50px 51px;animation:nv-spin 36s linear infinite}
+.nv-logo .nv-glow{transform-origin:50px 51px;animation:nv-breathe 3.4s ease-in-out infinite}
+.nv-logo .nv-core{transform-origin:50px 51px;animation:nv-pulse 2.4s ease-in-out infinite}
+.nv-logo .nv-rays{transform-origin:50px 51px;animation:nv-rays 6s linear infinite}
+.nv-logo .nv-node{transform-box:fill-box;transform-origin:center;animation:nv-node 2.8s ease-in-out infinite}
+.nv-logo .nv-tw path{transform-box:fill-box;transform-origin:center;animation:nv-tw 2.2s ease-in-out infinite}
+@keyframes nv-spin{to{transform:rotate(360deg)}}
+@keyframes nv-breathe{0%,100%{opacity:.75;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes nv-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes nv-rays{0%{transform:rotate(0) scale(1);opacity:.5}50%{transform:rotate(45deg) scale(1.15);opacity:.85}100%{transform:rotate(90deg) scale(1);opacity:.5}}
+@keyframes nv-node{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:1}}
+@keyframes nv-tw{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.ssn-btn:hover .nv-logo .nv-spin{animation-duration:6s}
+.ssn-btn:hover .ssn-orb{box-shadow:0 0 0 2px rgba(239,138,60,.8),0 0 22px rgba(239,138,60,.9)}
+.ssn-btn .ssn-orb::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(239,138,60,.7);animation:nv-ring 2.8s ease-out infinite}
+@keyframes nv-ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.nv-word{font-family:"Avenir Next","Helvetica Neue",system-ui,sans-serif!important;font-weight:400!important;font-size:21px!important;letter-spacing:.01em;line-height:1}
+.nv-word i{display:inline-block;width:.24em;height:.24em;margin-left:.06em;background:#ef8a3c;vertical-align:baseline}
+@media (prefers-reduced-motion:reduce){.nv-logo *{animation:none!important}.ssn-btn .ssn-orb::after{display:none}}
 .ssn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:min(400px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;background:var(--ssn-bg);color:var(--ssn-ink);border:3px solid var(--ssn-ink);border-radius:22px;box-shadow:6px 6px 0 var(--ssn-ink);overflow:hidden}
 .ssn[hidden]{display:none!important}
 .ssn-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;background:var(--ssn-card);border-bottom:3px solid var(--ssn-ink)}
