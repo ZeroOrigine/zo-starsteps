@@ -42,6 +42,20 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v47 (2026-12-20): daily streak + 36 badges, talk to the teacher by voice, printable certificates
+- Streak: a finished class marks the day (local date, S.days). Home card shows the flame, this week's 7 days,
+  best streak. End card shows "Day N of your streak!".
+- Badges (36): first class, 3/7/14/30-day streaks, 25/100/300 stars, 10 questions, 10 videos, all 12 subjects,
+  a Private Class, 5 classes per subject (12), each 8-stage Star Class (12). New Badges screen in the dock.
+  The end card celebrates new badges with confetti.
+- Talk: pink Talk button in the call (browsers with speech recognition: Chrome, Edge, Safari). It listens,
+  shows the words live, sends when the child stops, the teacher answers aloud, then listens again.
+  Saying "continue" (in the class language) returns to the lesson. Typing still works everywhere.
+- Certificate: after the last stage of a Star Class. Drawn on a canvas (2000x1414) with the child's name,
+  the 8 stages, stars, date, teacher signature and portrait, gold seal, number. Print (landscape),
+  Download PNG, Share. Badges screen lists all earned certificates.
+- sw.js starsteps-v47.
+
 ## v46 (2026-12-20): 12 teachers, 8-stage Star Classes, Private Classes on the home screen
 - 6 new teachers, one per subject: Ranger Rosa (Animals), Explorer Kai (Earth), Dr. Amara (My Body),
   Professor Raj (History), Ms. Iris (Art & Music), Mr. Theo (Words). Each has avatar, eye colour,
