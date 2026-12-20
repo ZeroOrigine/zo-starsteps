@@ -15,6 +15,26 @@ button{font:inherit;cursor:pointer;border:0}button:focus-visible,input:focus-vis
 .btn{background:var(--pur);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;min-height:44px}
 .btn.y{background:var(--sun);color:#221a3d}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* home: small time in the corner, a big search box in the middle */
+.clock{position:relative;padding-top:6px}
+.clock .ctop{position:absolute;left:4px;top:-6px;display:flex;gap:8px;align-items:baseline;text-align:left}
+.clock .ctop b{display:inline;font:800 17px/1 var(--hd)!important;letter-spacing:0;text-shadow:0 1px 3px #0008}
+.clock .ctop span{font-size:13px}
+.hello{margin-top:26px!important;font-size:clamp(22px,3.4vw,30px)!important}
+.hsrch{position:relative;display:flex;align-items:center;gap:10px;max-width:620px;margin:14px auto 8px;background:#fff;color:#4b34c9;border-radius:99px;padding:6px 8px 6px 18px;box-shadow:0 8px 28px #0004}
+.hsrch input{flex:1;min-width:0;border:0;outline:0;background:none;font:800 18px Nunito,sans-serif;color:#1d1534;padding:10px 0}
+.hsrch input::placeholder{color:#8a80a8}
+.hmic{border:0;background:#efe9ff;color:#7b4bff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hmic.on{background:#ff5c8a;color:#fff;animation:hpulse 1s infinite}@keyframes hpulse{50%{box-shadow:0 0 0 8px #ff5c8a44}}
+.hres{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;list-style:none;margin:0;padding:6px;background:#fff;border-radius:20px;box-shadow:0 14px 40px #0006;max-height:min(60vh,420px);overflow:auto;text-align:left}
+.hres li button{width:100%;border:0;background:none;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;font:800 15px Nunito,sans-serif;color:#1d1534;text-align:left}
+.hres li button:hover,.hres li button:focus{background:#f3eeff;outline:0}
+.hres .ico{width:34px;height:34px;border-radius:10px;flex:none}
+.hres small{display:block;color:#7a7194;font-size:12px}
+.hres .ask{color:#7b4bff}
+.clock .hres span,.clock .hres small{text-shadow:none!important;opacity:1}
+@media(max-width:480px){.hsrch input{font-size:16px}.hello{margin-top:24px!important}}
 </style></head><body>
 <style>
 body{background:#140c33}
@@ -239,7 +259,7 @@ body{background:#140c33}
   <div class="pin" id="pin">
    <div class="sbar" id="sbar"><span id="sTime">9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.7 10.7 0 0 0 8 .6 10.7 10.7 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.6c1.4 0 2.7.5 3.6 1.4l1.4-1.4A7 7 0 0 0 8 4.2a7 7 0 0 0-5 1.9l1.4 1.4c1-.9 2.2-1.4 3.6-1.4zM8 9.5l1.9 1.9L8 13.3 6.1 11.4z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
    <div class="home" id="home">
-    <div class="clock"><b id="cTimeBig">9:41</b><span id="cDate"></span><div class="hello" id="hello"></div><div class="cnt" id="cnt"></div></div>
+    <div class="clock"><div class="ctop"><b id="cTimeBig">9:41</b><span id="cDate"></span></div><div class="hello" id="hello"></div><form class="hsrch" id="hForm" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="hQ" maxlength="70" autocomplete="off" enterkeyhint="go" aria-label="Search classes"><button type="button" class="hmic" id="hMic" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><ul class="hres" id="hRes" hidden></ul></form><div class="cnt" id="cnt"></div></div>
     <button class="next glass" id="upNext"></button>
     <div class="grid" id="apps"></div>
     <div class="wid glass"><h3 id="starH"></h3><p id="starP"></p><div class="row6" id="starRow"></div></div>
@@ -1975,6 +1995,23 @@ async function openCert(k){
  await paint();
 }
 
+
+/* home search: type and pick a class, or ask the teacher about anything */
+(()=>{const q=$("#hQ"),box=$("#hRes"),f=$("#hForm");if(!q)return;
+ const ph=()=>{q.placeholder=T("searchPh")};ph();setInterval(ph,3000);
+ const draw=()=>{const v=q.value.trim(),lv=v.toLowerCase();if(lv.length<2){box.hidden=true;box.innerHTML="";return}
+  const hits=[];for(const s of SUBJECTS){CATALOG[s.k].forEach((en,i)=>{if(hits.length>=8)return;const x=titleNow(s.k,i);if(x.toLowerCase().includes(lv)||en.toLowerCase().includes(lv))hits.push([s,i,x])})}
+  box.innerHTML=hits.map(([s,i,x])=>`<li><button type="button" data-k="${s.k}" data-i="${i}">${icon(s.k,s.c1,s.c2,20)}<span>${esc(x)}<small>${esc(subjName(s.k))} · ${esc(TEACH[s.t].name)}</small></span></button></li>`).join("")+
+   `<li><button type="button" class="ask" data-ask="1">${phoneSVG(20)}<span>${esc(T("searchGo"))}: “${esc(v)}”</span></button></li>`;box.hidden=false};
+ q.addEventListener("input",draw);q.addEventListener("focus",draw);
+ document.addEventListener("click",e=>{if(!f.contains(e.target))box.hidden=true});
+ const askIt=()=>{const v=q.value.trim();if(v.length<2)return;box.hidden=true;callFree(v,guessSubj(v))};
+ box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;box.hidden=true;if(b.dataset.ask)return askIt();openTopic(b.dataset.k,+b.dataset.i)});
+ f.addEventListener("submit",e=>{e.preventDefault();const first=box.querySelector("[data-k]");first?first.click():askIt()});
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#hMic");
+ if(!SR){mic.hidden=true}else mic.onclick=()=>{const r=new SR();r.lang=({hi:"hi-IN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",zh:"zh-CN"})[S.lang]||"en-US";mic.classList.add("on");
+  r.onresult=e=>{q.value=e.results[0][0].transcript;draw();q.focus()};r.onend=()=>mic.classList.remove("on");r.onerror=()=>mic.classList.remove("on");try{r.start()}catch(e){mic.classList.remove("on")}};
+})();
 /* ── boot ─────────────────────────────────────────────── */
 function start(d){
  load(d);
