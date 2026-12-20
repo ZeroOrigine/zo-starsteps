@@ -42,6 +42,14 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v41 (2026-12-20): Library gets real photos and reasoning pages
+- Every one of the 32 books gains 4 pages: "See it for real" (2 real photos), "How do we know?" (1 photo +
+  the evidence), "The discovery" (1 photo + the story of who found it out), and a photo credits page.
+  1,038 -> 1,166 pages. 128 photos in library/img/*.webp (8.3 MB), all from Wikimedia Commons.
+- Licences and authors: tools/library/reasoning_photos.json. Public list: /library/credits.html.
+- Rebuild: python3 tools/library/reasoning.py (idempotent; text in tools/library/reasoning_text.py).
+- lib.js renders page kinds photo / how / story / credits. sw.js starsteps-v41.
+
 ## v40 (2026-12-19): 3 classes per topic, Private Classes, class videos, Nova icon, rooms
 - Classes: every topic opens a topic screen with Class 1 (basics), Class 2 (how it works, unlocks after
   Class 1 is passed) and a Private Class (Super only). 1,008 topics x 3 = 3,024 classes.

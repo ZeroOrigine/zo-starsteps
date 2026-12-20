@@ -181,3 +181,14 @@ footer.lf a{color:var(--accent);display:inline-block;padding:6px 2px}
 .bk.kid .dl dt{font-size:18px}.bk.kid .dl dd{font-size:16px}
 .bk.kid .qs{font-size:18px}
 @media (prefers-reduced-motion:reduce){.bk.kid .cover .pip,.bk.kid .endp .pip{animation:none}}
+
+/* real photos + reasoning pages (v41) */
+.fig.ph{margin-bottom:6px}
+.fig.ph img{display:block;width:100%;height:clamp(96px,19vh,170px);object-fit:cover;object-position:50% 30%;border-radius:10px;background:#e9e4f5;box-shadow:0 6px 18px rgba(40,30,80,.2)}
+.in.gal .fig.ph img{height:clamp(96px,20vh,176px)}
+.fig.ph.tall{justify-items:center;text-align:center}.fig.ph.tall img{width:auto;max-width:100%;height:clamp(120px,27vh,230px);object-fit:contain;background:none}
+.in.gal .fig.ph.tall img{height:clamp(96px,20vh,176px)}
+.in.how h3,.in.story h3{margin-bottom:8px}
+.in.how .eye{color:#0e8a6a}.in.story .eye{color:#b4541a}
+.cr{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.4;color:var(--muted)}.cr li{margin-bottom:5px;word-break:break-word}.cr b{color:inherit;font-weight:700;display:block}
+.bk.kid .fig.ph img{border-radius:18px;box-shadow:0 6px 0 #f3d9a0,0 12px 20px rgba(120,80,20,.18)}

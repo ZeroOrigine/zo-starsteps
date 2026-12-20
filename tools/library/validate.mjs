@@ -23,7 +23,7 @@ for(const file of process.argv.slice(2)){
  const total=P.length+3;if(total<23||total>54)errs.push('total pages '+total+' not in 23–54');
  const kinds={};const [wmin,wmax]=BUDGET[gr]||[50,200];
  P.forEach((pg,i)=>{const at='page '+(i+1)+' ('+pg.k+')';kinds[pg.k]=(kinds[pg.k]||0)+1;
-  if(!['ch','try','quiz','big','words','think'].includes(pg.k)){errs.push(at+': unknown k');return;}
+  if(!['ch','try','quiz','big','words','think','photo','how','story','credits'].includes(pg.k)){errs.push(at+': unknown k');return;}
   if(pg.art&&!sceneOk(pg.art.s))errs.push(at+': unknown scene '+pg.art.s);
   if(pg.k==='ch'){if(!pg.h)errs.push(at+': no heading');if(!Array.isArray(pg.p)||!pg.p.length)errs.push(at+': p must be a non-empty array');else{const n=pg.p.reduce((a,x)=>a+words(x),0);if(n<wmin||n>wmax)errs.push(at+': '+n+' words, budget '+wmin+'–'+wmax);if(pg.p.some(x=>/\n/.test(x)))errs.push(at+': no line breaks inside paragraphs');}
    if(!pg.art)warn.push(at+': no picture');if(pg.art&&!pg.cap)warn.push(at+': picture without caption');}
