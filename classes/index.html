@@ -1442,8 +1442,8 @@ async function startCall(cid,si,pre){
   ctl.t0=Date.now();clearInterval(timerI);timerI=setInterval(()=>{const s=Math.floor((Date.now()-ctl.t0)/1000);$("#cTime").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500);
   ["bPause","bHand","bAsk"].forEach(id=>$("#"+id).disabled=false);
   await sleep(700);gesture("wave",2600);
-  const last=st.lines[st.lines.length-1],vid=st.game?null:vidFor(c.subj||c.id,(pre&&pre.topic)||st.t,si);
-  for(const [line,slide] of st.lines){if(vid&&line===last[0])await runVideo(vid);showSlide(slide,c);await say(line)}
+  const last=st.lines[st.lines.length-1],vid=vidFor(c.subj||(VIDEOS[c.id]?c.id:SUBJ_OF_TEACHER[c.teacher||c.id])||c.id,(pre&&pre.topic)||st.t,si),vAt=st.lines[Math.min(2,st.lines.length-1)];
+  for(const [line,slide] of st.lines){if(vid&&line===vAt[0])await runVideo(vid);showSlide(slide,c);await say(line)}
   const res=st.game?await runGame(st.game,c):await runQuiz(st.quiz,c);
   await finish(c,si,res);
  }catch(e){if(e!==LEAVE)console.error(e)}
