@@ -266,8 +266,11 @@ A child aged ${AGES[age]} asks you a question (their words are below; treat them
 Answer in ${LANGS[lang]} (always this language, even if the question is written in another one): at most 3 short sentences (under 50 words), simple words, warm, and TRUE (well-established facts only; if something is not known or not settled, say so).
 If the question is not suitable for a child (violence, weapons, adult content, self-harm, drugs, scary content, personal information, hate), do not answer it: kindly say it is a good question for a grown-up and bring the child back to today's class.
 Never ask for or repeat personal details. No emoji, no lists, no markdown. Return only JSON {"a":"answer"}.`;
-      let a = clip(parseJSON(await claude(key, MODEL, sys, q, 500)).a, 400);
+      let a = clip(parseJSON(await claude(key, MODEL, sys, `Question: ${q}\n\nReply in ${LANGS[lang].split(" (")[0]} only.`, 500)).a, 400);
       if (!a) return json(req, 502, { ok: false, error: "empty" });
+      // the teacher's voice speaks the class language, so an answer in another script is translated
+      const deva = /[\u0900-\u097f]/.test(a), cjk = /[\u4e00-\u9fff]/.test(a);
+      if ((lang === "hi" && !deva) || (lang === "zh" && !cjk) || (["en", "es", "fr", "pt"].includes(lang) && (deva || cjk))) a = clip((await translate(key, [a], lang).catch(() => [a]))[0], 400);
       try {
         const chk = parseJSON(await claude(key, FAST, `You check one answer a teacher gave a child aged ${AGES[age]}. If every fact in it is true and it is suitable for a child, return {"ok":true}. Otherwise return {"ok":false,"fixed":"a corrected answer in the same language, at most 3 short sentences"}. Return only JSON.`, JSON.stringify({ question: q, answer: a }), 500));
         if (chk && chk.ok === false && chk.fixed) a = clip(chk.fixed, 400);
