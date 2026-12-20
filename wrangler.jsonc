@@ -4,6 +4,7 @@
   "main": "cf/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "routes": [{ "pattern": "starsteps.zeroorigine.com", "custom_domain": true }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
