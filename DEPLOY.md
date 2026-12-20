@@ -54,7 +54,7 @@ netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for 
 - Certificate: after the last stage of a Star Class. Drawn on a canvas (2000x1414) with the child's name,
   the 8 stages, stars, date, teacher signature and portrait, gold seal, number. Print (landscape),
   Download PNG, Share. Badges screen lists all earned certificates.
-- sw.js starsteps-v47.
+- sw.js starsteps-v48 (v48: certificate fonts load before drawing).
 
 ## v46 (2026-12-20): 12 teachers, 8-stage Star Classes, Private Classes on the home screen
 - 6 new teachers, one per subject: Ranger Rosa (Animals), Explorer Kai (Earth), Dr. Amara (My Body),

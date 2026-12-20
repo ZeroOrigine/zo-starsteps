@@ -1876,8 +1876,11 @@ const badgeIds=()=>new Set(BADGES().filter(b=>b.on).map(b=>b.id));
 /* ── certificate: drawn once on a canvas, then shown, printed, downloaded or shared as the same image ── */
 let certFonts=null;
 function loadCertFonts(){if(certFonts)return certFonts;
- if(!document.getElementById("certFontL")){const l=document.createElement("link");l.id="certFontL";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;900&display=swap";document.head.appendChild(l)}
- return certFonts=Promise.race([Promise.all(["700 40px 'Playfair Display'","900 40px 'Playfair Display'","40px 'Great Vibes'"].map(f=>document.fonts.load(f))).catch(()=>{}),sleep(3500)]);
+ return certFonts=(async()=>{let l=document.getElementById("certFontL");
+  if(!l){l=document.createElement("link");l.id="certFontL";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap";
+   const ready=new Promise(r=>{l.onload=r;l.onerror=r;setTimeout(r,4000)});document.head.appendChild(l);await ready}
+  await Promise.race([Promise.all(["700 40px 'Playfair Display'","900 40px 'Playfair Display'","italic 400 40px 'Playfair Display'","40px 'Great Vibes'"].map(f=>document.fonts.load(f))).catch(()=>{}),sleep(4000)]);
+ })();
 }
 function svgImg(svg){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.includes("xmlns=")?svg:svg.replace("<svg ","<svg xmlns=\"http://www.w3.org/2000/svg\" "))})}
 async function drawCert(k){
@@ -1909,7 +1912,7 @@ async function drawCert(k){
  /* the 8 stages, two columns */
  x.font=`700 27px ${sans}`;x.textAlign="left";c.stages.forEach((st,i)=>{const col=i<4?0:1,row=i%4,px=W/2-560+col*600,py=850+row*44;star(px+14,py-9,13,stars(k,i)?"#e0a800":"#d8d2ea");x.fillStyle="#3b3155";x.fillText(`${T("stageN",{n:i+1})}: ${st.t}`,px+40,py,520)});
  /* stars earned */
- x.textAlign="center";x.font=`800 32px ${sans}`;x.fillStyle="#7a5a00";x.fillText("★ "+T("certStars",{n:got,m:max}),W/2,1060);
+ x.textAlign="center";x.font=`800 32px ${sans}`;x.fillStyle="#7a5a00";x.fillText("★ "+T("certStars",{n:got,m:max}),W/2,1036);
  /* seal with ribbons */
  const sx=W/2,sy=1168;x.fillStyle=s.c1;x.beginPath();x.moveTo(sx-60,sy+40);x.lineTo(sx-88,sy+150);x.lineTo(sx-52,sy+130);x.lineTo(sx-25,sy+158);x.lineTo(sx-5,sy+50);x.fill();x.beginPath();x.moveTo(sx+60,sy+40);x.lineTo(sx+88,sy+150);x.lineTo(sx+52,sy+130);x.lineTo(sx+25,sy+158);x.lineTo(sx+5,sy+50);x.fill();
  x.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,r=i%2?98:110;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();g=x.createRadialGradient(sx-30,sy-30,10,sx,sy,110);g.addColorStop(0,"#ffe58a");g.addColorStop(1,"#c98a00");x.fillStyle=g;x.fill();
