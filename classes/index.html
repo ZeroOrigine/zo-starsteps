@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Star Steps Classes</title>
-<meta name="claude:search" content="Free classes for kids, in 12 subject sections with 3,024 classes. An animated AI teacher joins a video call, explains the lesson on a shared screen, then gives a quiz. Every class works in English, Hindi, Spanish, French, Portuguese and Chinese.">
+<meta name="claude:search" content="Free classes for kids, 12 subject apps hold 3,024 classes, on a home screen that fills a laptop, tablet or phone. An animated AI teacher joins a video call, explains the lesson on a shared screen, then gives a quiz. Every class works in English, Hindi, Spanish, French, Portuguese and Chinese.">
 <link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b1666"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -157,31 +157,29 @@ body{background:#140c33}
 .toast{position:absolute;left:16px;right:16px;bottom:110px;z-index:46;background:#221a3d;color:#fff;border-radius:16px;padding:12px 14px;font-weight:800;text-align:center;animation:pop2 .3s}
 @keyframes pop2{from{transform:translateY(12px);opacity:0}}
 
-/* ── 2026-12-20: no phone. A normal page: top bar, then one section of classes per subject ── */
-#app{display:block;padding:0;min-height:0}.side,.notch,.sbar,.hbar,.clock b,#cDate{display:none!important}
+/* ── 2026-12-20: same apps, widgets and dock, but the screen fills any device (laptop, iPad, iPhone). No phone frame, no fake status bar ── */
+#app{display:block;padding:0;min-height:0}.side,.notch,.sbar,.hbar{display:none!important}
 .phone{width:100%!important;height:100dvh!important;min-height:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:none!important}
-.pin{border-radius:0!important}
-.pdock{left:0;right:0;top:0;bottom:auto;border-radius:0;border-width:0 0 1px;justify-content:flex-end;align-items:center;gap:6px;padding:8px max(14px,calc(50% - 820px));background:#1c1048e6}
-.pdock::before{content:"\2605  Star Steps Classes";font:800 20px var(--hd);margin-right:auto;white-space:nowrap}
-.pdock button{flex-direction:row;gap:8px;font-size:14px;min-width:0;padding:4px 10px 4px 4px;border-radius:14px}.pdock button:hover{background:#ffffff1a}
-.pdock .ico{width:38px;height:38px;border-radius:12px}.pdock .bdg{right:auto;left:26px;top:-4px}
-.home{padding:84px max(16px,calc(50% - 820px)) 48px;scrollbar-width:auto}
-.clock{text-align:left;margin:0 0 14px}.hello{font-size:28px;margin:0}.cnt{font-size:15px}
-.next{max-width:560px}
-.grid{display:block;margin:0}
-.sec{margin:0 0 22px}.sh{display:flex;align-items:center;gap:12px;margin-bottom:10px}.sh .ico{width:46px;height:46px;border-radius:14px;flex:none}
-.sh .st{flex:1;min-width:0}.sh h3{font-size:22px;margin:0}.sh small{font-weight:700;opacity:.85;font-size:13px}
-.more{flex:none;background:#ffffff24;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;min-height:38px}.more:hover{background:#ffffff3a}
-.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--kw,170px),1fr));gap:10px}
-.kc{background:var(--card);color:var(--ink);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:transform .15s}.kc:hover{transform:translateY(-3px)}.kg{grid-template-rows:auto;grid-auto-rows:0;overflow:hidden;row-gap:0;padding-top:4px}.kg>*{margin-bottom:10px}
-.kc .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
-.kc b{font-size:15px;line-height:1.25;flex:1}.kc small{font-weight:800;font-size:12px;color:var(--mut)}
-.wid{margin-bottom:22px}.row6{flex-wrap:wrap}
-.shd{padding:18px max(18px,calc(50% - 400px)) 16px}.sbd{padding:14px max(14px,calc(50% - 400px)) 40px}
-#banner{top:12px;left:auto;right:12px;width:min(380px,calc(100% - 24px))}.toast{bottom:24px;left:50%;right:auto;transform:translateX(-50%);width:min(420px,calc(100% - 32px))}
-.sz-s{--kw:130px}.sz-s .kc{min-height:96px;padding:9px}.sz-s .kc b{font-size:13px}.sz-s .sh h3{font-size:18px}.sz-s .tr b,.sz-s .stp h3{font-size:15px}
-.sz-l{--kw:230px}.sz-l .kc{min-height:150px;padding:16px}.sz-l .kc b{font-size:19px}.sz-l .kc small{font-size:14px}.sz-l .sh h3{font-size:27px}.sz-l .tr b{font-size:19px}.sz-l .stp h3{font-size:21px}.sz-l .hello{font-size:34px}
-@media(max-width:560px){.kg{--kw:140px}.sz-s .kg{--kw:100px}.sz-l .kg{--kw:240px}.kg{grid-template-rows:auto auto}.pdock::before{content:"\2605  Classes";font-size:18px}.pdock button span:not(.ico):not(.bdg){display:none}.pdock button{padding:4px}.home{padding-top:72px}.hello{font-size:22px}.sh h3{font-size:19px}}
+.pin{border-radius:0!important;--ic:62px;--lab:12px}
+.home{padding:calc(18px + env(safe-area-inset-top)) max(18px,calc(50% - 620px)) 130px;scrollbar-width:auto}
+.clock b{font-size:clamp(56px,9vw,104px)}
+.next{max-width:620px;margin-left:auto;margin-right:auto}
+.grid{grid-template-columns:repeat(4,1fr);gap:18px 8px}
+.app .ico{width:var(--ic);height:var(--ic);border-radius:calc(var(--ic)*.29)}.app .ico svg{width:48%;height:48%}
+.app em{font-size:var(--lab);max-width:calc(var(--ic) + 44px)}.bdg{right:calc(50% - var(--ic)/2 - 9px)}
+.pdock{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(14px + env(safe-area-inset-bottom))}
+.sc{width:calc((100% - 20px)/3);min-width:104px}.sc .hs{height:auto;aspect-ratio:4/3}
+.vc{width:calc((100% - 10px)/2);min-width:150px}
+.shd{padding:calc(18px + env(safe-area-inset-top)) max(18px,calc(50% - 420px)) 16px}.sbd{padding:14px max(14px,calc(50% - 420px)) 40px}
+#banner{top:12px;left:auto;right:12px;width:min(380px,calc(100% - 24px))}.toast{left:50%;right:auto;transform:translateX(-50%);width:min(420px,calc(100% - 32px))}
+@media(min-width:700px){.pin{--ic:84px;--lab:15px}.grid{grid-template-columns:repeat(6,1fr);gap:26px 12px;margin-bottom:28px}
+ .sc{width:calc((100% - 50px)/6);min-width:120px}.vc{width:calc((100% - 30px)/4);min-width:180px}.wid{padding:18px;margin-bottom:18px}.wid h3{font-size:22px}.wid p{font-size:15px}
+ .pdock .ico{width:60px;height:60px}.pdock button{font-size:13px}.hello{font-size:24px}.cnt{font-size:15px}.sc b{font-size:17px}.vc b{font-size:15px}}
+@media(min-width:1100px){.pin{--ic:96px;--lab:16px}.vc{width:calc((100% - 50px)/6)}}
+.pin.sz-s{--ic:50px;--lab:11px}.pin.sz-l{--ic:76px;--lab:14px}.sz-l .grid{grid-template-columns:repeat(3,1fr)}
+.sz-s .tr b,.sz-s .stp h3{font-size:15px}.sz-l .tr b{font-size:19px}.sz-l .stp h3{font-size:21px}.sz-l .wid h3{font-size:22px}.sz-l .sc b{font-size:17px}
+@media(min-width:700px){.pin.sz-s{--ic:64px;--lab:13px}.sz-s .grid{grid-template-columns:repeat(12,1fr)}.pin.sz-l{--ic:110px;--lab:18px}.sz-l .grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.pin.sz-s{--ic:72px}.pin.sz-l{--ic:128px;--lab:20px}.sz-l .grid{grid-template-columns:repeat(6,1fr)}}
 </style>
 <div id="app">
  <div class="side">
@@ -199,6 +197,7 @@ body{background:#140c33}
     <button class="next glass" id="upNext"></button>
     <div class="grid" id="apps"></div>
     <div class="wid glass"><h3 id="starH"></h3><p id="starP"></p><div class="row6" id="starRow"></div></div>
+    <div class="wid glass" id="vidW" hidden><h3 id="vidH"></h3><p id="vidP"></p><div class="row6" id="vidRow"></div></div>
    </div>
    <nav class="pdock glass" id="dock"></nav>
    <section class="scr" id="sApp"></section>
@@ -1009,13 +1008,10 @@ async function renderHome(){
  applySize();
  tick();
  $("#cnt").textContent=T("count");
- $("#apps").innerHTML=SUBJECTS.map(s=>{const k=s.k,L=CATALOG[k],d=doneIn(k);let i0=L.findIndex(x=>!(S.prog["live:"+k+":"+slug(x)]||[]).some(v=>v>0));i0=Math.max(0,Math.min(i0<0?0:i0,L.length-12));
-  return`<section class="sec"><div class="sh">${icon(k,s.c1,s.c2,24)}<div class="st"><h3>${esc(subjName(k))}</h3><small>${esc(TEACH[s.t].name)} · ${L.length*3} ${esc(T("classes"))}${d?" · "+d+" "+esc(T("done")):""}</small></div><button class="more" data-app="${k}">${esc(T("seeAll"))} ›</button></div><div class="kg">${L.slice(i0,i0+12).map((x,n)=>{const i=i0+n,st=(S.prog["live:"+k+":"+slug(x)]||[]).filter(v=>v>0).length,hv=vidsOn()&&((window.VTOP||{})[k]||{})[i];
-   return`<button class="kc" data-tk="${k}" data-ti="${i}"><span class="n" style="background:${s.c1}">${i+1}</span><b data-tt="${k}:${i}">${esc(x)}</b><small>${st?st+"/3 ★":"3 "+esc(T("classes"))}${hv?" · ▶ "+esc(T("vidSec")):""}</small></button>`}).join("")}</div></section>`}).join("");
- if(S.lang!=="en")SUBJECTS.forEach(s=>titles(s.k).then(L=>document.querySelectorAll(`[data-tt^="${s.k}:"]`).forEach(b=>{const x=L[+b.dataset.tt.split(":")[1]];if(x)b.textContent=x})).catch(()=>{}));
+ $("#apps").innerHTML=SUBJECTS.map(s=>{const d=doneIn(s.k);return`<button class="app" data-app="${s.k}">${d?`<span class="bdg">${d}</span>`:""}${icon(s.k,s.c1,s.c2)}<em>${esc(subjName(s.k))}</em></button>`}).join("");
  const unread=TEACHERS().filter(k=>!S.read.includes(today()+k)).length;
  $("#dock").innerHTML=DOCK.map(([g,lab,c1,c2,scr])=>`<button data-scr="${scr}">${g==="msg"&&unread?`<span class="bdg red">${unread}</span>`:""}${icon(g,c1,c2,26)}<span>${esc(T(lab))}</span></button>`).join("");
- $("#starH").textContent="★ "+T("star");$("#starP").textContent=T("featured");
+ renderVidRow();$("#starH").textContent="★ "+T("star");$("#starP").textContent=T("featured");
  $("#starRow").innerHTML=CLASSES.map(c=>`<button class="sc" data-star="${c.id}" style="background:linear-gradient(160deg,${SUBJ[c.id].c1},${SUBJ[c.id].c2})">${head(TEACH[c.t])}<b>${esc(subjName(c.id))}</b><span class="pips">${c.stages.map((_,i)=>`<i class="${stars(c.id,i)?"on":""}"></i>`).join("")}</span></button>`).join("");
  const u=upNext(),t=TEACH[u.t];
  await titles(u.k).catch(()=>{});
