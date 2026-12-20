@@ -42,6 +42,16 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v45 (2026-12-20): more topics, 5-stage Star Classes, one voice per call, slimmer teachers
+- 120 topics per subject (was 84): 1,440 topics x 3 = 4,320 classes. Topic titles are translated in chunks of 42.
+- Star Classes: 5 stages each (was 3). New stages 4-5 for all 6, with recorded voices (210 new clips, a/keys.js).
+- Voice: when the natural (Piper) voice is on, every line uses it: no recorded clip or device voice mixed in.
+  If a line fails twice, the words show without a different voice. The Claude voice retries instead of
+  switching to the device voice. Natural voice now also runs for English hand-made classes.
+- Teachers: narrower torso and arms (all 6).
+- Videos: 912 of 1,440 topics have their own video.
+- sw.js starsteps-v45.
+
 ## v43-v44 (2026-12-20): Classes page is no longer a phone; one video per topic
 - (v44) Classes home keeps the apps, Star Classes, Videos row and dock, but fills the whole screen on
   laptop, iPad and iPhone. The phone frame, notch and fake status bar are gone (the status bar overlapped text).
