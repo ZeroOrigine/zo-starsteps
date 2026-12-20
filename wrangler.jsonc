@@ -1,0 +1,18 @@
+// Star Steps: Cloudflare Workers config. A push to main on GitHub deploys this automatically (Workers Builds).
+{
+  "name": "zo-starsteps",
+  "main": "cf/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/index.html", "/play", "/play/", "/play/index.html", "/_stats"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "starsteps-visits", "database_id": "b1ec40f0-d3e3-4655-adef-3636fae0a029", "migrations_dir": "cf/migrations" }
+  ],
+  "observability": { "enabled": true }
+}

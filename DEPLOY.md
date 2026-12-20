@@ -1,6 +1,6 @@
 # Deploying Star Steps
 
-Production: https://starsteps.zeroorigine.com (Netlify site de6f5c47-4797-456a-a70d-cb8ad5a7f2d4).
+Production: https://starsteps.zeroorigine.com (Cloudflare Worker zo-starsteps; deploys on every push to main).
 
 ## Layout (Phase A 2026-09-26, Phase B/C accounts + billing 2026-09-28)
     netlify.toml                [build] publish = "public"
@@ -34,13 +34,21 @@ Production: https://starsteps.zeroorigine.com (Netlify site de6f5c47-4797-456a-a
 
 In this repo the files under public/ sit at the root (index.html, play/, privacy/, img/ ...).
 
-## Deploy
-Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
+## Deploy (since 2026-12-20: Cloudflare, not Netlify)
+Production is the Cloudflare Worker `zo-starsteps` (static files + a small script in cf/worker.js).
+**Pushing to `main` on GitHub deploys it automatically** (Cloudflare Workers Builds, about 1 minute).
+There is no other deploy step. Do NOT run `netlify deploy` any more: Netlify is no longer live.
 
-    NETLIFY_AUTH_TOKEN=<zo_config NETLIFY_API_TOKEN> netlify deploy --prod --no-build --dir public --site de6f5c47-4797-456a-a70d-cb8ad5a7f2d4
-
-Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
-netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
+Rules:
+- Every file the site serves must be committed: emoji/, img/, vendor/ and any new binary included.
+  A file that is only in your work folder will be missing on the live site.
+- File names are case-sensitive on Cloudflare (Netlify was not). Match the case used in the HTML/JS.
+- Files never served (excluded in .assetsignore): .github, android, ios, apps, backend, docs, store,
+  tools, netlify, cf, *.md.
+- Cache headers live in `_headers` (emoji/* = 1 year immutable). Bump the sw.js cache name as before.
+- Visit counter: cf/worker.js counts page opens into the Cloudflare D1 database `starsteps-visits`
+  (day, country, page only). Totals: /_stats?t=<STATS_TOKEN> (same as before).
+- Check a deploy: https://zo-starsteps.cajagdishlade.workers.dev (same build as the live domain).
 
 ## v47 (2026-12-20): daily streak + 36 badges, talk to the teacher by voice, printable certificates
 - Streak: a finished class marks the day (local date, S.days). Home card shows the flame, this week's 7 days,

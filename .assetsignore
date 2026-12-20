@@ -1,0 +1,15 @@
+.git
+.github
+.assetsignore
+wrangler.jsonc
+cf
+netlify
+android
+ios
+apps
+backend
+docs
+store
+tools
+node_modules
+*.md
