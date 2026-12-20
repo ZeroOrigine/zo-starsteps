@@ -129,12 +129,22 @@ body{background:#140c33}
 .rule{background:var(--card);border-radius:16px;padding:12px 14px;font-weight:700;font-size:14px}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(1turn)}}
-.askbox{position:absolute;left:10px;right:10px;bottom:10px;z-index:30;display:flex;justify-content:center}
+.askbox{position:absolute;left:8px;right:8px;bottom:8px;top:8px;z-index:30;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.askbox .ab{pointer-events:auto;max-height:100%;display:flex;flex-direction:column}
+.askbox .ah{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.askbox .ax{width:40px;height:40px;border-radius:50%;background:#efeaff;color:#221a3d;font-size:18px;font-weight:800;flex:none}
+.askbox .aa{overflow-y:auto;max-height:45vh;display:flex;flex-direction:column;gap:8px}
+.askbox .aq{align-self:flex-end;background:#6d3be8;color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;font-weight:800;font-size:16px;max-width:85%}
+.askbox .at{font-size:19px;line-height:1.45;font-weight:700;color:#1a1433}
+.askbox .at b{color:#6d3be8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 8px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:#fff4c7;color:#5a4300;border:2px solid #ffd54a;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;min-height:40px}
+.chips button:disabled,.askbox textarea:disabled{opacity:.5}
 .askbox .ab{background:#fff;color:var(--ink);border-radius:22px;padding:14px;width:min(520px,100%);box-shadow:0 14px 40px #0007}
 .askbox h3{font-size:19px;margin:0 0 8px}
 .askbox textarea{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:none;color:var(--ink);background:#f7f5ff}
 .askbox .ar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}.askbox .ar .btn{padding:10px 16px;font-size:15px}
-.askbox .aa{margin:10px 0 0;font-weight:700;font-size:17px;background:#f3efff;border-radius:14px;padding:10px 12px}
+.askbox .aa{margin:10px 0 0;background:#f3efff;border-radius:14px;padding:12px}
 .nvbar{width:min(260px,70%);height:10px;border-radius:5px;background:#ffffff33;margin:0 auto 12px;overflow:hidden}.nvbar i{display:block;height:100%;width:0;background:#2ecc71;transition:width .4s}
 #banner{position:absolute;left:10px;right:10px;top:48px;z-index:45;padding:12px;transform:translateY(calc(-100% - 80px));visibility:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),visibility 0s .45s;background:#1b1535ee;color:#fff;border-radius:26px;box-shadow:0 14px 40px #0008}
 #banner.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
@@ -1066,35 +1076,44 @@ function stageLines(c,si){const st=c.stages[si],out=st.lines.map(l=>l[0]);
 /* ── ask the teacher ─────────────────────────────────── */
 async function askTeacher(){
  if(!ctl||!ctl.c||ctl.leave||$("#askBox"))return;
- ctl.asking=true;ctl.cut="again";stopSpeech();
- const t=curTeacher,c=ctl.c,st=c.stages[ctl.si];
+ ctl.asking=true;if(talking||curEngine)ctl.cut="again";stopSpeech();
+ const t=curTeacher,c=ctl.c,st=c.stages[ctl.si],line=(ctl.line||"").replace(/\{name\}/g,kid());
+ const hist=[];let busyAsk=false;
  const box=document.createElement("div");box.id="askBox";box.className="askbox";box.setAttribute("role","dialog");
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- box.innerHTML=`<div class="ab"><h3>${esc(T("askT",{t:t.name}))}</h3><form id="askF"><textarea id="askQ" rows="2" maxlength="200" placeholder="${esc(T("askPh"))}"></textarea>
-  <div class="ar">${SR?`<button type="button" class="btn y" id="askMic">🎤 ${esc(T("listen"))}</button>`:""}<button type="button" class="btn" style="background:#6e6690" id="askX">${esc(T("cancel"))}</button><button class="btn" id="askGo">${esc(T("send"))}</button></div></form><p class="aa" id="askA" hidden></p></div>`;
- $("#stage").appendChild(box);setTimeout(()=>$("#askQ")&&$("#askQ").focus(),60);
- const close=()=>{box.remove();if(ctl){ctl.asking=false}};
- $("#askX").onclick=close;
+ const CHIPS=[["simple","chipSimple"],["more","chipMore"],["example","chipEx"],["why","chipWhy"]];
+ box.innerHTML=`<div class="ab"><div class="ah"><h3>${esc(T("askT",{t:t.name}))}</h3><button type="button" class="ax" id="askX" aria-label="${esc(T("resume"))}">✕</button></div>
+  <div class="aa" id="askA" hidden></div>
+  <div class="chips">${CHIPS.map(([m,k])=>`<button type="button" data-m="${m}">${esc(T(k))}</button>`).join("")}</div>
+  <form id="askF"><textarea id="askQ" rows="2" maxlength="200" placeholder="${esc(T("askPh"))}"></textarea>
+  <div class="ar">${SR?`<button type="button" class="btn y" id="askMic">🎤 ${esc(T("listen"))}</button>`:""}<button class="btn" id="askGo">${esc(T("send"))}</button><button type="button" class="btn" style="background:#1fae66" id="askBack">▶ ${esc(T("resume"))}</button></div></form></div>`;
+ $("#stage").appendChild(box);
+ const close=()=>{stopSpeech();box.remove();if(ctl){ctl.asking=false}};
+ $("#askX").onclick=close;$("#askBack").onclick=close;
  if(SR)$("#askMic").onclick=()=>{try{const r=new SR();r.lang=LANG().web;r.interimResults=false;r.maxAlternatives=1;
-  $("#askMic").disabled=true;r.onresult=e=>{$("#askQ").value=e.results[0][0].transcript;};r.onend=()=>{$("#askMic")&&($("#askMic").disabled=false)};r.start()}catch(e){}};
- $("#askF").onsubmit=async e=>{e.preventDefault();const q=$("#askQ").value.trim();if(q.length<2)return;
-  $("#askGo").disabled=true;$("#askQ").disabled=true;const a=$("#askA");a.hidden=false;a.innerHTML=`<span class="spin"></span> ${esc(T("thinking",{t:t.name}))}`;gesture("pointUp",2500);
+  $("#askMic").disabled=true;r.onresult=e=>{$("#askQ").value=e.results[0][0].transcript;send($("#askQ").value.trim(),"")};r.onend=()=>{$("#askMic")&&($("#askMic").disabled=false)};r.start()}catch(e){}};
+ box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>send(b.textContent,b.dataset.m));
+ $("#askF").onsubmit=e=>{e.preventDefault();send($("#askQ").value.trim(),"")};
+ async function send(q,mode){
+  if(busyAsk||q.length<2||!ctl||ctl.leave)return;busyAsk=true;stopSpeech();
+  box.querySelectorAll("button,textarea").forEach(x=>{if(x.id!=="askX"&&x.id!=="askBack")x.disabled=true});
+  const a=$("#askA");a.hidden=false;a.innerHTML=`<div class="aq">${esc(q)}</div><div class="at"><span class="spin"></span> ${esc(T("thinking",{t:t.name}))}</div>`;gesture("pointUp",2500);
   let ans=null;
   const ctx=[c.name,st.t].concat(st.lines.map(l=>l[0])).join(" ").replace(/\{name\}/g,"").slice(0,1500);
-  try{const v=await api({action:"ask",question:q,topic:c.topic||c.name,context:ctx,age:S.age,teacher:t.name});
+  try{const v=await api({action:"ask",question:q,mode,line:line.slice(0,320),history:hist.slice(-3),topic:c.topic||c.name,context:ctx,age:S.age,teacher:t.name});
    if(v.limited)ans=T("askLimit");else if(v.ok&&v.a)ans=cleanTx(v.a)}catch(err){}
-  if(!ans&&SAMPLE){try{const v=await SAMPLE.json(`You are ${t.name}, a warm teacher in a children's class about "${c.name}". A child aged ${S.age.replace("-"," to ")} asks: ${JSON.stringify(q)}. Answer in ${LANG().n} in at most 3 short, simple, true sentences. If the question is not suitable for a child, kindly steer back to the lesson. Return {"a":"..."}.`,{modelTier:"fast"});if(v&&v.a)ans=cleanTx(v.a)}catch(err){}}
-  if(!ctl||ctl.leave)return;
-  ans=ans||T("askFail");a.textContent=ans;
+  if(!ans&&SAMPLE){try{const v=await SAMPLE.json(`You are ${t.name}, a warm teacher in a children's class about "${c.name}". The last thing you said: ${JSON.stringify(line)}. Earlier in this chat: ${JSON.stringify(hist.slice(-3))}. A child aged ${S.age.replace("-"," to ")} says: ${JSON.stringify(q)}${mode?` (they want: ${mode==="simple"?"the last idea said again in much simpler words with an everyday comparison":mode==="more"?"more interesting true facts about the topic":mode==="example"?"one example from a child's everyday life":"the reason why"})`:""}. Answer in ${LANG().n}, at most 5 short, simple, true sentences. If it is not suitable for a child, kindly steer back to the lesson. Return {"a":"..."}.`,{modelTier:"fast"});if(v&&v.a)ans=cleanTx(v.a)}catch(err){}}
+  if(!ctl||ctl.leave||!document.body.contains(box))return;
+  ans=ans||T("askFail");hist.push({q:q.slice(0,200),a:ans.slice(0,400)});
+  a.innerHTML=`<div class="aq">${esc(q)}</div><div class="at"><b>${esc(t.name)}:</b> ${esc(ans)}</div>`;a.scrollTop=a.scrollHeight;
   if(ctl.cut==="again"&&!talking)ctl.cut=null;
   caption(ans);
+  box.querySelectorAll("button,textarea").forEach(x=>x.disabled=false);$("#askQ").value="";busyAsk=false;
   /* sentence by sentence, so the first words come quickly */
   const parts=ans.match(/[^.!?।。！？]+[.!?।。！？]*\s*/g)||[ans];
   if(ctl.nv)parts.forEach(x=>nvPrep(x.trim(),true));
-  for(const x of parts){if(!ctl||ctl.leave||!document.body.contains(box))break;try{await speak(x.trim())}catch(err){}}
-  const done=document.createElement("button");done.className="btn";done.textContent="▶ "+T("resume");done.onclick=close;
-  box.querySelector(".ar").innerHTML="";box.querySelector(".ar").appendChild(done);done.focus();
- };
+  for(const x of parts){if(!ctl||ctl.leave||!document.body.contains(box)||busyAsk)break;try{await speak(x.trim())}catch(err){}}
+ }
 }
 
 /* ── call engine ──────────────────────────────────────── */
@@ -1369,5 +1388,21 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 @keyframes breathe{50%{transform:translateY(1.5px)}}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 @keyframes brow{40%{transform:translateY(-3px)}}
+</style>
+<style id="readable">
+/* bigger, higher-contrast text everywhere a child reads (2026-12-19) */
+#cap{font-size:18px!important;line-height:1.45!important;background:#0b0820f0!important;color:#fff!important;padding:10px 14px!important;box-shadow:0 6px 20px #0009;text-shadow:none}
+#cap b{color:#ffd54a!important}
+@media(max-width:700px){#cap{font-size:16.5px!important;width:96%!important;left:50%!important;bottom:6px!important}}
+.sl li{font-size:clamp(17px,2.3vw,22px)!important;color:#1a1433}
+.sl h3,.sl h2{color:#1a1433}
+.opt{font-size:18px!important;color:#1a1433!important}
+.app em{font-size:13px!important;font-weight:800;text-shadow:0 1px 2px #000,0 0 8px #000a!important}
+.pdock button span{font-size:12px;text-shadow:0 1px 2px #000a}
+.tr b{font-size:16.5px}.tr small,.hintp,.ct small,.bub small{font-size:13.5px!important}
+.bub p{font-size:16.5px}
+.next b{font-size:19px}.next i,.next small{opacity:1!important}
+.clock span,.cnt{text-shadow:0 1px 3px #0008;opacity:1!important}
+.dk{color:#fff!important}.dk em{white-space:normal!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.1;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 </style>
 </body></html>

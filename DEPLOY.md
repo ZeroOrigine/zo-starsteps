@@ -42,6 +42,14 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v39 (2026-12-19): clearer text + Ask the teacher answers anything about the topic
+- Bigger, higher-contrast captions (18px desktop / 16.5px phone, near-black box), slide points, quiz options,
+  home labels and dock labels (style#readable at the end of classes/index.html).
+- Ask box: quick buttons "Say it simpler", "Tell me more", "Give an example", "Why?" (6 languages), a running
+  chat (last 3 turns sent as history), voice input, Resume. Edge function "ask" takes mode, line (the teacher's
+  last line) and history; quick buttons work on the last answer if there is one, else the last class line.
+  sw.js starsteps-v39.
+
 ## v38 (2026-12-19): natural teacher voice on the device (free) + "Ask the teacher"
 - classes/voice/v1/: nv-worker.js (Web Worker) + piper_phonemize.{js,wasm,data} (espeak-ng phonemes, from
   @diffusionstudio/piper-wasm 1.0.0, 18 MB) + ort/ (onnxruntime-web 1.18.0 wasm build). Piper voices (MIT,
