@@ -330,3 +330,8 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 - e2e.mjs Playwright on the live domain (45 checks: guest, sign-up, HIBP, email link, children, guest-game claim,
   sync, conflicts both ways, picker, checkout, trial, game unlock, portal, remove child, export, logout, delete)
 - swtest.mjs: upgrade from the v7 service worker (which cached other origins) is safe.
+
+## v49 (2026-12-20)
+- Classes: 13 subjects × 240 topics (3,120), new Languages subject + Ms. Sofia, Star Classes now 25 stages (9–25 and all Languages stages written live by the lesson server), certificate shows 25 numbered stars.
+- Shared: /profile/ (avatar builder, Pip emotes, stats, friends by code), js/pip.js, js/ss-avatar.js, js/ss-social.js, js/ss-streak.js (2-second streak burst). Hooks in Play (bumpStreak) and Classes (finish).
+- Pending (needs approval): backend/sql/005_social.sql and classes edge function v17 (10-line lessons, Languages addendum).

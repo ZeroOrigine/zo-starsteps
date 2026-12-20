@@ -15034,6 +15034,8 @@ function finish(){
     if(run.mode==="boss"||run.mode==="mini")questBump("boss",1);
     markToday();
     const r=bumpStreak();
+    /* the shared day list (Star Steps + Classes), for the profile page and friend streaks */
+    if(window.SSSocial)try{SSSocial.markDay()}catch(e){}
     /* "same" means the streak was already counted earlier today: the
        second lesson of a day must not replay the whole celebration */
     streakKind=(r==="same")?null:r;
@@ -15043,6 +15045,8 @@ function finish(){
   }
 
   showStreakUp(streakKind,S.streak);
+  /* the 2-second full-screen burst when the streak grows */
+  if(streakKind&&window.SSStreak)setTimeout(()=>SSStreak.show(S.streak,"day streak!"),350);
   Pip.set("pipDone", run.dead?(run.mode==="endless"?"oops":"sleep")
     : pct===100?"wow" : pct>=70?"cheer" : "think");
   $("medal").innerHTML=dIco(run.dead?"ban":pct===100?"trophy":pct>=85?"medal":pct>=70?"star":"sprout");

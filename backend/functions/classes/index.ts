@@ -30,7 +30,7 @@ const LANGS: Record<string, string> = {
   zh: "Simplified Chinese (Mandarin, for children)",
 };
 const AGES: Record<string, string> = { "5-7": "5 to 7", "8-10": "8 to 10", "11-12": "11 to 12" };
-const SUBJECTS = ["ai", "code", "space", "money", "sci", "math", "animals", "earth", "body", "history", "art", "words"];
+const SUBJECTS = ["ai", "code", "space", "money", "sci", "math", "animals", "earth", "body", "history", "art", "words", "langs"];
 
 function cors(req: Request): Record<string, string> {
   const o = req.headers.get("origin") ?? "";
@@ -128,7 +128,7 @@ function cleanLesson(v: any, maxLines = 7, quizN = 3): any {
     const o = (Array.isArray(q?.o) ? q.o : []).slice(0, 3).map((x: any) => clip(x, 80)).filter(Boolean);
     return q?.q && o.length === 3 && new Set(o).size === 3 ? { q: clip(q.q, 200), o, why: clip(q.why, 200) } : null;
   }).filter(Boolean);
-  if (lines.length < 4 || quiz.length < quizN) throw new Error("shape");
+  if (lines.length < 5 || quiz.length < quizN) throw new Error("shape");
   return { ok: true, title: clip(v.title, 60), lines, quiz };
 }
 
@@ -143,7 +143,7 @@ async function factCheck(key: string, lesson: any, lang: string): Promise<string
 }
 
 async function translate(key: string, strings: string[], lang: string, single = false): Promise<string[]> {
-  const sys = `Translate each text from a children's learning app (ages 5-12) into ${LANGS[lang]}. Texts are spoken lines, slide points, quiz questions, answers, or class titles. Keep the placeholder {name} exactly. Keep numbers, maths and symbols (× ÷ = + − → ≈ ≤) correct and unchanged. Spoken lines must sound natural read aloud to a child. All the texts belong together (one lesson, one class, or one subject's list of topics): translate the meaning in that context, never word by word. A word with several meanings takes the one that fits the topic (a reptile's scales are its skin plates, not a weighing scale; a bat in an animal lesson is the animal). Use the everyday words a child in that language would know. Short items stay short. Return only JSON: {"t":[...]} with exactly ${strings.length} strings in the same order.`;
+  const sys = `Translate each text from a children's learning app (ages 5-12) into ${LANGS[lang]}. Texts are spoken lines, slide points, quiz questions, answers, or class titles. Keep the placeholder {name} exactly. Keep every text inside « » exactly as written, including the « » marks: it is a word or phrase in the language the child is learning, with its pronunciation. Keep numbers, maths and symbols (× ÷ = + − → ≈ ≤) correct and unchanged. Spoken lines must sound natural read aloud to a child. All the texts belong together (one lesson, one class, or one subject's list of topics): translate the meaning in that context, never word by word. A word with several meanings takes the one that fits the topic (a reptile's scales are its skin plates, not a weighing scale; a bat in an animal lesson is the animal). Use the everyday words a child in that language would know. Short items stay short. Return only JSON: {"t":[...]} with exactly ${strings.length} strings in the same order.`;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const v = parseJSON(await claude(key, FAST, sys, JSON.stringify(strings), 6000));
@@ -194,22 +194,37 @@ Exactly 9 lines, in this order:
 9. Invite the child to the quiz: 3 of 5 right to pass. slide null.
 Each "say" is spoken aloud: at most 40 words, short sentences, simple words, warm, no lists, no emoji, no markdown. Slide points at most 9 words; every slide point is TRUE.
 Quiz: 5 questions; at least 3 are reasoning questions ("why", "how do we know", "what would happen if"). The FIRST option is the correct one (the app shuffles); wrong options are believable but clearly wrong.`;
-const RULES = (lang: string, age: string) => `You write one short lesson for Star Steps Classes, a free learning app where an AI teacher explains a topic to a child on a pretend video call, then asks a 3-question quiz.
+const RULES = (lang: string, age: string) => `You write one lesson for Star Steps Classes, a free learning app where an AI teacher explains a topic to a child on a pretend video call, then asks a 3-question quiz. The lesson must be rich: children should finish knowing real facts, how it works, and why it matters.
 Language: write EVERY word of the JSON values in ${LANGS[lang]}.
 Child's age: ${AGES[age] ?? "8 to 10"}.
 Safety: the app is for children. If the topic is not suitable for a child (violence, weapons, war details, drugs, alcohol, sex, self-harm, scary horror, hate, gambling, personal data, or a real living person's private life), return {"ok":false,"reason":"<one kind sentence in the same language suggesting a different, nearby topic>"}.
 Accuracy: only well-established facts. No made-up numbers, no uncertain claims. If a fact is not settled, say scientists are still finding out.
 Return only JSON, exactly this shape:
 {"ok":true,"title":"2-5 word class title",
- "lines":[
-  {"say":"greeting: says hello to the child using the exact placeholder {name} and names today's topic","slide":null},
-  {"say":"...","slide":{"h":"short heading","b":["short point","short point","short point"]}},
-  {"say":"...","slide":{"h":"...","b":["...","..."]}},
-  {"say":"...","slide":{"h":"...","b":["...","..."]}},
-  {"say":"invites the child to the quiz: get 2 of 3 right to pass","slide":null}],
+ "lines":[{"say":"...","slide":null or {"h":"short heading","b":["short point","short point","short point"]}}, ...],
  "quiz":[{"q":"question","o":["correct answer","wrong answer","wrong answer"],"why":"one short sentence"},{...},{...}]}
-Truth rule: every "say" and every slide point must be TRUE and must repeat what the teacher says in that line. Never put a wrong or tricky statement on a slide; wrong answers appear ONLY as quiz options.
-Rules: 5 or 6 lines. Each "say" is spoken aloud by a warm teacher: at most 35 words, short sentences, simple words for the age, no lists, no emoji, no markdown. Slide points are at most 8 words. The FIRST option of each question is the correct one (the app shuffles them); the 2 wrong options are clearly wrong but believable. Questions test what the lesson said.`;
+Exactly 10 lines, in this order (every line except the first and last has a slide):
+1. Greeting: hello to the child with the exact placeholder {name}; name today's topic and ask one curious question. slide null.
+2. The big idea in plain words.
+3. A key fact with a real number, name or example.
+4. How it works, step by step, cause then effect.
+5. A second key fact that goes a little deeper.
+6. A real-life example the child sees in everyday life.
+7. An amazing fact that makes children say "wow" (true and well established).
+8. How do we know? The simple evidence or experiment.
+9. Recap: the three most important points, on the slide too.
+10. Invite the child to the quiz: get 2 of 3 right to pass. slide null.
+Truth rule: every "say" and every slide point must be TRUE and must match what the teacher says in that line. Never put a wrong or tricky statement on a slide; wrong answers appear ONLY as quiz options.
+Each "say" is spoken aloud by a warm teacher: at most 38 words, short sentences, simple words for the age, no lists, no emoji, no markdown. Slide points are at most 8 words. The FIRST option of each question is the correct one (the app shuffles them); the 2 wrong options are clearly wrong but believable. Questions test what the lesson said, and at least one asks "why".`;
+// language lessons (subject "langs"): teach real words of the language named in the topic, or sign language
+const LANGADD = `
+This is a LANGUAGE lesson. The topic names the language being learned (for example Spanish, French, Hindi, Chinese, Japanese, German, Portuguese, Arabic, or Sign Language).
+- Lines 2 to 8 each teach one or two useful words or phrases. Write every word in the language being learned inside « », followed by an easy pronunciation for an English-speaking child in brackets, then its meaning. Example: «Hola» (OH-lah) means hello.
+- Use the language's own script where it has one, plus the Latin spelling: «नमस्ते namaste» (nuh-muh-STAY), «你好 nǐ hǎo» (nee how), «こんにちは konnichiwa» (kon-nee-chee-wah), «مرحبا marhaban» (MAR-ha-ban).
+- Slides: heading is the meaning; points are the word in « », the pronunciation, and a tip for remembering it.
+- One line gives a short culture fact about where the language is spoken.
+- Line 9 recaps all the new words. The quiz asks what words mean or how to say something.
+- For SIGN LANGUAGE (American Sign Language unless another is named): describe each sign in simple steps: which hand shape, where the hand goes, and how it moves. Say that sign languages are full languages, and that different countries have different sign languages. Put the sign's English meaning inside « » with the hand steps after it.`;
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
@@ -234,8 +249,8 @@ Deno.serve(async (req: Request) => {
       const part = [2, 3].includes(Number(body?.part)) ? Number(body.part) : 1;
       const sup = part === 3 || req.headers.has("authorization") ? await isSuper(req) : false;
       if (part === 3 && !sup) return json(req, 200, { ok: false, locked: true, reason: "super" });
-      const lim = sup ? LIMIT * 4 : LIMIT, pk = part === 1 ? "" : `|p${part}`, nL = part === 3 ? 10 : 7, nQ = part === 3 ? 5 : 3;
-      const sysP = part === 3 ? PRIVATE(age) : RULES("en", age) + (part === 2 ? PART2 : "");
+      const lim = sup ? LIMIT * 4 : LIMIT, pk = (part === 1 ? "" : `|p${part}`) + (part === 3 ? "" : "|v2"), nL = part === 3 ? 10 : 11, nQ = part === 3 ? 5 : 3;
+      const sysP = (part === 3 ? PRIVATE(age) : RULES("en", age) + (part === 2 ? PART2 : "")) + (subject === "langs" ? LANGADD : "");
       const ckey = lang === "en" ? `topic|${slug(topic)}|en|${age}${pk}` : `topic|${slug(topic)}|${lang}|${age}|t3${pk}`;
       const hit = await cached(ckey);
       if (hit) return json(req, 200, { ...hit, cached: true });
@@ -245,11 +260,11 @@ Deno.serve(async (req: Request) => {
       if (!en) {
         const t = await take(device, lim); if (!t.ok) return busy(t.global);
         const ask = `Topic the child picked: ${JSON.stringify(topic)}${subject ? ` (subject: ${subject})` : ""}.`;
-        let lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask, part === 3 ? 4000 : 2200)), nL, nQ);
+        let lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask, part === 3 ? 4000 : 3600)), nL, nQ);
         if (!lesson.ok) return json(req, 200, lesson.reason ? { ...lesson, reason: await tr1(key, lesson.reason, lang) } : lesson);
         let problems = await factCheck(key, lesson, "en");
         if (problems.length) {
-          lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask + `\nA reviewer found these problems in a first draft; avoid them all:\n- ${problems.join("\n- ")}`, part === 3 ? 4000 : 2200)), nL, nQ);
+          lesson = cleanLesson(parseJSON(await claude(key, MODEL, sysP, ask + `\nA reviewer found these problems in a first draft; avoid them all:\n- ${problems.join("\n- ")}`, part === 3 ? 4000 : 3600)), nL, nQ);
           if (!lesson.ok) return json(req, 200, lesson);
           problems = await factCheck(key, lesson, "en");
           if (problems.length) return json(req, 200, { ok: false, reason: "check_failed", problems });

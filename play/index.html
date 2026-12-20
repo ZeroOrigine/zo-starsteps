@@ -25,6 +25,10 @@
 <link rel="preload" href="/play/app.js" as="script" fetchpriority="low">
 <script src="/js/ss-store.js"></script>
 <script src="/js/ss-account.js"></script>
+<script src="/js/pip.js"></script>
+<script src="/js/ss-avatar.js"></script>
+<script src="/js/ss-social.js"></script>
+<script src="/js/ss-streak.js"></script>
 <script src="/play/account-pre.js"></script>
 <script>/* used in the last 30 minutes: open straight to the app, no launch animation (see ux.js) */try{if(Date.now()-(+localStorage.getItem("ss.seen")||0)<18e5)document.documentElement.classList.add("ss-warm");var o=JSON.parse(localStorage.getItem("starsteps.v2")||"null");if(!o||!o.onboarded)document.documentElement.classList.add("ss-new")}catch(e){}</script>
 </head>
@@ -2148,6 +2152,7 @@ body[data-view="done"] .tabbar{display:none !important}
     <div class="chip stars" id="starChip" title="Stars"><span data-ico="star" aria-hidden="true"></span><b id="starCount">0</b></div>
     <div class="chip gem" id="gemChip" title="Gems"><span data-ico="gem" aria-hidden="true"></span><b id="gemCount">0</b></div>
     <button class="chip fire" id="fireChip" title="Day streak" aria-label="Day streak: open the calendar"><span data-ico="fire" aria-hidden="true"></span><b id="streakCount">0</b></button>
+    <a class="iconbtn mebtn" id="meBtn" href="/profile/" aria-label="My profile, avatar and friends"></a>
     <button class="iconbtn" id="soundBtn" data-ico="sound" aria-label="Turn sound off"></button>
   </div>
 </header>
@@ -2520,5 +2525,8 @@ setTimeout(start,1500);})();
 if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{});});}
 </script>
 <script src="/js/nova.js" data-page="play" defer></script>
+<script>/* profile button: the child's own avatar */
+(function(){var b=document.getElementById("meBtn");if(!b||!window.SSAvatar)return;var p=window.SSSocial?SSSocial.profile():{};b.innerHTML=SSAvatar.svg(p.avatar||{hair:"short",top:"star"},30)})();</script>
+<style>.mebtn{padding:0;overflow:hidden;display:inline-grid;place-items:center;text-decoration:none}.mebtn svg{display:block;border-radius:50%}</style>
 </body>
 </html>

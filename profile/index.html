@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My profile · Star Steps</title>
+<meta name="description" content="Your Star Steps profile: avatar, Pip emotes, day streak and friends.">
+<link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b1666">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:#1d1534;background:#f4f1fb;min-height:100dvh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
+button{font:inherit;cursor:pointer}
+.top{background:linear-gradient(160deg,#2b1666,#5a22a0 60%,#8a2a8f);color:#fff;padding:14px 18px 70px;position:relative}
+.nav{max-width:980px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-weight:900;background:#ffffff22;padding:8px 14px;border-radius:99px;font-size:15px}
+.nav .sp{flex:1}
+.wrap{position:relative;z-index:1;max-width:980px;margin:-56px auto 40px;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 24px #2b166614}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.av{position:relative;border:0;background:none;padding:0;border-radius:50%;box-shadow:0 0 0 5px #fff,0 6px 20px #0002;line-height:0}
+.av .ed{position:absolute;right:-2px;bottom:2px;background:#7b4bff;color:#fff;border-radius:99px;font-size:12px;font-weight:900;padding:4px 9px;line-height:1.2;box-shadow:0 2px 0 #4b2bb0}
+.who{flex:1;min-width:200px}
+.who h1{font-size:34px}
+.who small{display:block;color:#6c628a;font-weight:800;margin-top:4px}
+.nick{display:flex;gap:8px;margin-top:8px}
+.nick input{flex:1;min-width:0;border:2px solid #e3dcf6;border-radius:12px;padding:9px 12px;font:800 16px Nunito;color:#1d1534}
+.btn{border:0;border-radius:14px;padding:10px 16px;font-weight:900;color:#fff;background:#7b4bff;box-shadow:0 3px 0 #4b2bb0}
+.btn:active{transform:translateY(2px);box-shadow:none}.btn.g{background:#34d058;box-shadow:0 3px 0 #14923a}.btn.r{background:#ff5c8a;box-shadow:0 3px 0 #b0204f}.btn.w{background:#eee9fb;color:#3b2d70;box-shadow:0 3px 0 #cfc5ef}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{border:2px solid #eee9fb;border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center}
+.st b{font:800 24px "Baloo 2";display:block;line-height:1}.st span{color:#6c628a;font-weight:800;font-size:13px}
+.st svg{flex:none}
+h2{font-size:24px;margin-bottom:12px}
+.pipbox{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
+.pipbig{display:grid;place-items:center;background:radial-gradient(circle,#fff6d6,#ffe9a8);border-radius:24px;height:170px}
+.emotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.emo{border:2px solid #eee9fb;background:#fff;border-radius:16px;padding:6px 2px 4px;display:grid;justify-items:center;font-weight:900;font-size:12px;color:#5b4f80}
+.emo[aria-pressed=true]{border-color:#7b4bff;background:#f3eeff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:0;border-radius:99px;padding:7px 13px;font-weight:900;background:#eee9fb;color:#3b2d70}
+.tab[aria-selected=true]{background:#7b4bff;color:#fff}
+.edrow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.prev{display:grid;justify-items:center;gap:10px}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.ch button{border:3px solid transparent;background:#f6f3fd;border-radius:16px;padding:4px;line-height:0}
+.ch button[aria-pressed=true]{border-color:#7b4bff;background:#fff}
+.sw{width:100%;aspect-ratio:1;border-radius:12px;display:block}
+.code{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f6f3fd;border-radius:18px;padding:12px 14px}
+.code .c{font:800 30px "Baloo 2";letter-spacing:6px;color:#4b2bb0}
+.add{display:flex;gap:8px;margin:12px 0}
+.add input{flex:1;min-width:0;border:2px solid #e3dcf6;border-radius:12px;padding:10px 12px;font:900 20px Nunito;letter-spacing:4px;text-transform:uppercase}
+.fr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:2px solid #f2eefb}
+.fr .tx{flex:1;min-width:0}.fr b{display:block;font-size:17px}.fr small{color:#6c628a;font-weight:800}
+.fr .tg{font-weight:900;color:#d9531e;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.note{color:#6c628a;font-weight:800;margin:6px 0 0}
+.msg{min-height:22px;font-weight:900;color:#7b4bff}
+.safe{font-size:13px;color:#6c628a;font-weight:700;margin-top:12px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.pipbox,.edrow{grid-template-columns:1fr}.pipbig{height:150px}.who h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="nav"><a href="/play/" id="nPlay">★ Star Steps</a><a href="/classes/" id="nCls">Classes</a><span class="sp"></span></div></div>
+<main class="wrap">
+ <section class="card hero">
+  <button class="av" id="avBtn" aria-label="Edit avatar"><span id="avBig"></span><span class="ed" id="tEdit">Edit</span></button>
+  <div class="who"><h1 id="name">Friend</h1><small id="joined"></small>
+   <div class="nick"><input id="nick" maxlength="20" autocomplete="off"><button class="btn" id="saveNick">Save</button></div><div class="msg" id="nMsg"></div></div>
+ </section>
+ <section class="card stats" id="stats"></section>
+ <section class="card"><h2 id="tPip">Pip's emotes</h2><div class="pipbox"><div class="pipbig" id="pipBig"></div><div class="emotes" id="emotes"></div></div></section>
+ <section class="card" id="edit"><h2 id="tAv">Make your avatar</h2><div class="tabs" id="tabs" role="tablist"></div>
+  <div class="edrow"><div class="prev"><span id="avPrev"></span><button class="btn w" id="rand">🎲</button><button class="btn g" id="saveAv">Save</button></div><div class="ch" id="choices"></div></div><div class="msg" id="aMsg"></div></section>
+ <section class="card"><h2 id="tFr">Friends</h2><div id="friends"></div><p class="safe" id="tSafe"></p></section>
+</main>
+<script src="/js/ss-account.js"></script>
+<script src="/js/pip.js"></script>
+<script src="/js/ss-avatar.js"></script>
+<script src="/js/ss-social.js"></script>
+<script src="/js/ss-streak.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const CL=get("ssClasses")||{},PL=get("starsteps.v2")||{};
+const L={
+ en:{edit:"Edit",save:"Save",saved:"Saved!",joined:"Joined {d}",streak:"Day streak",stars:"Stars",friends:"Friends",certs:"Certificates",pip:"Pip's emotes",av:"Make your avatar",fr:"Friends",
+  tabs:{skin:"Face",hair:"Hair",hc:"Hair colour",eyes:"Eyes",mouth:"Mouth",glass:"Glasses",hat:"Hats",top:"Clothes",tc:"Clothes colour",bg:"Background"},
+  code:"Your friend code",codeP:"Tell this code to a friend in person. They type it in to add you.",addP:"Type a friend's code",add:"Add",together:"{n} together",
+  dayS:"{n}-day streak",out:"Waiting for them",inc:"Wants to be friends",yes:"Yes",no:"No",rm:"Remove",rmQ:"Remove this friend?",none:"No friends yet. Share your code!",
+  r:{no_code:"No one has that code. Check the letters.",self:"That's your own code!",friends:"You are now friends! 🎉",pending:"Asked! When they add your code too, you're friends.",too_many:"You have the most friends allowed.",error:"Something went wrong. Try again."},
+  signIn:"Friends need a grown-up's sign-in on Star Steps. Your avatar and streak still save on this device.",signBtn:"Grown-ups: sign in",
+  safe:"Safe by design: friends see only your nickname, avatar and streak. No chat, no searching for strangers. A grown-up can remove friends any time.",
+  emo:{happy:"Happy",cheer:"Cheer",wow:"Wow",love:"Love",music:"Music",sleepy:"Sleepy",cool:"Cool",sad:"Sad",grumpy:"Grumpy",fire:"On fire",wave:"Hi!",think:"Hmm"}},
+ hi:{edit:"बदलो",save:"सेव",saved:"सेव हो गया!",joined:"{d} से जुड़े",streak:"दिन की स्ट्रीक",stars:"सितारे",friends:"दोस्त",certs:"सर्टिफ़िकेट",pip:"पिप के इमोट",av:"अपना अवतार बनाओ",fr:"दोस्त",
+  tabs:{skin:"चेहरा",hair:"बाल",hc:"बालों का रंग",eyes:"आँखें",mouth:"मुँह",glass:"चश्मा",hat:"टोपी",top:"कपड़े",tc:"कपड़ों का रंग",bg:"बैकग्राउंड"},
+  code:"तुम्हारा फ़्रेंड कोड",codeP:"यह कोड दोस्त को आमने-सामने बताओ। वह इसे टाइप करके तुम्हें जोड़ेगा।",addP:"दोस्त का कोड लिखो",add:"जोड़ो",together:"{n} साथ में",
+  dayS:"{n} दिन की स्ट्रीक",out:"उनका इंतज़ार",inc:"दोस्त बनना चाहते हैं",yes:"हाँ",no:"नहीं",rm:"हटाओ",rmQ:"इस दोस्त को हटाएँ?",none:"अभी कोई दोस्त नहीं। अपना कोड बताओ!",
+  r:{no_code:"यह कोड किसी का नहीं है। अक्षर जाँचो।",self:"यह तो तुम्हारा अपना कोड है!",friends:"अब तुम दोस्त हो! 🎉",pending:"भेज दिया! जब वे भी तुम्हारा कोड जोड़ेंगे, तुम दोस्त बन जाओगे।",too_many:"दोस्तों की सीमा पूरी हो गई।",error:"कुछ गड़बड़ हुई। फिर कोशिश करो।"},
+  signIn:"दोस्तों के लिए किसी बड़े का Star Steps पर साइन-इन ज़रूरी है। तुम्हारा अवतार और स्ट्रीक इस डिवाइस पर सेव रहेंगे।",signBtn:"बड़े: साइन इन करें",
+  safe:"सुरक्षित: दोस्त सिर्फ़ तुम्हारा निकनेम, अवतार और स्ट्रीक देखते हैं। कोई चैट नहीं, अनजान लोगों की खोज नहीं। बड़े कभी भी दोस्त हटा सकते हैं।",
+  emo:{happy:"खुश",cheer:"शाबाश",wow:"वाह",love:"प्यार",music:"संगीत",sleepy:"नींद",cool:"कूल",sad:"उदास",grumpy:"गुस्सा",fire:"धमाल",wave:"हाय!",think:"हम्म"}},
+ es:{edit:"Editar",save:"Guardar",saved:"¡Guardado!",joined:"Desde {d}",streak:"Racha de días",stars:"Estrellas",friends:"Amigos",certs:"Certificados",pip:"Emotes de Pip",av:"Crea tu avatar",fr:"Amigos",
+  tabs:{skin:"Cara",hair:"Pelo",hc:"Color de pelo",eyes:"Ojos",mouth:"Boca",glass:"Gafas",hat:"Gorros",top:"Ropa",tc:"Color de ropa",bg:"Fondo"},
+  code:"Tu código de amigo",codeP:"Dile este código a un amigo en persona. Lo escribe para añadirte.",addP:"Escribe el código de un amigo",add:"Añadir",together:"{n} juntos",
+  dayS:"Racha de {n} días",out:"Esperando",inc:"Quiere ser tu amigo",yes:"Sí",no:"No",rm:"Quitar",rmQ:"¿Quitar a este amigo?",none:"Aún no tienes amigos. ¡Comparte tu código!",
+  r:{no_code:"Nadie tiene ese código. Revisa las letras.",self:"¡Ese es tu propio código!",friends:"¡Ya sois amigos! 🎉",pending:"¡Enviado! Cuando añada tu código, seréis amigos.",too_many:"Tienes el máximo de amigos.",error:"Algo salió mal. Inténtalo otra vez."},
+  signIn:"Los amigos necesitan que un adulto inicie sesión en Star Steps. Tu avatar y tu racha se guardan en este dispositivo.",signBtn:"Adultos: iniciar sesión",
+  safe:"Seguro: tus amigos solo ven tu apodo, tu avatar y tu racha. Sin chat ni búsqueda de desconocidos. Un adulto puede quitar amigos cuando quiera.",
+  emo:{happy:"Feliz",cheer:"¡Bien!",wow:"Guau",love:"Amor",music:"Música",sleepy:"Sueño",cool:"Genial",sad:"Triste",grumpy:"Gruñón",fire:"En racha",wave:"¡Hola!",think:"Mmm"}},
+ fr:{edit:"Modifier",save:"Enregistrer",saved:"Enregistré !",joined:"Depuis {d}",streak:"Série de jours",stars:"Étoiles",friends:"Amis",certs:"Certificats",pip:"Les émotes de Pip",av:"Crée ton avatar",fr:"Amis",
+  tabs:{skin:"Visage",hair:"Cheveux",hc:"Couleur des cheveux",eyes:"Yeux",mouth:"Bouche",glass:"Lunettes",hat:"Chapeaux",top:"Vêtements",tc:"Couleur des vêtements",bg:"Fond"},
+  code:"Ton code ami",codeP:"Dis ce code à un ami en personne. Il le tape pour t'ajouter.",addP:"Tape le code d'un ami",add:"Ajouter",together:"{n} ensemble",
+  dayS:"Série de {n} jours",out:"En attente",inc:"Veut être ton ami",yes:"Oui",no:"Non",rm:"Retirer",rmQ:"Retirer cet ami ?",none:"Pas encore d'amis. Partage ton code !",
+  r:{no_code:"Personne n'a ce code. Vérifie les lettres.",self:"C'est ton propre code !",friends:"Vous êtes amis ! 🎉",pending:"Envoyé ! Quand il ajoutera ton code, vous serez amis.",too_many:"Tu as le nombre maximum d'amis.",error:"Un problème est survenu. Réessaie."},
+  signIn:"Les amis demandent qu'un adulte se connecte sur Star Steps. Ton avatar et ta série restent sur cet appareil.",signBtn:"Adultes : se connecter",
+  safe:"Sûr : tes amis voient seulement ton pseudo, ton avatar et ta série. Pas de chat, pas de recherche d'inconnus. Un adulte peut retirer des amis à tout moment.",
+  emo:{happy:"Content",cheer:"Bravo",wow:"Waouh",love:"Amour",music:"Musique",sleepy:"Dodo",cool:"Cool",sad:"Triste",grumpy:"Grognon",fire:"En feu",wave:"Salut !",think:"Hmm"}},
+ pt:{edit:"Editar",save:"Salvar",saved:"Salvo!",joined:"Desde {d}",streak:"Sequência de dias",stars:"Estrelas",friends:"Amigos",certs:"Certificados",pip:"Emotes do Pip",av:"Crie seu avatar",fr:"Amigos",
+  tabs:{skin:"Rosto",hair:"Cabelo",hc:"Cor do cabelo",eyes:"Olhos",mouth:"Boca",glass:"Óculos",hat:"Chapéus",top:"Roupas",tc:"Cor da roupa",bg:"Fundo"},
+  code:"Seu código de amigo",codeP:"Conte este código a um amigo pessoalmente. Ele digita para adicionar você.",addP:"Digite o código de um amigo",add:"Adicionar",together:"{n} juntos",
+  dayS:"Sequência de {n} dias",out:"Esperando",inc:"Quer ser seu amigo",yes:"Sim",no:"Não",rm:"Remover",rmQ:"Remover este amigo?",none:"Ainda sem amigos. Compartilhe seu código!",
+  r:{no_code:"Ninguém tem esse código. Confira as letras.",self:"Esse é o seu próprio código!",friends:"Agora vocês são amigos! 🎉",pending:"Enviado! Quando ele adicionar seu código, vocês serão amigos.",too_many:"Você já tem o máximo de amigos.",error:"Algo deu errado. Tente de novo."},
+  signIn:"Amigos precisam que um adulto entre no Star Steps. Seu avatar e sua sequência ficam salvos neste aparelho.",signBtn:"Adultos: entrar",
+  safe:"Seguro: amigos veem só seu apelido, avatar e sequência. Sem chat, sem busca de estranhos. Um adulto pode remover amigos quando quiser.",
+  emo:{happy:"Feliz",cheer:"Viva",wow:"Uau",love:"Amor",music:"Música",sleepy:"Sono",cool:"Legal",sad:"Triste",grumpy:"Bravo",fire:"Pegando fogo",wave:"Oi!",think:"Hmm"}},
+ zh:{edit:"编辑",save:"保存",saved:"已保存！",joined:"{d} 加入",streak:"连续天数",stars:"星星",friends:"好友",certs:"证书",pip:"Pip 的表情",av:"制作你的头像",fr:"好友",
+  tabs:{skin:"脸",hair:"发型",hc:"发色",eyes:"眼睛",mouth:"嘴巴",glass:"眼镜",hat:"帽子",top:"衣服",tc:"衣服颜色",bg:"背景"},
+  code:"你的好友码",codeP:"当面把这个码告诉朋友，他们输入后就能加你。",addP:"输入朋友的好友码",add:"添加",together:"一起 {n} 天",
+  dayS:"连续 {n} 天",out:"等待对方",inc:"想和你做朋友",yes:"好",no:"不",rm:"移除",rmQ:"移除这位好友？",none:"还没有好友，分享你的好友码吧！",
+  r:{no_code:"没有人用这个码，请检查字母。",self:"这是你自己的码！",friends:"你们成为好友啦！🎉",pending:"已发送！对方也添加你的码后就是好友了。",too_many:"好友数量已达上限。",error:"出了点问题，请再试一次。"},
+  signIn:"添加好友需要家长在 Star Steps 登录。你的头像和连续天数仍保存在本设备上。",signBtn:"家长：登录",
+  safe:"安全设计：好友只能看到你的昵称、头像和连续天数。没有聊天，不能搜索陌生人。家长随时可以移除好友。",
+  emo:{happy:"开心",cheer:"加油",wow:"哇",love:"爱心",music:"音乐",sleepy:"困了",cool:"酷",sad:"难过",grumpy:"生气",fire:"火力全开",wave:"嗨！",think:"嗯"}}
+};
+const lang=L[CL.lang]?CL.lang:L[(navigator.language||"en").slice(0,2)]?(navigator.language||"en").slice(0,2):"en";
+const T=(k,v)=>{let s=k.split(".").reduce((o,x)=>o&&o[x],L[lang]);if(s==null)s=k.split(".").reduce((o,x)=>o&&o[x],L.en);return String(s).replace(/\{(\w+)\}/g,(_,x)=>v&&v[x]!=null?v[x]:"")};
+document.documentElement.lang=lang;
+const SO=window.SSSocial,AV=window.SSAvatar;
+/* fold both apps' older streak days into the shared list, once per visit */
+SO.seed(CL.days||[]);
+if(PL.lastDay&&PL.streak>0){const out=[];for(let i=0;i<Math.min(PL.streak,400);i++){const d=new Date(PL.lastDay+"T12:00:00");d.setDate(d.getDate()-i);out.push(d.toISOString().slice(0,10))}SO.seed(out)}
+let prof=SO.profile(),cfg=AV.clean(prof.avatar||AV.random()),srv=null,fl=null;
+const kidName=()=>(prof.nick||CL.name||PL.name||"Friend");
+const starsClasses=()=>Object.values(CL.prog||{}).reduce((a,v)=>a+(v||[]).reduce((b,x)=>b+(x||0),0),0);
+const ICO={fire:'<svg width="38" height="38" viewBox="0 0 120 140"><path d="M60 4 C88 34 70 52 84 64 C92 44 104 56 104 80 C104 112 84 136 60 136 C36 136 16 112 16 82 C16 60 30 50 34 64 C40 44 36 26 60 4Z" fill="#ff7a1a"/><path d="M60 46 C74 64 66 74 76 82 C80 74 88 82 86 96 C84 118 72 128 60 128 C46 128 34 118 34 100 C34 88 42 82 46 90 C48 74 50 62 60 46Z" fill="#ffd24a"/></svg>',
+ star:'<svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="#ffc53d" stroke="#d99a00" stroke-width="1.2"/></svg>',
+ ppl:'<svg width="38" height="38" viewBox="0 0 24 24" fill="#7b4bff"><circle cx="9" cy="8" r="4"/><path d="M1.5 21c0-4.4 3.4-7 7.5-7s7.5 2.6 7.5 7z"/><circle cx="17" cy="9" r="3" fill="#b9a2ff"/><path d="M14.5 14.2c4.3-.6 8 1.6 8 6.8h-5" fill="#b9a2ff"/></svg>',
+ cert:'<svg width="38" height="38" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="#fff3c4" stroke="#c79a2e" stroke-width="1.6"/><circle cx="12" cy="16" r="4" fill="#e0a800"/><path d="M10 19l-1 4 3-1.5 3 1.5-1-4" fill="#3b9bff"/></svg>'};
+function stats(){const st=srv&&srv.streak!=null?Math.max(srv.streak,SO.streak()):SO.streak(),nf=fl?fl.filter(f=>f.status==="friends").length:0;
+ $("#stats").innerHTML=[["fire",st,T("streak")],["star",starsClasses()+(+PL.stars||0),T("stars")],["ppl",nf,T("friends")],["cert",Object.keys(CL.certs||{}).length,T("certs")]].map(([i,n,l])=>`<div class="st">${ICO[i]}<div><b>${n}</b><span>${esc(l)}</span></div></div>`).join("")}
+function hero(){$("#avBig").innerHTML=AV.svg(cfg,120);$("#name").textContent=kidName();$("#nick").value=prof.nick||"";$("#nick").placeholder=CL.name||PL.name||"Nickname";
+ const j=srv&&srv.joined?new Date(srv.joined):SO.days()[0]?new Date(SO.days()[0]+"T12:00:00"):null;
+ $("#joined").textContent=j?T("joined",{d:j.toLocaleDateString(lang==="zh"?"zh-CN":lang,{month:"long",year:"numeric"})}):""}
+/* Pip */
+let emo="happy";
+function pip(){$("#pipBig").innerHTML=SSPip.svg(emo,140);$("#emotes").innerHTML=SSPip.EMOTES.map(e=>`<button class="emo" data-e="${e}" aria-pressed="${e===emo}">${SSPip.svg(e,52)}<span>${esc(T("emo."+e))}</span></button>`).join("")}
+$("#emotes").onclick=e=>{const b=e.target.closest("[data-e]");if(b){emo=b.dataset.e;pip()}};
+/* avatar editor */
+const TABS=["skin","hair","hc","eyes","mouth","glass","hat","top","tc","bg"];let tab="hair";
+function editor(){$("#tabs").innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t}" aria-selected="${t===tab}">${esc(T("tabs."+t))}</button>`).join("");
+ const o=AV.OPTS[tab],isCol=["skin","hc","tc","bg"].includes(tab);
+ $("#choices").innerHTML=o.map((v,i)=>{const val=isCol?i:v,on=cfg[tab]===val,c={...cfg,[tab]:val};
+  return`<button data-v="${esc(String(val))}" aria-pressed="${on}" aria-label="${esc(String(v))}">${isCol&&tab!=="skin"?`<span class="sw" style="background:${v}"></span>`:AV.svg(c,62)}</button>`}).join("");
+ $("#avPrev").innerHTML=AV.svg(cfg,130)}
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;editor()}};
+$("#choices").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const isCol=["skin","hc","tc","bg"].includes(tab);cfg[tab]=isCol?+b.dataset.v:b.dataset.v;editor();$("#avBig").innerHTML=AV.svg(cfg,120);$("#aMsg").textContent=""};
+$("#rand").onclick=()=>{cfg=AV.clean(AV.random());editor();$("#avBig").innerHTML=AV.svg(cfg,120)};
+$("#avBtn").onclick=()=>$("#edit").scrollIntoView({behavior:"smooth"});
+async function saveAll(msgEl){prof={nick:$("#nick").value.trim().slice(0,20),avatar:cfg};const r=await SO.saveProfile(prof.nick,cfg);msgEl.textContent=r&&r.error?T("r.error"):T("saved");hero();setTimeout(()=>msgEl.textContent="",2500)}
+$("#saveAv").onclick=()=>saveAll($("#aMsg"));$("#saveNick").onclick=()=>saveAll($("#nMsg"));
+/* friends */
+function frRow(f){const av=AV.svg(f.avatar,52),nm=esc(f.nick||"?");
+ if(f.status==="incoming")return`<div class="fr">${av}<div class="tx"><b>${nm}</b><small>${esc(T("inc"))}</small></div><button class="btn g" data-yes="${f.id}">${esc(T("yes"))}</button><button class="btn w" data-no="${f.id}">${esc(T("no"))}</button></div>`;
+ if(f.status==="outgoing")return`<div class="fr">${av}<div class="tx"><b>${nm}</b><small>${esc(T("out"))}</small></div><button class="btn w" data-rm="${f.id}">${esc(T("rm"))}</button></div>`;
+ return`<div class="fr">${av}<div class="tx"><b>${nm}</b><small>${esc(T("dayS",{n:f.streak||0}))}${f.today?" ✓":""}</small></div>${f.together?`<span class="tg">${ICO.fire.replace(/38/g,"22")} ${esc(T("together",{n:f.together}))}</span>`:""}<button class="btn w" data-rm="${f.id}" aria-label="${esc(T("rm"))}">✕</button></div>`}
+async function friends(){const box=$("#friends");
+ if(!SO.signedIn()){box.innerHTML=`<p class="note">${esc(T("signIn"))}</p><p><a class="btn" style="display:inline-block;text-decoration:none" href="/parents/">${esc(T("signBtn"))}</a></p>`;return}
+ const [me,list]=await Promise.all([SO.me(),SO.friends()]);
+ if(me&&!me.error&&!me.offline){srv=me;if(!prof.nick&&me.nick){prof.nick=me.nick}if(!(SO.profile().avatar)&&me.avatar){cfg=AV.clean(me.avatar)}hero()}
+ fl=Array.isArray(list)?list:[];stats();
+ if(me&&(me.error||me.offline)){box.innerHTML=`<p class="note">${esc(T("r.error"))}</p>`;return}
+ const order={incoming:0,friends:1,outgoing:2};fl.sort((a,b)=>order[a.status]-order[b.status]||(b.together||0)-(a.together||0));
+ box.innerHTML=`<div class="code"><div><small style="font-weight:900;color:#6c628a">${esc(T("code"))}</small><div class="c">${esc(me.code||"")}</div></div><p class="note" style="flex:1;min-width:200px;margin:0">${esc(T("codeP"))}</p></div>
+  <div class="add"><input id="fc" maxlength="6" placeholder="${esc(T("addP"))}" autocomplete="off" autocapitalize="characters"><button class="btn" id="fAdd">${esc(T("add"))}</button></div><div class="msg" id="fMsg"></div>
+  ${fl.length?fl.map(frRow).join(""):`<p class="note">${esc(T("none"))}</p>`}`;
+ $("#fAdd").onclick=async()=>{const v=$("#fc").value;if(v.trim().length<6)return;const r=await SO.addFriend(v);const k=r&&(r.status||r.reason)||"error";$("#fMsg").textContent=T("r."+k);if(k==="friends"||k==="pending")setTimeout(friends,900)};
+ box.onclick=async e=>{const y=e.target.closest("[data-yes]"),n=e.target.closest("[data-no]"),r=e.target.closest("[data-rm]");
+  if(y){await SO.answer(y.dataset.yes,true);friends()}else if(n){await SO.answer(n.dataset.no,false);friends()}else if(r&&confirm(T("rmQ"))){await SO.remove(r.dataset.rm);friends()}}}
+/* text */
+$("#tEdit").textContent=T("edit");$("#saveNick").textContent=T("save");$("#saveAv").textContent=T("save");$("#tPip").textContent=T("pip");$("#tAv").textContent=T("av");$("#tFr").textContent=T("fr");$("#tSafe").textContent=T("safe");
+hero();stats();pip();editor();friends();
+})();
+</script>
+</body>
+</html>
