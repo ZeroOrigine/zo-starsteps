@@ -268,13 +268,13 @@ If the question is not suitable for a child (violence, weapons, adult content, s
 Never ask for or repeat personal details. No emoji, no lists, no markdown. Return only JSON {"a":"answer"}.`;
       let a = clip(parseJSON(await claude(key, MODEL, sys, `Question: ${q}\n\nReply in ${LANGS[lang].split(" (")[0]} only.`, 500)).a, 400);
       if (!a) return json(req, 502, { ok: false, error: "empty" });
-      // the teacher's voice speaks the class language, so an answer in another script is translated
-      const deva = /[\u0900-\u097f]/.test(a), cjk = /[\u4e00-\u9fff]/.test(a);
-      if ((lang === "hi" && !deva) || (lang === "zh" && !cjk) || (["en", "es", "fr", "pt"].includes(lang) && (deva || cjk))) a = clip((await translate(key, [a], lang).catch(() => [a]))[0], 400);
       try {
         const chk = parseJSON(await claude(key, FAST, `You check one answer a teacher gave a child aged ${AGES[age]}. If every fact in it is true and it is suitable for a child, return {"ok":true}. Otherwise return {"ok":false,"fixed":"a corrected answer in the same language, at most 3 short sentences"}. Return only JSON.`, JSON.stringify({ question: q, answer: a }), 500));
         if (chk && chk.ok === false && chk.fixed) a = clip(chk.fixed, 400);
       } catch (e) { console.error("ask check", String(e)); }
+      // last: the teacher's voice speaks the class language, so an answer in another script is translated
+      const deva = /[\u0900-\u097f]/.test(a), cjk = /[\u4e00-\u9fff]/.test(a);
+      if ((lang === "hi" && !deva) || (lang === "zh" && !cjk) || (["en", "es", "fr", "pt"].includes(lang) && (deva || cjk))) a = clip((await translate(key, [a], lang).catch(() => [a]))[0], 400);
       return json(req, 200, { ok: true, a });
     }
     return json(req, 400, { error: "unknown_action" });
