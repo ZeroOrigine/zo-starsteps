@@ -88,7 +88,7 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nul
 const CL=get("ssClasses")||{},PL=get("starsteps.v2")||{};
 const L={
  en:{edit:"Edit",save:"Save",saved:"Saved!",joined:"Joined {d}",streak:"Day streak",stars:"Stars",friends:"Friends",certs:"Certificates",pip:"Pip's emotes",av:"Make your avatar",fr:"Friends",
-  tabs:{skin:"Face",hair:"Hair",hc:"Hair colour",eyes:"Eyes",mouth:"Mouth",glass:"Glasses",hat:"Hats",top:"Clothes",tc:"Clothes colour",bg:"Background"},
+  tabs:{pic:"Characters",skin:"Face",hair:"Hair",hc:"Hair colour",eyes:"Eyes",mouth:"Mouth",glass:"Glasses",hat:"Hats",top:"Clothes",tc:"Clothes colour",bg:"Background"},
   code:"Your friend code",codeP:"Tell this code to a friend in person. They type it in to add you.",addP:"Type a friend's code",add:"Add",together:"{n} together",
   dayS:"{n}-day streak",out:"Waiting for them",inc:"Wants to be friends",yes:"Yes",no:"No",rm:"Remove",rmQ:"Remove this friend?",none:"No friends yet. Share your code!",
   r:{no_code:"No one has that code. Check the letters.",self:"That's your own code!",friends:"You are now friends! 🎉",pending:"Asked! When they add your code too, you're friends.",too_many:"You have the most friends allowed.",error:"Something went wrong. Try again."},
@@ -96,7 +96,7 @@ const L={
   safe:"Safe by design: friends see only your nickname, avatar and streak. No chat, no searching for strangers. A grown-up can remove friends any time.",
   emo:{happy:"Happy",cheer:"Cheer",wow:"Wow",love:"Love",music:"Music",sleepy:"Sleepy",cool:"Cool",sad:"Sad",grumpy:"Grumpy",fire:"On fire",wave:"Hi!",think:"Hmm"}},
  hi:{edit:"बदलो",save:"सेव",saved:"सेव हो गया!",joined:"{d} से जुड़े",streak:"दिन की स्ट्रीक",stars:"सितारे",friends:"दोस्त",certs:"सर्टिफ़िकेट",pip:"पिप के इमोट",av:"अपना अवतार बनाओ",fr:"दोस्त",
-  tabs:{skin:"चेहरा",hair:"बाल",hc:"बालों का रंग",eyes:"आँखें",mouth:"मुँह",glass:"चश्मा",hat:"टोपी",top:"कपड़े",tc:"कपड़ों का रंग",bg:"बैकग्राउंड"},
+  tabs:{pic:"कैरेक्टर",skin:"चेहरा",hair:"बाल",hc:"बालों का रंग",eyes:"आँखें",mouth:"मुँह",glass:"चश्मा",hat:"टोपी",top:"कपड़े",tc:"कपड़ों का रंग",bg:"बैकग्राउंड"},
   code:"तुम्हारा फ़्रेंड कोड",codeP:"यह कोड दोस्त को आमने-सामने बताओ। वह इसे टाइप करके तुम्हें जोड़ेगा।",addP:"दोस्त का कोड लिखो",add:"जोड़ो",together:"{n} साथ में",
   dayS:"{n} दिन की स्ट्रीक",out:"उनका इंतज़ार",inc:"दोस्त बनना चाहते हैं",yes:"हाँ",no:"नहीं",rm:"हटाओ",rmQ:"इस दोस्त को हटाएँ?",none:"अभी कोई दोस्त नहीं। अपना कोड बताओ!",
   r:{no_code:"यह कोड किसी का नहीं है। अक्षर जाँचो।",self:"यह तो तुम्हारा अपना कोड है!",friends:"अब तुम दोस्त हो! 🎉",pending:"भेज दिया! जब वे भी तुम्हारा कोड जोड़ेंगे, तुम दोस्त बन जाओगे।",too_many:"दोस्तों की सीमा पूरी हो गई।",error:"कुछ गड़बड़ हुई। फिर कोशिश करो।"},
@@ -104,7 +104,7 @@ const L={
   safe:"सुरक्षित: दोस्त सिर्फ़ तुम्हारा निकनेम, अवतार और स्ट्रीक देखते हैं। कोई चैट नहीं, अनजान लोगों की खोज नहीं। बड़े कभी भी दोस्त हटा सकते हैं।",
   emo:{happy:"खुश",cheer:"शाबाश",wow:"वाह",love:"प्यार",music:"संगीत",sleepy:"नींद",cool:"कूल",sad:"उदास",grumpy:"गुस्सा",fire:"धमाल",wave:"हाय!",think:"हम्म"}},
  es:{edit:"Editar",save:"Guardar",saved:"¡Guardado!",joined:"Desde {d}",streak:"Racha de días",stars:"Estrellas",friends:"Amigos",certs:"Certificados",pip:"Emotes de Pip",av:"Crea tu avatar",fr:"Amigos",
-  tabs:{skin:"Cara",hair:"Pelo",hc:"Color de pelo",eyes:"Ojos",mouth:"Boca",glass:"Gafas",hat:"Gorros",top:"Ropa",tc:"Color de ropa",bg:"Fondo"},
+  tabs:{pic:"Personajes",skin:"Cara",hair:"Pelo",hc:"Color de pelo",eyes:"Ojos",mouth:"Boca",glass:"Gafas",hat:"Gorros",top:"Ropa",tc:"Color de ropa",bg:"Fondo"},
   code:"Tu código de amigo",codeP:"Dile este código a un amigo en persona. Lo escribe para añadirte.",addP:"Escribe el código de un amigo",add:"Añadir",together:"{n} juntos",
   dayS:"Racha de {n} días",out:"Esperando",inc:"Quiere ser tu amigo",yes:"Sí",no:"No",rm:"Quitar",rmQ:"¿Quitar a este amigo?",none:"Aún no tienes amigos. ¡Comparte tu código!",
   r:{no_code:"Nadie tiene ese código. Revisa las letras.",self:"¡Ese es tu propio código!",friends:"¡Ya sois amigos! 🎉",pending:"¡Enviado! Cuando añada tu código, seréis amigos.",too_many:"Tienes el máximo de amigos.",error:"Algo salió mal. Inténtalo otra vez."},
@@ -112,7 +112,7 @@ const L={
   safe:"Seguro: tus amigos solo ven tu apodo, tu avatar y tu racha. Sin chat ni búsqueda de desconocidos. Un adulto puede quitar amigos cuando quiera.",
   emo:{happy:"Feliz",cheer:"¡Bien!",wow:"Guau",love:"Amor",music:"Música",sleepy:"Sueño",cool:"Genial",sad:"Triste",grumpy:"Gruñón",fire:"En racha",wave:"¡Hola!",think:"Mmm"}},
  fr:{edit:"Modifier",save:"Enregistrer",saved:"Enregistré !",joined:"Depuis {d}",streak:"Série de jours",stars:"Étoiles",friends:"Amis",certs:"Certificats",pip:"Les émotes de Pip",av:"Crée ton avatar",fr:"Amis",
-  tabs:{skin:"Visage",hair:"Cheveux",hc:"Couleur des cheveux",eyes:"Yeux",mouth:"Bouche",glass:"Lunettes",hat:"Chapeaux",top:"Vêtements",tc:"Couleur des vêtements",bg:"Fond"},
+  tabs:{pic:"Personnages",skin:"Visage",hair:"Cheveux",hc:"Couleur des cheveux",eyes:"Yeux",mouth:"Bouche",glass:"Lunettes",hat:"Chapeaux",top:"Vêtements",tc:"Couleur des vêtements",bg:"Fond"},
   code:"Ton code ami",codeP:"Dis ce code à un ami en personne. Il le tape pour t'ajouter.",addP:"Tape le code d'un ami",add:"Ajouter",together:"{n} ensemble",
   dayS:"Série de {n} jours",out:"En attente",inc:"Veut être ton ami",yes:"Oui",no:"Non",rm:"Retirer",rmQ:"Retirer cet ami ?",none:"Pas encore d'amis. Partage ton code !",
   r:{no_code:"Personne n'a ce code. Vérifie les lettres.",self:"C'est ton propre code !",friends:"Vous êtes amis ! 🎉",pending:"Envoyé ! Quand il ajoutera ton code, vous serez amis.",too_many:"Tu as le nombre maximum d'amis.",error:"Un problème est survenu. Réessaie."},
@@ -120,7 +120,7 @@ const L={
   safe:"Sûr : tes amis voient seulement ton pseudo, ton avatar et ta série. Pas de chat, pas de recherche d'inconnus. Un adulte peut retirer des amis à tout moment.",
   emo:{happy:"Content",cheer:"Bravo",wow:"Waouh",love:"Amour",music:"Musique",sleepy:"Dodo",cool:"Cool",sad:"Triste",grumpy:"Grognon",fire:"En feu",wave:"Salut !",think:"Hmm"}},
  pt:{edit:"Editar",save:"Salvar",saved:"Salvo!",joined:"Desde {d}",streak:"Sequência de dias",stars:"Estrelas",friends:"Amigos",certs:"Certificados",pip:"Emotes do Pip",av:"Crie seu avatar",fr:"Amigos",
-  tabs:{skin:"Rosto",hair:"Cabelo",hc:"Cor do cabelo",eyes:"Olhos",mouth:"Boca",glass:"Óculos",hat:"Chapéus",top:"Roupas",tc:"Cor da roupa",bg:"Fundo"},
+  tabs:{pic:"Personagens",skin:"Rosto",hair:"Cabelo",hc:"Cor do cabelo",eyes:"Olhos",mouth:"Boca",glass:"Óculos",hat:"Chapéus",top:"Roupas",tc:"Cor da roupa",bg:"Fundo"},
   code:"Seu código de amigo",codeP:"Conte este código a um amigo pessoalmente. Ele digita para adicionar você.",addP:"Digite o código de um amigo",add:"Adicionar",together:"{n} juntos",
   dayS:"Sequência de {n} dias",out:"Esperando",inc:"Quer ser seu amigo",yes:"Sim",no:"Não",rm:"Remover",rmQ:"Remover este amigo?",none:"Ainda sem amigos. Compartilhe seu código!",
   r:{no_code:"Ninguém tem esse código. Confira as letras.",self:"Esse é o seu próprio código!",friends:"Agora vocês são amigos! 🎉",pending:"Enviado! Quando ele adicionar seu código, vocês serão amigos.",too_many:"Você já tem o máximo de amigos.",error:"Algo deu errado. Tente de novo."},
@@ -128,7 +128,7 @@ const L={
   safe:"Seguro: amigos veem só seu apelido, avatar e sequência. Sem chat, sem busca de estranhos. Um adulto pode remover amigos quando quiser.",
   emo:{happy:"Feliz",cheer:"Viva",wow:"Uau",love:"Amor",music:"Música",sleepy:"Sono",cool:"Legal",sad:"Triste",grumpy:"Bravo",fire:"Pegando fogo",wave:"Oi!",think:"Hmm"}},
  zh:{edit:"编辑",save:"保存",saved:"已保存！",joined:"{d} 加入",streak:"连续天数",stars:"星星",friends:"好友",certs:"证书",pip:"Pip 的表情",av:"制作你的头像",fr:"好友",
-  tabs:{skin:"脸",hair:"发型",hc:"发色",eyes:"眼睛",mouth:"嘴巴",glass:"眼镜",hat:"帽子",top:"衣服",tc:"衣服颜色",bg:"背景"},
+  tabs:{pic:"角色",skin:"脸",hair:"发型",hc:"发色",eyes:"眼睛",mouth:"嘴巴",glass:"眼镜",hat:"帽子",top:"衣服",tc:"衣服颜色",bg:"背景"},
   code:"你的好友码",codeP:"当面把这个码告诉朋友，他们输入后就能加你。",addP:"输入朋友的好友码",add:"添加",together:"一起 {n} 天",
   dayS:"连续 {n} 天",out:"等待对方",inc:"想和你做朋友",yes:"好",no:"不",rm:"移除",rmQ:"移除这位好友？",none:"还没有好友，分享你的好友码吧！",
   r:{no_code:"没有人用这个码，请检查字母。",self:"这是你自己的码！",friends:"你们成为好友啦！🎉",pending:"已发送！对方也添加你的码后就是好友了。",too_many:"好友数量已达上限。",error:"出了点问题，请再试一次。"},
@@ -160,15 +160,16 @@ let emo="happy";
 function pip(){$("#pipBig").innerHTML=SSPip.svg(emo,140);$("#emotes").innerHTML=SSPip.EMOTES.map(e=>`<button class="emo" data-e="${e}" aria-pressed="${e===emo}">${SSPip.svg(e,52)}<span>${esc(T("emo."+e))}</span></button>`).join("")}
 $("#emotes").onclick=e=>{const b=e.target.closest("[data-e]");if(b){emo=b.dataset.e;pip()}};
 /* avatar editor */
-const TABS=["skin","hair","hc","eyes","mouth","glass","hat","top","tc","bg"];let tab="hair";
+const TABS=["pic","skin","hair","hc","eyes","mouth","glass","hat","top","tc","bg"];let tab="pic";let kidCfg=cfg.pic?AV.clean(AV.random()):cfg;
 function editor(){$("#tabs").innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t}" aria-selected="${t===tab}">${esc(T("tabs."+t))}</button>`).join("");
- const o=AV.OPTS[tab],isCol=["skin","hc","tc","bg"].includes(tab);
+ if(tab==="pic"){$("#choices").innerHTML=AV.PICS.map(([id,nm])=>`<button data-pic="${id}" aria-pressed="${cfg.pic===id}" aria-label="${esc(nm)}">${AV.svg({pic:id},62)}</button>`).join("")+`<button data-pic="" aria-pressed="${!cfg.pic}" aria-label="Me">${AV.svg(kidCfg,62)}</button>`;$("#avPrev").innerHTML=AV.svg(cfg,130);return}
+ const o=AV.OPTS[tab],isCol=["skin","hc","tc","bg"].includes(tab);if(cfg.pic)cfg={...kidCfg};
  $("#choices").innerHTML=o.map((v,i)=>{const val=isCol?i:v,on=cfg[tab]===val,c={...cfg,[tab]:val};
   return`<button data-v="${esc(String(val))}" aria-pressed="${on}" aria-label="${esc(String(v))}">${isCol&&tab!=="skin"?`<span class="sw" style="background:${v}"></span>`:AV.svg(c,62)}</button>`}).join("");
  $("#avPrev").innerHTML=AV.svg(cfg,130)}
 $("#tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;editor()}};
-$("#choices").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const isCol=["skin","hc","tc","bg"].includes(tab);cfg[tab]=isCol?+b.dataset.v:b.dataset.v;editor();$("#avBig").innerHTML=AV.svg(cfg,120);$("#aMsg").textContent=""};
-$("#rand").onclick=()=>{cfg=AV.clean(AV.random());editor();$("#avBig").innerHTML=AV.svg(cfg,120)};
+$("#choices").onclick=e=>{const pb=e.target.closest("[data-pic]");if(pb){cfg=pb.dataset.pic?{pic:pb.dataset.pic}:{...kidCfg};editor();$("#avBig").innerHTML=AV.svg(cfg,120);$("#aMsg").textContent="";return}const b=e.target.closest("[data-v]");if(!b)return;const isCol=["skin","hc","tc","bg"].includes(tab);if(cfg.pic)cfg={...kidCfg};cfg[tab]=isCol?+b.dataset.v:b.dataset.v;kidCfg={...cfg};editor();$("#avBig").innerHTML=AV.svg(cfg,120);$("#aMsg").textContent=""};
+$("#rand").onclick=()=>{cfg=AV.clean(AV.random());kidCfg={...cfg};editor();$("#avBig").innerHTML=AV.svg(cfg,120)};
 $("#avBtn").onclick=()=>$("#edit").scrollIntoView({behavior:"smooth"});
 async function saveAll(msgEl){prof={nick:$("#nick").value.trim().slice(0,20),avatar:cfg};const r=await SO.saveProfile(prof.nick,cfg);msgEl.textContent=r&&r.error?T("r.error"):T("saved");hero();setTimeout(()=>msgEl.textContent="",2500)}
 $("#saveAv").onclick=()=>saveAll($("#aMsg"));$("#saveNick").onclick=()=>saveAll($("#nMsg"));
