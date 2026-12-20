@@ -42,6 +42,18 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v46 (2026-12-20): 12 teachers, 8-stage Star Classes, Private Classes on the home screen
+- 6 new teachers, one per subject: Ranger Rosa (Animals), Explorer Kai (Earth), Dr. Amara (My Body),
+  Professor Raj (History), Ms. Iris (Art & Music), Mr. Theo (Words). Each has avatar, eye colour,
+  natural-voice pitch (NV_T), recorded voice (Kokoro) and room. catalog.js SUBJECTS t reassigned.
+- Star Classes: 12 classes x 8 stages = 96 stages (was 6 x 5). Lesson source: classes/classes8.js and
+  stages45.js in the work folder (not in repo); built into CLASSES in index.html.
+- Recorded voices: 1,687 lines in classes/a (1,204 new). a/keys.js lists them.
+- Home screen: "Private Classes" card explains the Super perk; Get Super links to /parents/?plan=super_yearly;
+  Super members get an "Open a Private Class" button.
+- catalog.js rebuilt clean (v45 had the old 84-topic list left in front of the new one).
+- sw.js starsteps-v46.
+
 ## v45 (2026-12-20): more topics, 5-stage Star Classes, one voice per call, slimmer teachers
 - 120 topics per subject (was 84): 1,440 topics x 3 = 4,320 classes. Topic titles are translated in chunks of 42.
 - Star Classes: 5 stages each (was 3). New stages 4-5 for all 6, with recorded voices (210 new clips, a/keys.js).
