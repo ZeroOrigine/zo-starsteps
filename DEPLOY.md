@@ -42,6 +42,24 @@ Always with the Netlify CLI (a file-digest API deploy drops the edge functions):
 Bump the cache name in sw.js (starsteps-vN) whenever a cached file changes. Current: starsteps-v23.
 netlify.toml also sets `Cache-Control: public, max-age=31536000, immutable` for /emoji/*.
 
+## v38 (2026-12-19): natural teacher voice on the device (free) + "Ask the teacher"
+- classes/voice/v1/: nv-worker.js (Web Worker) + piper_phonemize.{js,wasm,data} (espeak-ng phonemes, from
+  @diffusionstudio/piper-wasm 1.0.0, 18 MB) + ort/ (onnxruntime-web 1.18.0 wasm build). Piper voices (MIT,
+  rhasspy/piper-voices on Hugging Face) download once per voice (~63 MB) into Cache Storage "ss-voices-v1" and run on
+  the child's device: no server, no cost. Voices: en lessac (F) / ryan (M); hi priyamvada (F) / pratham (M);
+  es sharvard F/M; fr upmc jessica/pierre; pt_BR faber (male only: Piper has no Brazilian female voice);
+  zh huayan (female only: the male Chinese voices need a pinyin phonemizer we do not ship). Each teacher gets a
+  small pitch shift (NV_T in the page) so the six sound different. Every line of a call is made ahead in order;
+  a line needed right now jumps the queue. The recorded MP3s still play for the English Star Classes.
+  Checked 2026-12-19: one line per language transcribed back by Whisper (small) - en, es, fr, pt exact; hi close;
+  zh is the weakest. Settings > Teacher voice: Natural / Phone / Off, plus "Download voices now".
+- Ask the teacher: a dock button during the call; the child types (or speaks, where the browser has speech
+  recognition) a question; edge function action "ask" answers in the class language (max 3 sentences, kid-safe,
+  second look by a checker), 40 questions per device per day (CLASSES_ASK_LIMIT). The lesson waits, then repeats
+  the line it was on.
+- sw.js starsteps-v38: /classes/voice/ is not handled by the service worker and "ss-voices*" caches survive version
+  bumps. netlify.toml: /classes/voice/* immutable cache.
+
 ## v37 (2026-12-19): Classes as a phone home screen, 1,008 live classes, 6 languages
 - classes/index.html is laid out like a kid's phone: 12 subject apps (classes/catalog.js: 1,008 topic titles,
   84 per app), a "Star Classes" widget (the 6 hand-made classes, 18 stages, recorded voices), an "Up next" call,

@@ -9,6 +9,7 @@ window.LANGS = [
 ];
 window.I18N = {
 en:{
+ ask:"Ask", askT:"Ask {t} a question", askPh:"Type your question…", send:"Send", thinking:"{t} is thinking…", askLimit:"You asked a lot of questions today! Try again tomorrow.", askFail:"I couldn't answer that one. Try asking another way.", listen:"Speak", voiceDl:"Getting {t}'s voice ready… {p}%", voiceSkip:"Start now", nat:"Natural", phoneV:"Phone", dlVoices:"Download voices now", dlDone:"Natural voices are ready on this device.", dlSize:"Natural voices download once (about 80 MB for each language), then work without internet.", dlWait:"Downloading… {p}%",
  you:"You", pitch:"Every subject is an app. Every teacher is a contact. Tap a class and your AI teacher calls you, explains it on a shared screen, then gives you a quiz.", title:"Star Steps Classes", morning:"Good morning", afternoon:"Good afternoon", evening:"Good evening", friend:"friend",
  count:"1,008 classes · 6 languages · free", upNext:"Up next", tapCall:"Tap to call", teachers:"Teachers", messages:"Messages",
  search:"Search", settings:"Settings", star:"Star Classes", home:"Home", teaches:"teaches this app", classes:"classes", done:"done",
@@ -40,6 +41,7 @@ en:{
  ages:{"5-7":"5 to 7","8-10":"8 to 10","11-12":"11 to 12"}
 },
 hi:{
+ ask:"पूछो", askT:"{t} से सवाल पूछो", askPh:"अपना सवाल लिखो…", send:"भेजो", thinking:"{t} सोच रहे हैं…", askLimit:"आज तुमने बहुत सवाल पूछ लिए! कल फिर पूछना।", askFail:"इसका जवाब नहीं दे पाया। किसी और तरह से पूछो।", listen:"बोलो", voiceDl:"{t} की आवाज़ तैयार हो रही है… {p}%", voiceSkip:"अभी शुरू करो", nat:"असली जैसी", phoneV:"फ़ोन की", dlVoices:"आवाज़ें अभी डाउनलोड करो", dlDone:"असली जैसी आवाज़ें इस डिवाइस पर तैयार हैं।", dlSize:"असली जैसी आवाज़ें एक बार डाउनलोड होती हैं (हर भाषा के लिए लगभग 80 MB), फिर बिना इंटरनेट चलती हैं।", dlWait:"डाउनलोड हो रहा है… {p}%",
  you:"तुम", pitch:"हर विषय एक ऐप है। हर टीचर एक कॉन्टैक्ट है। किसी क्लास पर टैप करो, तुम्हारा AI टीचर तुम्हें कॉल करेगा, स्क्रीन पर समझाएगा, और फिर एक क्विज़ देगा।", title:"Star Steps क्लासेस", morning:"सुप्रभात", afternoon:"नमस्ते", evening:"शुभ संध्या", friend:"दोस्त",
  count:"1,008 क्लासेस · 6 भाषाएँ · फ़्री", upNext:"अगली क्लास", tapCall:"कॉल करने के लिए टैप करो", teachers:"टीचर्स", messages:"मैसेज",
  search:"सर्च", settings:"सेटिंग्स", star:"Star क्लासेस", home:"होम", teaches:"यह ऐप पढ़ाते हैं", classes:"क्लासेस", done:"पूरी",
@@ -70,6 +72,7 @@ hi:{
  ages:{"5-7":"5 से 7","8-10":"8 से 10","11-12":"11 से 12"}
 },
 es:{
+ ask:"Preguntar", askT:"Pregúntale a {t}", askPh:"Escribe tu pregunta…", send:"Enviar", thinking:"{t} está pensando…", askLimit:"¡Hoy hiciste muchas preguntas! Vuelve a intentarlo mañana.", askFail:"No pude responder esa. Prueba a preguntarlo de otra forma.", listen:"Hablar", voiceDl:"Preparando la voz de {t}… {p}%", voiceSkip:"Empezar ya", nat:"Natural", phoneV:"Teléfono", dlVoices:"Descargar voces ahora", dlDone:"Las voces naturales están listas en este dispositivo.", dlSize:"Las voces naturales se descargan una vez (unos 80 MB por idioma) y luego funcionan sin internet.", dlWait:"Descargando… {p}%",
  you:"Tú", pitch:"Cada materia es una app. Cada profe es un contacto. Toca una clase y tu profe IA te llama, te lo explica en una pantalla compartida y luego te hace un quiz.", title:"Clases Star Steps", morning:"Buenos días", afternoon:"Buenas tardes", evening:"Buenas noches", friend:"amigo",
  count:"1.008 clases · 6 idiomas · gratis", upNext:"Siguiente", tapCall:"Toca para llamar", teachers:"Profes", messages:"Mensajes",
  search:"Buscar", settings:"Ajustes", star:"Clases Star", home:"Inicio", teaches:"enseña esta app", classes:"clases", done:"hechas",
@@ -100,6 +103,7 @@ es:{
  ages:{"5-7":"5 a 7","8-10":"8 a 10","11-12":"11 a 12"}
 },
 fr:{
+ ask:"Demander", askT:"Pose une question à {t}", askPh:"Écris ta question…", send:"Envoyer", thinking:"{t} réfléchit…", askLimit:"Tu as posé beaucoup de questions aujourd'hui ! Réessaie demain.", askFail:"Je n'ai pas pu répondre. Essaie de demander autrement.", listen:"Parler", voiceDl:"Préparation de la voix de {t}… {p} %", voiceSkip:"Commencer", nat:"Naturelle", phoneV:"Téléphone", dlVoices:"Télécharger les voix", dlDone:"Les voix naturelles sont prêtes sur cet appareil.", dlSize:"Les voix naturelles se téléchargent une fois (environ 80 Mo par langue), puis marchent sans internet.", dlWait:"Téléchargement… {p} %",
  you:"Toi", pitch:"Chaque matière est une appli. Chaque prof est un contact. Touche un cours : ton prof IA t’appelle, t’explique tout sur un écran partagé, puis te pose un quiz.", title:"Cours Star Steps", morning:"Bonjour", afternoon:"Bon après-midi", evening:"Bonsoir", friend:"ami",
  count:"1 008 cours · 6 langues · gratuit", upNext:"Prochain cours", tapCall:"Touche pour appeler", teachers:"Profs", messages:"Messages",
  search:"Chercher", settings:"Réglages", star:"Cours Star", home:"Accueil", teaches:"enseigne cette appli", classes:"cours", done:"faits",
@@ -130,6 +134,7 @@ fr:{
  ages:{"5-7":"5 à 7","8-10":"8 à 10","11-12":"11 à 12"}
 },
 pt:{
+ ask:"Perguntar", askT:"Pergunte para {t}", askPh:"Escreva sua pergunta…", send:"Enviar", thinking:"{t} está pensando…", askLimit:"Você fez muitas perguntas hoje! Tente de novo amanhã.", askFail:"Não consegui responder essa. Tente perguntar de outro jeito.", listen:"Falar", voiceDl:"Preparando a voz de {t}… {p}%", voiceSkip:"Começar já", nat:"Natural", phoneV:"Celular", dlVoices:"Baixar vozes agora", dlDone:"As vozes naturais estão prontas neste aparelho.", dlSize:"As vozes naturais baixam uma vez (cerca de 80 MB por idioma) e depois funcionam sem internet.", dlWait:"Baixando… {p}%",
  you:"Você", pitch:"Cada matéria é um app. Cada professor é um contato. Toque numa aula e seu professor IA liga para você, explica numa tela compartilhada e depois faz um quiz.", title:"Aulas Star Steps", morning:"Bom dia", afternoon:"Boa tarde", evening:"Boa noite", friend:"amigo",
  count:"1.008 aulas · 6 idiomas · grátis", upNext:"Próxima", tapCall:"Toque para ligar", teachers:"Professores", messages:"Mensagens",
  search:"Buscar", settings:"Ajustes", star:"Aulas Star", home:"Início", teaches:"ensina este app", classes:"aulas", done:"feitas",
@@ -160,6 +165,7 @@ pt:{
  ages:{"5-7":"5 a 7","8-10":"8 a 10","11-12":"11 a 12"}
 },
 zh:{
+ ask:"提问", askT:"向{t}提问", askPh:"写下你的问题……", send:"发送", thinking:"{t} 正在思考……", askLimit:"你今天问了好多问题！明天再来问吧。", askFail:"这个问题我没能回答。换个方式问问看。", listen:"说话", voiceDl:"正在准备{t}的声音…… {p}%", voiceSkip:"现在开始", nat:"自然", phoneV:"手机", dlVoices:"现在下载声音", dlDone:"自然声音已在这台设备上准备好。", dlSize:"自然声音只需下载一次（每种语言约 80 MB），之后无需联网也能用。", dlWait:"正在下载…… {p}%",
  you:"你", pitch:"每个科目都是一个应用，每位老师都是一个联系人。点一节课，你的 AI 老师就会打给你，在共享屏幕上讲解，然后给你出个小测验。", title:"Star Steps 课堂", morning:"早上好", afternoon:"下午好", evening:"晚上好", friend:"朋友",
  count:"1008 节课 · 6 种语言 · 免费", upNext:"下一节", tapCall:"点一下打电话", teachers:"老师", messages:"消息",
  search:"搜索", settings:"设置", star:"Star 精品课", home:"主页", teaches:"教这个应用", classes:"节课", done:"已完成",

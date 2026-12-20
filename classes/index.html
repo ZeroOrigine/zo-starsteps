@@ -129,6 +129,13 @@ body{background:#140c33}
 .rule{background:var(--card);border-radius:16px;padding:12px 14px;font-weight:700;font-size:14px}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(1turn)}}
+.askbox{position:absolute;left:10px;right:10px;bottom:10px;z-index:30;display:flex;justify-content:center}
+.askbox .ab{background:#fff;color:var(--ink);border-radius:22px;padding:14px;width:min(520px,100%);box-shadow:0 14px 40px #0007}
+.askbox h3{font-size:19px;margin:0 0 8px}
+.askbox textarea{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:none;color:var(--ink);background:#f7f5ff}
+.askbox .ar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}.askbox .ar .btn{padding:10px 16px;font-size:15px}
+.askbox .aa{margin:10px 0 0;font-weight:700;font-size:17px;background:#f3efff;border-radius:14px;padding:10px 12px}
+.nvbar{width:min(260px,70%);height:10px;border-radius:5px;background:#ffffff33;margin:0 auto 12px;overflow:hidden}.nvbar i{display:block;height:100%;width:0;background:#2ecc71;transition:width .4s}
 #banner{position:absolute;left:10px;right:10px;top:48px;z-index:45;padding:12px;transform:translateY(calc(-100% - 80px));visibility:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),visibility 0s .45s;background:#1b1535ee;color:#fff;border-radius:26px;box-shadow:0 14px 40px #0008}
 #banner.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 #banner .top{display:flex;gap:12px;align-items:center}
@@ -244,6 +251,7 @@ body{background:#140c33}
  <div class="dock">
   <button class="dk" id="bPause" aria-pressed="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><em style="font-style:normal">Pause</em></button>
   <button class="dk" id="bHand"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3.3 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg></span><em style="font-style:normal">Say again</em></button>
+  <button class="dk" id="bAsk"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12.5"/><circle cx="12" cy="14.6" r=".4" fill="currentColor"/></svg></span><em style="font-style:normal">Ask</em></button>
   <button class="dk" id="bCC" aria-pressed="true"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg></span><em style="font-style:normal">Captions</em></button>
   <button class="dk" id="bVoice" aria-pressed="true"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><em style="font-style:normal">Voice</em></button>
   <button class="dk end" id="bLeave"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-3.2 0-6.2 1-8.6 2.8a1.5 1.5 0 0 0-.3 2.1l1.4 1.9a1.5 1.5 0 0 0 1.9.4l2.2-1.2a1.5 1.5 0 0 0 .8-1.4l-.1-1.4a12 12 0 0 1 5.4 0l-.1 1.4a1.5 1.5 0 0 0 .8 1.4l2.2 1.2a1.5 1.5 0 0 0 1.9-.4l1.4-1.9a1.5 1.5 0 0 0-.3-2.1C18.2 10 15.2 9 12 9z"/></svg></span><em style="font-style:normal">Leave</em></button>
@@ -606,14 +614,15 @@ const CLASSES=[
 /* ── state ────────────────────────────────────────────── */
 const API="https://eidwmxkkfnrgsiuingtm.supabase.co/functions/v1/classes";
 const SUBJ=Object.fromEntries(SUBJECTS.map(s=>[s.k,s]));
-let S={name:"",prog:{},lang:"",age:"",voice:true,read:""};
+let S={name:"",prog:{},lang:"",age:"",voice:true,nat:true,read:""};
+const vmode=()=>!S.voice?"off":(S.nat!==false&&nvCan())?"nat":"phone";
 function store(k,v){try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 function fetchStore(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function save(){store("ssClasses",JSON.stringify(S))}
 function load(d){
  let o=d&&d.S;
  if(!o){try{o=JSON.parse(fetchStore("ssClasses")||"null")}catch(e){}}
- if(o&&typeof o==="object")S={name:String(o.name||""),prog:o.prog||{},lang:o.lang||"",age:o.age||"",voice:o.voice!==false,read:o.read||""};
+ if(o&&typeof o==="object")S={name:String(o.name||""),prog:o.prog||{},lang:o.lang||"",age:o.age||"",voice:o.voice!==false,nat:o.nat!==false,read:o.read||""};
  /* first visit: borrow name, language and grade from the main Star Steps app on this device */
  let main=null;try{main=JSON.parse(fetchStore("starsteps.v2")||"null")}catch(e){}
  if(!S.name&&main&&main.name&&main.name!=="Friend")S.name=String(main.name).slice(0,20);
@@ -858,14 +867,23 @@ function openSet(){
   <div><label for="stName">${esc(T("name"))}</label><input type="text" id="stName" maxlength="20" value="${esc(S.name)}" placeholder="${esc(T("namePh"))}" autocomplete="off"></div>
   <div><span class="lb">${esc(T("age"))}</span><div class="seg">${["5-7","8-10","11-12"].map(a=>`<button data-age="${a}" aria-pressed="${S.age===a}">${esc(L().ages[a])}</button>`).join("")}</div></div>
   <div><span class="lb">${esc(T("lang"))}</span><div class="langs">${LANGS.map(l=>`<button data-lang="${l.k}" aria-pressed="${S.lang===l.k}" lang="${l.k}">${esc(l.n)}</button>`).join("")}</div></div>
-  <div><span class="lb">${esc(T("voice"))}</span><div class="seg">${[1,0].map(v=>`<button data-v="${v}" aria-pressed="${!!v===S.voice}">${esc(T(v?"on":"off"))}</button>`).join("")}</div></div>
+  <div><span class="lb">${esc(T("voice"))}</span><div class="seg">${(nvCan()?["nat","phone","off"]:["phone","off"]).map(v=>`<button data-v="${v}" aria-pressed="${vmode()===v}">${esc(T(v==="nat"?"nat":v==="phone"?(nvCan()?"phoneV":"on"):"off"))}</button>`).join("")}</div>
+   ${nvCan()&&vmode()==="nat"?`<p class="hintp" style="margin:8px 0 0">${esc(T("dlSize"))}</p><div id="nvSet"></div>`:""}</div>
   <p class="about">${esc(T("about"))}</p>
   ${onSite?`<a class="toback" href="/play/">&#8592; Star Steps</a>`:""}
  </div></div>`;
   $("#stName").onchange=$("#stName").oninput=e=>{S.name=e.target.value.trim().slice(0,20);save()};
   el.querySelectorAll("[data-age]").forEach(b=>b.onclick=()=>{S.age=b.dataset.age;save();draw()});
   el.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();applyLang();draw()});
-  el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.voice=b.dataset.v==="1";voiceOn=S.voice;save();draw()});
+  el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;S.voice=v!=="off";S.nat=v==="nat";voiceOn=S.voice;save();draw()});
+  if($("#nvSet")){const box=$("#nvSet"),paths=[...new Set(["F","M"].map(g=>NV_PATH[S.lang][g][0]))];
+   const have=()=>paths.every(p=>NV.done[p]||fetchStore("ssNv:"+p));
+   const paint=()=>{if(have()){box.innerHTML=`<p class="about" style="margin-top:8px">✓ ${esc(T("dlDone"))}</p>`;return}
+    const busy=paths.some(p=>NV.ready[p]&&!NV.done[p]);
+    box.innerHTML=busy?`<p class="about" style="margin-top:8px"><span class="spin"></span> ${esc(T("dlWait",{p:Math.round(paths.reduce((a,p)=>a+(NV.prog[p]||0),0)/paths.length)}))}</p>`:`<button class="btn" id="nvDl" style="margin-top:8px">${esc(T("dlVoices"))}</button>`;
+    $("#nvDl")&&($("#nvDl").onclick=()=>{nvLoad(paths[0]).then(()=>paths[1]&&nvLoad(paths[1])).catch(()=>{});setTimeout(paint,50)});
+    if(busy||paths.some(p=>NV.ready[p]&&!NV.done[p]))setTimeout(()=>{if(document.body.contains(box))paint()},700)};
+   paint()}
  };
  draw();show("sSet");
 }
@@ -939,12 +957,12 @@ function unlockAudio(){
 }
 function needTap(){return new Promise(res=>{const b=document.createElement("button");b.className="tapvoice";b.innerHTML=`&#128266; ${esc(T("tapHear",{t:curTeacher.name}))}`;
  b.onclick=()=>{unlockAudio();b.remove();res(true)};$("#stage").appendChild(b);const chk=setInterval(()=>{if(ctl.leave||ctl.cut){clearInterval(chk);b.remove();res(false)}},200)})}
-function playFile(url){return new Promise(res=>{
+function playFile(url,rate=1){return new Promise(res=>{
  curEngine="file";let started=false,done=false;
  const fin=v=>{if(done)return;done=true;AU.onended=AU.onerror=AU.onplaying=null;talking=false;auDone=null;res(v)};
  auDone=()=>fin(true);
  AU.onplaying=()=>{started=true;talking=true};AU.onended=()=>fin(true);AU.onerror=()=>fin(started?true:"err");
- AU.src=url;const p=AU.play();if(p)p.catch(e=>fin(e&&e.name==="NotAllowedError"?"blocked":"err"));
+ AU.src=url;try{AU.preservesPitch=AU.webkitPreservesPitch=AU.mozPreservesPitch=rate===1;AU.defaultPlaybackRate=AU.playbackRate=rate}catch(e){}const p=AU.play();if(p)p.catch(e=>fin(e&&e.name==="NotAllowedError"?"blocked":"err"));
 })}
 async function speak(raw){
  const text=raw.replace(/\{name\}/g,kid());
@@ -956,6 +974,15 @@ async function speak(raw){
   let r=await playFile("a/"+k+".mp3");
   if(r==="blocked"&&!ctl.cut&&!ctl.leave){if(await needTap())r=await playFile("a/"+k+".mp3")}
   if(r===true||ctl.cut||ctl.leave)return;
+ }
+ if(ctl&&ctl.nv&&AU){
+  const v=nvVoice(keyOf(curTeacher));let u=null;
+  const tq=Date.now();try{u=await Promise.race([nvPrep(text,true),sleep(25000).then(()=>null)])}catch(e){u=null}
+  if(window.__nvLog)console.log("NV line",Date.now()-tq,"ms",!!u,ctl.cut,text.slice(0,20));
+  if(ctl.cut||ctl.leave)return;
+  if(u){let r=await playFile(u,v.pitch);
+   if(r==="blocked"&&!ctl.cut&&!ctl.leave){if(await needTap())r=await playFile(u,v.pitch)}
+   if(r===true||ctl.cut||ctl.leave)return}
  }
  if(TTS){
   curEngine="tts";
@@ -983,11 +1010,98 @@ async function speak(raw){
  curEngine="timer";talking=true;await pausable(readMs(text));talking=false;
 }
 function stopSpeech(){try{AU&&AU.pause()}catch(e){}auDone&&auDone();try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}talking=false}
+/* ── natural voice on this device ─────────────────────────
+   Every class that has no recorded voice file is spoken by a Piper neural voice running on the child's own
+   device (voice/v1/nv-worker.js): free, no server, and the same voice on every phone and computer.
+   One female and one male voice per language; each teacher gets a small pitch shift so all six sound different.
+   The voice downloads once (about 80 MB with the shared phoneme data) and then works offline. */
+const NV_PATH={
+ en:{F:["en/en_US/lessac/medium/en_US-lessac-medium",0],M:["en/en_US/ryan/medium/en_US-ryan-medium",0]},
+ hi:{F:["hi/hi_IN/priyamvada/medium/hi_IN-priyamvada-medium",0],M:["hi/hi_IN/pratham/medium/hi_IN-pratham-medium",0]},
+ es:{F:["es/es_ES/sharvard/medium/es_ES-sharvard-medium",1],M:["es/es_ES/sharvard/medium/es_ES-sharvard-medium",0]},
+ fr:{F:["fr/fr_FR/upmc/medium/fr_FR-upmc-medium",0],M:["fr/fr_FR/upmc/medium/fr_FR-upmc-medium",1]},
+ pt:{F:["pt/pt_BR/faber/medium/pt_BR-faber-medium",0],M:["pt/pt_BR/faber/medium/pt_BR-faber-medium",0]},
+ zh:{F:["zh/zh_CN/huayan/medium/zh_CN-huayan-medium",0],M:["zh/zh_CN/huayan/medium/zh_CN-huayan-medium",0]}
+};
+/* teacher -> [voice, pitch]; pitch > 1 is a little higher (speed is kept the same) */
+const NV_T={leo:["M",.95],byte:["F",1.05],luna:["F",1],penny:["F",.95],fizz:["M",1.05],max:["M",1]};
+const NV={w:null,n:0,P:{},ready:{},done:{},prog:{},broken:false};
+const nvCan=()=>onSite&&!NV.broken&&typeof Worker!=="undefined"&&typeof WebAssembly!=="undefined"&&"caches" in window&&typeof BigInt64Array!=="undefined";
+const nvOn=()=>nvCan()&&S.nat!==false;
+function nvWorker(){
+ if(!NV.w){NV.w=new Worker("voice/v1/nv-worker.js");
+  NV.w.onmessage=e=>{const d=e.data,p=NV.P[d.id];if(!p)return;if(d.progress){p.prog&&p.prog(d.progress);return}delete NV.P[d.id];d.ok?p.res(d):p.rej(new Error(d.error))};
+  NV.w.onerror=()=>{NV.broken=true;Object.values(NV.P).forEach(p=>p.rej(new Error("worker")));NV.P={}}}
+ return NV.w}
+function nvCall(m,prog){return new Promise((res,rej)=>{const id=++NV.n;NV.P[id]={res,rej,prog};nvWorker().postMessage({...m,id})})}
+function nvVoice(tk,lang){const [g,p]=NV_T[tk]||["F",1],v=(NV_PATH[lang||S.lang]||NV_PATH.en)[g];return{path:v[0],sid:v[1],pitch:p}}
+/* download (once) and load a voice; progress 0..100 kept in NV.prog[path] */
+function nvLoad(path){
+ if(NV.ready[path])return NV.ready[path];
+ const parts={base:[0,18e6],voice:[0,63e6]};NV.prog[path]=0;
+ return NV.ready[path]=nvCall({kind:"load",path},pr=>{parts[pr.part]=[pr.got,pr.total||parts[pr.part][1]];
+   NV.prog[path]=Math.min(99,Math.round(100*(parts.base[0]+parts.voice[0])/(parts.base[1]+parts.voice[1])))})
+  .then(()=>{NV.done[path]=true;NV.prog[path]=100;try{store("ssNv:"+path,"1")}catch(e){}})
+  .catch(e=>{delete NV.ready[path];throw e});
+}
+function wavBlob(pcm,rate){const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,"RIFF");v.setUint32(4,36+pcm.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,pcm.length*2,true);
+ /* gentle fade in/out stops clicks between lines */
+ const n=pcm.length,f=Math.min(220,n>>2);for(let i=0;i<n;i++){let x=pcm[i];if(i<f)x*=i/f;else if(i>n-f)x*=(n-i)/f;v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true)}
+ return new Blob([b],{type:"audio/wav"})}
+/* one call's lines, synthesised ahead in order so the next line is ready before the current one ends */
+function nvPrep(text,pri){
+ if(!ctl||!ctl.nv)return null;const m=ctl.nv;if(m.has(text))return m.get(text);
+ const v=nvVoice(keyOf(curTeacher));
+ const p=nvCall({kind:"say",text,path:v.path,sid:v.sid,lengthScale:v.pitch,pri:!!pri}).then(d=>URL.createObjectURL(wavBlob(d.pcm,d.rate)));
+ p.catch(()=>{});m.set(text,p);if(window.__nvLog){const t0=Date.now();p.then(()=>console.log("NV made",Date.now()-t0,pri?"PRI":"",text.slice(0,24)),e=>console.log("NV fail",e.message,text.slice(0,24)))}return p;
+}
+function nvFree(){if(ctl&&ctl.nv){try{NV.w&&NV.w.postMessage({kind:"drop"})}catch(e){}ctl.nv.forEach(p=>p.then(u=>URL.revokeObjectURL(u),()=>{}));ctl.nv=null}}
+/* every line this stage can say, in the order the call will need them */
+function stageLines(c,si){const st=c.stages[si],out=st.lines.map(l=>l[0]);
+ if(st.quiz)st.quiz.forEach((q,i)=>out.push(q.q,LN.praise(i,q),LN.wrong(q)));
+ if(st.game)out.push(LN.gameIntro(st.game),LN.rock,LN.edge,LN.close);
+ return out.map(x=>x.replace(/\{name\}/g,kid()));}
+
+/* ── ask the teacher ─────────────────────────────────── */
+async function askTeacher(){
+ if(!ctl||!ctl.c||ctl.leave||$("#askBox"))return;
+ ctl.asking=true;ctl.cut="again";stopSpeech();
+ const t=curTeacher,c=ctl.c,st=c.stages[ctl.si];
+ const box=document.createElement("div");box.id="askBox";box.className="askbox";box.setAttribute("role","dialog");
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ box.innerHTML=`<div class="ab"><h3>${esc(T("askT",{t:t.name}))}</h3><form id="askF"><textarea id="askQ" rows="2" maxlength="200" placeholder="${esc(T("askPh"))}"></textarea>
+  <div class="ar">${SR?`<button type="button" class="btn y" id="askMic">🎤 ${esc(T("listen"))}</button>`:""}<button type="button" class="btn" style="background:#6e6690" id="askX">${esc(T("cancel"))}</button><button class="btn" id="askGo">${esc(T("send"))}</button></div></form><p class="aa" id="askA" hidden></p></div>`;
+ $("#stage").appendChild(box);setTimeout(()=>$("#askQ")&&$("#askQ").focus(),60);
+ const close=()=>{box.remove();if(ctl){ctl.asking=false}};
+ $("#askX").onclick=close;
+ if(SR)$("#askMic").onclick=()=>{try{const r=new SR();r.lang=LANG().web;r.interimResults=false;r.maxAlternatives=1;
+  $("#askMic").disabled=true;r.onresult=e=>{$("#askQ").value=e.results[0][0].transcript;};r.onend=()=>{$("#askMic")&&($("#askMic").disabled=false)};r.start()}catch(e){}};
+ $("#askF").onsubmit=async e=>{e.preventDefault();const q=$("#askQ").value.trim();if(q.length<2)return;
+  $("#askGo").disabled=true;$("#askQ").disabled=true;const a=$("#askA");a.hidden=false;a.innerHTML=`<span class="spin"></span> ${esc(T("thinking",{t:t.name}))}`;gesture("pointUp",2500);
+  let ans=null;
+  const ctx=[c.name,st.t].concat(st.lines.map(l=>l[0])).join(" ").replace(/\{name\}/g,"").slice(0,1500);
+  try{const v=await api({action:"ask",question:q,topic:c.topic||c.name,context:ctx,age:S.age,teacher:t.name});
+   if(v.limited)ans=T("askLimit");else if(v.ok&&v.a)ans=cleanTx(v.a)}catch(err){}
+  if(!ans&&SAMPLE){try{const v=await SAMPLE.json(`You are ${t.name}, a warm teacher in a children's class about "${c.name}". A child aged ${S.age.replace("-"," to ")} asks: ${JSON.stringify(q)}. Answer in ${LANG().n} in at most 3 short, simple, true sentences. If the question is not suitable for a child, kindly steer back to the lesson. Return {"a":"..."}.`,{modelTier:"fast"});if(v&&v.a)ans=cleanTx(v.a)}catch(err){}}
+  if(!ctl||ctl.leave)return;
+  ans=ans||T("askFail");a.textContent=ans;
+  if(ctl.cut==="again"&&!talking)ctl.cut=null;
+  caption(ans);
+  /* sentence by sentence, so the first words come quickly */
+  const parts=ans.match(/[^.!?।。！？]+[.!?।。！？]*\s*/g)||[ans];
+  if(ctl.nv)parts.forEach(x=>nvPrep(x.trim(),true));
+  for(const x of parts){if(!ctl||ctl.leave||!document.body.contains(box))break;try{await speak(x.trim())}catch(err){}}
+  const done=document.createElement("button");done.className="btn";done.textContent="▶ "+T("resume");done.onclick=close;
+  box.querySelector(".ar").innerHTML="";box.querySelector(".ar").appendChild(done);done.focus();
+ };
+}
+
 /* ── call engine ──────────────────────────────────────── */
 let ctl=null,timerI=null;
 const LEAVE={leave:1};
 const caption=t=>{$("#cap").innerHTML=t?`<b>${esc(curTeacher.name)}:</b> ${esc(t)}`:""};
-async function gate(){while(ctl.paused&&!ctl.leave)await sleep(120);if(ctl.leave)throw LEAVE}
+async function gate(){while((ctl.paused||ctl.asking)&&!ctl.leave)await sleep(120);if(ctl.leave)throw LEAVE}
 async function say(raw){
  const text=raw.replace(/\{name\}/g,kid());
  for(;;){
@@ -1025,7 +1139,7 @@ function showSlide(s,c){
  if(!s){setMode("face");return}
  const was=$("#stage").className;$("#scrIn").innerHTML=slideHTML(s,c);$("#scrIn").scrollTop=0;setMode("share");if(!/share/.test(was))gesture($("#stage").clientWidth<700?"pointUp":"point",1500);
 }
-function dockLabels(){[["bPause",ctl&&ctl.paused?"resume":"pause"],["bHand","again"],["bCC","captions"],["bVoice","voiceBtn"],["bLeave","leave"]].forEach(([id,k])=>{const e=$("#"+id+" em");if(e)e.textContent=T(k)})}
+function dockLabels(){[["bPause",ctl&&ctl.paused?"resume":"pause"],["bHand","again"],["bAsk","ask"],["bCC","captions"],["bVoice","voiceBtn"],["bLeave","leave"]].forEach(([id,k])=>{const e=$("#"+id+" em");if(e)e.textContent=T(k)})}
 const errMsg=e=>e&&e.code==="unsafe"?(e.reason||T("unsafe")):T({offline:"offline",daily:"daily",busy:"busy"}[e&&e.code]||"fail");
 /* cid+si: a Star class stage.  pre: a live class {t,name,color,prep()} that is written while the phone rings */
 async function startCall(cid,si,pre){
@@ -1042,7 +1156,7 @@ async function startCall(cid,si,pre){
  $("#meI").textContent=(S.name.trim()[0]||"?").toUpperCase();
  $("#youL").textContent=S.name.trim()||T("you");
  $("#endc").hidden=true;caption("");setMode("face");$("#tTile").style.opacity=0;
- ["bPause","bHand"].forEach(id=>$("#"+id).disabled=true);
+ ["bPause","bHand","bAsk"].forEach(id=>$("#"+id).disabled=true);
  $("#bPause").setAttribute("aria-pressed","false");
  const r=$("#ring");r.hidden=false;
  r.innerHTML=`<div style="padding:0 18px"><div class="rh"><i></i><i></i>${head(t)}</div><h3 id="rH">${esc(T("calling",{t:t.name}))}</h3><p id="rP">${esc(T("ai"))} · ${esc(pre?pre.name:subjName(cid))}</p><button class="btn" style="background:#ff3b4e" id="rCancel">${esc(T("cancel"))}</button></div>`;
@@ -1050,6 +1164,8 @@ async function startCall(cid,si,pre){
  const me=ctl;
  try{
   let got=null,err=null;const tStart=Date.now();
+  const nvNeed=voiceOn&&nvOn()&&!(S.lang==="en"&&!pre),nvPath=nvNeed?nvVoice(pre?pre.t:c.t).path:null;
+  if(nvNeed)nvLoad(nvPath).catch(()=>{});
   (pre?pre.prep():trClass(c)).then(v=>{got=v},e=>{err=e||{code:"fail"}});
   for(let k=0;k<3||(!got&&!err);k++){
    if(k<3||k%4===0)sfx.ring();
@@ -1061,11 +1177,22 @@ async function startCall(cid,si,pre){
    r.innerHTML=`<div style="padding:0 22px;max-width:420px"><div class="rh">${head(t)}</div><h3>${esc(t.name)}</h3><p style="font-size:18px;color:#fff">${esc(errMsg(err))}</p><div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${err.code!=="unsafe"&&err.code!=="daily"?`<button class="btn" id="rRetry">${esc(T("retry"))}</button>`:""}<button class="btn y" id="rCancel">${esc(T("leave"))}</button></div></div>`;
    $("#rCancel").onclick=leaveCall;$("#rRetry")&&($("#rRetry").onclick=()=>{leaveCall();cid?startCall(cid,si):startCall(null,0,pre)});return;
   }
+  /* first natural-voice call on this device: the voice downloads while the phone rings (once) */
+  if(nvNeed&&!NV.done[nvPath]&&NV.ready[nvPath]){
+   let skip=false;const rh=$("#rH");
+   if(rh){rh.insertAdjacentHTML("afterend",`<p id="nvP" style="color:#fff;font-weight:800"></p><div class="nvbar"><i id="nvB"></i></div><button class="btn y" id="nvSkip" style="margin:0 6px 10px">${esc(T("voiceSkip"))}</button>`);$("#nvSkip").onclick=()=>{skip=true}}
+   const t0=Date.now();
+   while(!NV.done[nvPath]&&NV.ready[nvPath]&&!skip&&!me.leave&&Date.now()-t0<180000){
+    const p=NV.prog[nvPath]||0;if($("#nvP"))$("#nvP").textContent=T("voiceDl",{t:t.name,p});if($("#nvB"))$("#nvB").style.width=p+"%";
+    if((Date.now()-t0)%4000<500)sfx.ring();await sleep(500)}
+   if(me.leave)throw LEAVE;
+  }
   c=got;ctl.c=c;const st=c.stages[si];
+  if(nvNeed&&NV.done[nvPath]){ctl.nv=new Map();stageLines(c,si).forEach(t2=>nvPrep(t2))}
   $("#cTitle").textContent=c.live?c.name:`${subjName(c.id)} · ${T("stageN",{n:si+1})}: ${st.t}`;
   r.hidden=true;sfx.join();$("#tTile").style.opacity=1;$("#tTile").classList.remove("cam-on");void $("#tTile").offsetWidth;$("#tTile").classList.add("cam-on");
   ctl.t0=Date.now();clearInterval(timerI);timerI=setInterval(()=>{const s=Math.floor((Date.now()-ctl.t0)/1000);$("#cTime").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500);
-  ["bPause","bHand"].forEach(id=>$("#"+id).disabled=false);
+  ["bPause","bHand","bAsk"].forEach(id=>$("#"+id).disabled=false);
   await sleep(700);gesture("wave",2600);
   for(const [line,slide] of st.lines){showSlide(slide,c);await say(line)}
   const res=st.game?await runGame(st.game,c):await runQuiz(st.quiz,c);
@@ -1073,7 +1200,7 @@ async function startCall(cid,si,pre){
  }catch(e){if(e!==LEAVE)console.error(e)}
 }
 function leaveCall(){
- if(!ctl)return;ctl.leave=true;stopSpeech();ctl.reject&&ctl.reject(LEAVE);
+ if(!ctl)return;ctl.leave=true;stopSpeech();ctl.reject&&ctl.reject(LEAVE);$("#askBox")&&$("#askBox").remove();nvFree();
  clearInterval(timerI);$("#cTime").textContent="00:00";$("#call").hidden=true;document.body.style.overflow="";
  caption("");$("#scrIn").innerHTML="";
  if(stack.includes("sStar")&&starId)openStar(starId);
@@ -1081,6 +1208,8 @@ function leaveCall(){
  if(!stack.length)renderHome();
 }
 $("#bLeave").onclick=leaveCall;
+$("#bAsk").onclick=askTeacher;
+window.__ssVoice=()=>({eng:curEngine,src:AU?AU.src.slice(0,5):"",rate:AU?AU.playbackRate:0,talking,nv:!!(ctl&&ctl.nv),n:ctl&&ctl.nv?ctl.nv.size:0});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#call").hidden)leaveCall()});
 $("#bPause").onclick=()=>{if(!ctl)return;ctl.paused=!ctl.paused;$("#bPause").setAttribute("aria-pressed",ctl.paused);dockLabels();
  try{if(curEngine==="file"&&AU)ctl.paused?AU.pause():AU.play().catch(()=>{});if(curEngine==="tts"&&TTS)ctl.paused?TTS.pause():TTS.resume();if(curEngine==="web")ctl.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}};
