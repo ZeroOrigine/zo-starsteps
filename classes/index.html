@@ -2024,7 +2024,7 @@ function drawCorner(){const el=$("#cMe");if(!el)return;
  f.addEventListener("submit",e=>{e.preventDefault();const first=box.querySelector("[data-k]");first?first.click():askIt()});
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#hMic");
  if(!SR){mic.hidden=true}else mic.onclick=()=>{const r=new SR();r.lang=({hi:"hi-IN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",zh:"zh-CN"})[S.lang]||"en-US";mic.classList.add("on");
-  r.onresult=e=>{q.value=e.results[0][0].transcript;draw();q.focus()};r.onend=()=>mic.classList.remove("on");r.onerror=()=>mic.classList.remove("on");try{r.start()}catch(e){mic.classList.remove("on")}};
+  r.onresult=e=>{q.value=e.results[0][0].transcript;draw();q.focus()};r.onend=()=>mic.classList.remove("on");r.onerror=e=>{mic.classList.remove("on");q.value="";q.placeholder=T(e.error==="not-allowed"||e.error==="service-not-allowed"?"micBlocked":"micMiss");setTimeout(ph,4000)};try{r.start()}catch(e){mic.classList.remove("on")}};
 })();
 /* ── boot ─────────────────────────────────────────────── */
 function start(d){

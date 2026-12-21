@@ -197,7 +197,7 @@ async function friends(){const box=$("#friends");
  box.innerHTML=`<div class="code"><div><small style="font-weight:900;color:#6c628a">${esc(T("code"))}</small><div class="c">${esc(me.code||"")}</div></div><p class="note" style="flex:1;min-width:200px;margin:0">${esc(T("codeP"))}</p></div>
   <div class="add"><input id="fc" maxlength="6" placeholder="${esc(T("addP"))}" autocomplete="off" autocapitalize="characters"><button class="btn" id="fAdd">${esc(T("add"))}</button></div><div class="msg" id="fMsg"></div>
   ${fl.length?fl.map(frRow).join(""):`<p class="note">${esc(T("none"))}</p>`}`;
- $("#fAdd").onclick=async()=>{const v=$("#fc").value;if(v.trim().length<6)return;const r=await SO.addFriend(v);const k=r&&(r.status||r.reason)||"error";$("#fMsg").textContent=T("r."+k);if(k==="friends"||k==="pending")setTimeout(friends,900)};
+ $("#fAdd").onclick=async()=>{const v=$("#fc").value;if(v.trim().length<6)return;const r=await SO.addFriend(v);const k=r&&(r.status||r.reason)||"error";$("#fMsg").textContent=T("r."+k);if(k==="friends"||k==="pending")setTimeout(()=>friends().then(()=>{const m=$("#fMsg");if(m)m.textContent=T("r."+k)}),900)};
  box.onclick=async e=>{const y=e.target.closest("[data-yes]"),n=e.target.closest("[data-no]"),r=e.target.closest("[data-rm]");
   if(y){await SO.answer(y.dataset.yes,true);friends()}else if(n){await SO.answer(n.dataset.no,false);friends()}else if(r&&confirm(T("rmQ"))){await SO.remove(r.dataset.rm);friends()}}}
 /* text */
