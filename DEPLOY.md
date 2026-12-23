@@ -352,3 +352,8 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 - v54: 3D-style app icons (subjects + dock), home effects (pop-in, tilt, shine, breathing icons, drifting stars, tap ripple, glowing search, Up next shimmer); voice search tells the child when it did not hear; friend "Asked!" message stays.
 - v55: app icons are now real 3D-rendered pictures (img/ico3d/*.webp, 20 icons, about 240 KB in total), drawn icons kept as backup; no cartoon faces; gentler motion.
 - v56: Games app in Classes (Music maker, Comic maker, Sticker studio, Drawing pad with Pip guessing via classes fn v20 action "draw"); Pro and Super plan looks (Pro: black + light bands + copper wide wordmark; Super: lavender + purple handwritten wordmark) on the Classes card and the parents plan cards.
+
+## v57 (2026-12-23)
+- Super and Pro wordmarks are now SVG (js/ss-brand.js). The old gradient-clipped text could render blank ("super" missing on the parents page). Hand-lettered "super" writes itself on, then a shine moves along it.
+- Animated backgrounds: Super = lavender aurora + glass ribbons + sparkles; Pro = black glass + flowing light bands + light dust.
+- Classes app icons: white sticker outline + idle bob / wiggle / hop, joy bounce on hover.

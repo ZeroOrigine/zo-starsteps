@@ -148,7 +148,8 @@ main{min-height:calc(100vh - 64px)}
 @media (max-width:520px){.hello .btn{width:100%}.row2{grid-template-columns:1fr}.card{padding:16px}}
 /* plan cards: Pro = black glass with light bands and a copper wordmark; Super = lavender with a purple handwritten wordmark */
 .offer{position:relative;overflow:hidden;isolation:isolate}
-.offer>.obg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.offer>.obg,.offer>.ssb-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.omark svg{display:block;margin:4px 0 2px -4px;max-width:100%;height:auto}
 .omark{display:flex;flex-direction:column;align-items:flex-start;line-height:1;margin-bottom:2px}
 .omark small{font:800 11px/1 Unbounded,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
 .offer.pro{background:#050507;border-color:#2a2a30;color:#e9e9ee}
@@ -162,6 +163,7 @@ main{min-height:calc(100vh - 64px)}
 @media (prefers-reduced-motion:reduce){.offer .obg path{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<script src="/js/ss-brand.js"></script>
 </head>
 <body>
 <header class="top">
@@ -628,7 +630,8 @@ function offer(t,trial){
   var save=Math.round((1-y/(m*12))*100);
   var feats=t==="pro"?["A Deep Dive in every subject","A Grade Exam for every grade","Drill any subject on demand","The hardest question settings"]
     :["Everything in Pro","Unlimited hearts","Double stars","Personal Practice and progress reports"];
-  return '<div class="offer '+t+(t==="super"?" hi":"")+'">'+OBG[t]+'<div class="omark"><small>Star Steps</small><b>'+(t==="pro"?"PRO":"super")+'</b></div>'+
+  var B=window.SSBrand;
+  return '<div class="offer '+t+(t==="super"?" hi":"")+'">'+(B?(t==="pro"?B.proBG():B.superBG()):OBG[t])+'<div class="omark"><small>Star Steps</small>'+(B?(t==="pro"?B.proMark(170):B.superMark(180)):'<b>'+(t==="pro"?"PRO":"super")+'</b>')+'</div>'+
     '<div class="price">'+money(pr)+'<small> / '+(cycle==="yearly"?"year":"month")+'</small></div>'+
     '<div class="fine">'+(cycle==="yearly"?money(y/12)+" a month, "+save+"% less than monthly":"or "+money(y)+" a year")+'</div>'+
     '<ul>'+feats.map(function(f){return "<li>"+f+"</li>";}).join("")+'</ul>'+
