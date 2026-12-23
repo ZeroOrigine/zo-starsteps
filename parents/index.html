@@ -146,7 +146,22 @@ footer a{margin-right:14px;display:inline-flex;align-items:center;min-height:44p
 /* the page keeps its height while it loads, so nothing jumps when the real screen appears */
 main{min-height:calc(100vh - 64px)}
 @media (max-width:520px){.hello .btn{width:100%}.row2{grid-template-columns:1fr}.card{padding:16px}}
+/* plan cards: Pro = black glass with light bands and a copper wordmark; Super = lavender with a purple handwritten wordmark */
+.offer{position:relative;overflow:hidden;isolation:isolate}
+.offer>.obg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.omark{display:flex;flex-direction:column;align-items:flex-start;line-height:1;margin-bottom:2px}
+.omark small{font:800 11px/1 Unbounded,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.offer.pro{background:#050507;border-color:#2a2a30;color:#e9e9ee}
+.offer.pro .omark b{font:900 46px/.95 Unbounded,"Arial Black",sans-serif;letter-spacing:.02em;background:linear-gradient(100deg,#f3d1ad,#e7a46d 35%,#d6773f 65%,#b8572a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px #d6773f55)}
+.offer.pro .price small,.offer.pro .fine{color:#a9a9b4}.offer.pro li::marker{color:#e7a46d}
+.offer.pro .btn{background:linear-gradient(100deg,#f3d1ad,#d6773f);color:#1a0f08;border-color:#d6773f}
+.offer.super{background:linear-gradient(160deg,#f1eaff,#d9c8ff);border-color:#b79cff;color:#2a1450}
+.offer.super .omark b{font:400 56px/1.1 Pacifico,cursive;background:linear-gradient(90deg,#9b6bff,#6a2fd6 60%,#4b1fa8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px 6px 0;margin:-6px 0 -4px;transform:rotate(-4deg)}
+.offer.super .btn{background:linear-gradient(100deg,#9b6bff,#5a24c8);color:#fff;border-color:#5a24c8}
+.offer .obg path{animation:obflow 10s ease-in-out infinite alternate}@keyframes obflow{to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.offer .obg path{animation:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="top">
@@ -603,12 +618,17 @@ function drawPlan(){
   box.querySelectorAll("[data-c]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.c===cycle));b.onclick=function(){cycle=b.dataset.c;drawPlan();};});
   box.querySelectorAll("[data-buy]").forEach(function(b){b.onclick=function(){checkout(b.dataset.buy,b);};});
 }
+/* plan card backgrounds: flowing light bands (our own S-shaped design) */
+var OBG={
+ pro:'<svg class="obg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="obP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#161619"/><stop offset=".5" stop-color="#e9e9ef"/><stop offset="1" stop-color="#131316"/></linearGradient><filter id="obF"><feGaussianBlur stdDeviation="10"/></filter></defs><rect width="300" height="420" fill="#050507"/><g fill="none" stroke-linecap="round"><path d="M340 40C200 40 200 200 120 220S-20 360 -40 460" stroke="#bfbfc9" stroke-width="44" opacity=".35" filter="url(#obF)"/><path d="M340 40C200 40 200 200 120 220S-20 360 -40 460" stroke="url(#obP)" stroke-width="34" opacity=".85"/><path d="M340 40C200 40 200 200 120 220S-20 360 -40 460" stroke="#050507" stroke-width="12" opacity=".55"/></g></svg>',
+ super:'<svg class="obg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="obS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#b79cff" stop-opacity=".5"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path d="M-40 330C80 330 90 150 180 150S300 300 360 300" stroke="url(#obS)" stroke-width="40" opacity=".7"/><path d="M-40 330C80 330 90 150 180 150S300 300 360 300" stroke="#fff" stroke-width="6" opacity=".6"/></g></svg>'
+};
 function offer(t,trial){
   var m=PRICES[t].monthly, y=PRICES[t].yearly, pr=cycle==="yearly"?y:m;
   var save=Math.round((1-y/(m*12))*100);
   var feats=t==="pro"?["A Deep Dive in every subject","A Grade Exam for every grade","Drill any subject on demand","The hardest question settings"]
     :["Everything in Pro","Unlimited hearts","Double stars","Personal Practice and progress reports"];
-  return '<div class="offer'+(t==="super"?" hi":"")+'"><h3>'+(t==="super"?"\u{1F451} ":"\u{1F48E} ")+NAMES[t]+'</h3>'+
+  return '<div class="offer '+t+(t==="super"?" hi":"")+'">'+OBG[t]+'<div class="omark"><small>Star Steps</small><b>'+(t==="pro"?"PRO":"super")+'</b></div>'+
     '<div class="price">'+money(pr)+'<small> / '+(cycle==="yearly"?"year":"month")+'</small></div>'+
     '<div class="fine">'+(cycle==="yearly"?money(y/12)+" a month, "+save+"% less than monthly":"or "+money(y)+" a year")+'</div>'+
     '<ul>'+feats.map(function(f){return "<li>"+f+"</li>";}).join("")+'</ul>'+

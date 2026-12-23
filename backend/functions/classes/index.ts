@@ -8,6 +8,7 @@
 //            a child during a call: any question on the topic, or simpler / more / example / why (checked, never cached)
 //   lesson part: 1 basics (default), 2 how it works, 3 Private Class (Super members only: longer, evidence,
 //   discovery story, common mistake, what-if, 5 questions). Super members also get 4x new classes and 5x questions.
+//   draw     {image (base64 jpeg), lang, name, device}      -> Pip guesses what a child drew (Games > Drawing pad)
 // New AI writes are limited per device per day (CLASSES_DAILY_LIMIT, default 25) and overall (CLASSES_GLOBAL_LIMIT, 3000).
 // The Claude key is the same one Nova uses: secret ANTHROPIC_API_KEY, or app_config.anthropic_api_key.
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -349,6 +350,25 @@ Never ask for or repeat personal details. No emoji, no lists, no markdown. Retur
       const deva = /[\u0900-\u097f]/.test(a), cjk = /[\u4e00-\u9fff]/.test(a);
       if ((lang === "hi" && !deva) || (lang === "zh" && !cjk) || (["en", "es", "fr", "pt"].includes(lang) && (deva || cjk))) a = clip((await translate(key, [a], lang).catch(() => [a]))[0], 600);
       return json(req, 200, { ok: true, a });
+    }
+    if (action === "draw") {
+      // Drawing pad: Pip looks at a child's drawing and guesses what it is (never stored, never cached)
+      const img = String(body?.image ?? "");
+      if (img.length < 200 || img.length > 400000 || !/^[A-Za-z0-9+/=]+$/.test(img)) return json(req, 400, { error: "bad_image" });
+      if (!key) return json(req, 503, { error: "not_configured" });
+      const t = await take(device + "-draw", 30); if (!t.ok) return busy(t.global);
+      const name = clip(body?.name, 20).replace(/[^\p{L}\p{N} .'-]/gu, "");
+      const sys = `You are Pip, a cheerful star who looks at drawings made by children aged 5 to 12 in a learning app. Guess what the drawing shows in 1 to 4 words, then say one warm, encouraging sentence (at most 18 words) that names something specific you like in it. If you are unsure, make your best kind guess. If the drawing shows anything unsuitable for children, do not describe it: guess "a mystery drawing" and say something gentle. Never comment on how good or bad the drawing is; never ask for personal details. Answer in ${LANGS[lang]}. Return only JSON: {"guess":"...","say":"...","mood":"wow" or "cheer"}.`;
+      const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: FAST, max_tokens: 300, temperature: 0.5, system: sys, messages: [{ role: "user", content: [
+          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: img } },
+          { type: "text", text: `What did ${name || "the child"} draw?` }] }] }) });
+      if (!r.ok) { console.error("draw", r.status, (await r.text()).slice(0, 200)); return json(req, 502, { ok: false, error: "ai" }); }
+      const out = await r.json();
+      const v = parseJSON((out?.content ?? []).filter((c: any) => c.type === "text").map((c: any) => c.text).join("\n"));
+      const guess = clip(v.guess, 60), say = clip(v.say, 200);
+      if (!guess) return json(req, 502, { ok: false, error: "empty" });
+      return json(req, 200, { ok: true, guess, say, mood: v.mood === "wow" ? "wow" : "cheer" });
     }
     return json(req, 400, { error: "unknown_action" });
   } catch (e) {
