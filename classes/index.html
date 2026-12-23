@@ -264,7 +264,7 @@ body{background:#140c33}
   <div class="notch"></div>
   <div class="pin" id="pin">
    <div class="sbar" id="sbar"><span id="sTime">9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.7 10.7 0 0 0 8 .6 10.7 10.7 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.6c1.4 0 2.7.5 3.6 1.4l1.4-1.4A7 7 0 0 0 8 4.2a7 7 0 0 0-5 1.9l1.4 1.4c1-.9 2.2-1.4 3.6-1.4zM8 9.5l1.9 1.9L8 13.3 6.1 11.4z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
-   <div class="home" id="home">
+   <div class="home" id="home"><div id="sky" aria-hidden="true"></div>
     <div class="clock"><a class="cme" id="cMe" href="/profile/" aria-label="My profile"><span class="cfl"><svg width="18" height="21" viewBox="0 0 120 140"><path d="M60 4 C88 34 70 52 84 64 C92 44 104 56 104 80 C104 112 84 136 60 136 C36 136 16 112 16 82 C16 60 30 50 34 64 C40 44 36 26 60 4Z" fill="#ff7a1a"/><path d="M60 46 C74 64 66 74 76 82 C80 74 88 82 86 96 C84 118 72 128 60 128 C46 128 34 118 34 100 C34 88 42 82 46 90 C48 74 50 62 60 46Z" fill="#ffd24a"/></svg><b id="cStk">0</b></span><span class="cav" id="cAv"></span></a><div class="ctop"><b id="cTimeBig">9:41</b><span id="cDate"></span></div><div class="hello" id="hello"></div><form class="hsrch" id="hForm" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="hQ" maxlength="70" autocomplete="off" enterkeyhint="go" aria-label="Search classes"><button type="button" class="hmic" id="hMic" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><ul class="hres" id="hRes" hidden></ul></form><div class="cnt" id="cnt"></div></div>
     <button class="next glass" id="upNext"></button>
     <div class="grid" id="apps"></div>
@@ -1179,7 +1179,82 @@ const GLYPH={
  search:`<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>`,
  set:`<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3L5.5 5.5"/><circle cx="12" cy="12" r="6.3"/>`
 };
-const icon=(k,c1,c2,sz=30)=>`<span class="ico" style="background:linear-gradient(150deg,${c1},${c2})"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLYPH[k]}</svg></span>`;
+/* 3D-style app icons: each one is a small full-colour picture with light, shade and depth (64x64 box).
+   Used by icon() for the subject apps and the dock. Gradient ids are fixed per icon, so repeats share them. */
+const ART={
+ ai:`<defs><linearGradient id="aiA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#b7c3dd"/></linearGradient><radialGradient id="aiE" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#9ff7ff"/><stop offset="1" stop-color="#14a6d9"/></radialGradient></defs>
+ <ellipse cx="32" cy="58" rx="18" ry="3" fill="#0003"/><path d="M32 6v7" stroke="#d8deec" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="4" fill="#ff5c8a"/><circle cx="31" cy="5" r="1.4" fill="#fff8"/>
+ <rect x="8" y="24" width="6" height="14" rx="3" fill="#8d9ab8"/><rect x="50" y="24" width="6" height="14" rx="3" fill="#8d9ab8"/>
+ <rect x="12" y="13" width="40" height="38" rx="12" fill="url(#aiA)" stroke="#7a87a6" stroke-width="1.2"/><rect x="16" y="19" width="32" height="20" rx="8" fill="#1d2540"/>
+ <circle cx="25" cy="29" r="5" fill="url(#aiE)"/><circle cx="39" cy="29" r="5" fill="url(#aiE)"/><circle cx="23.5" cy="27.5" r="1.6" fill="#fff"/><circle cx="37.5" cy="27.5" r="1.6" fill="#fff"/>
+ <path d="M25 44h14" stroke="#7a87a6" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16h20" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
+ code:`<defs><linearGradient id="cdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4266"/><stop offset="1" stop-color="#1a1f36"/></linearGradient></defs>
+ <ellipse cx="32" cy="57" rx="22" ry="3" fill="#0003"/><rect x="6" y="10" width="52" height="42" rx="8" fill="url(#cdA)" stroke="#0d1022" stroke-width="1"/>
+ <path d="M6 18a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8z" fill="#4c5582"/><circle cx="13" cy="14" r="2" fill="#ff5f57"/><circle cx="19" cy="14" r="2" fill="#febc2e"/><circle cx="25" cy="14" r="2" fill="#28c840"/>
+ <path d="M20 27l-6 6 6 6" stroke="#7ee0ff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 27l6 6-6 6" stroke="#7ee0ff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 24l-8 19" stroke="#ff8ad8" stroke-width="3.4" stroke-linecap="round"/>
+ <rect x="14" y="45" width="10" height="2.6" rx="1.3" fill="#ffd23f"/><rect x="27" y="45" width="16" height="2.6" rx="1.3" fill="#5ee38a"/>`,
+ space:`<defs><radialGradient id="spP" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#ffd9a3"/><stop offset=".55" stop-color="#f08a3c"/><stop offset="1" stop-color="#9c3a12"/></radialGradient></defs>
+ <circle cx="12" cy="12" r="1.4" fill="#fff"/><circle cx="52" cy="10" r="1" fill="#fff"/><circle cx="54" cy="50" r="1.3" fill="#fff"/><circle cx="9" cy="48" r="1" fill="#fff"/><path d="M50 22l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#fff"/>
+ <path d="M8 40c6-10 42-22 50-16" stroke="#ffe6b8" stroke-width="3" fill="none" opacity=".55"/>
+ <circle cx="32" cy="32" r="17" fill="url(#spP)"/><path d="M18 27c6 2 20 1 28-4M17 35c8 2 22 0 30-5" stroke="#b6501c" stroke-width="2.2" fill="none" opacity=".45"/>
+ <path d="M8 40c8 6 44-6 50-16" stroke="#ffe6b8" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="24" rx="5" ry="3" fill="#fff" opacity=".45"/>`,
+ money:`<defs><radialGradient id="mnC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3a6"/><stop offset=".6" stop-color="#ffc21a"/><stop offset="1" stop-color="#c47c00"/></radialGradient></defs>
+ <ellipse cx="32" cy="56" rx="22" ry="4" fill="#0003"/>
+ <g fill="#d99400" stroke="#a86a00" stroke-width="1"><ellipse cx="22" cy="48" rx="14" ry="5"/><ellipse cx="22" cy="43" rx="14" ry="5"/><ellipse cx="22" cy="38" rx="14" ry="5"/></g><ellipse cx="22" cy="37" rx="14" ry="5" fill="#ffd54a"/>
+ <circle cx="40" cy="30" r="17" fill="url(#mnC)" stroke="#b37400" stroke-width="1.6"/><circle cx="40" cy="30" r="12.5" fill="none" stroke="#e8a600" stroke-width="1.6"/>
+ <text x="40" y="37.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="19" fill="#b06a00">$</text><ellipse cx="33" cy="22" rx="5" ry="3" fill="#fff" opacity=".6"/>`,
+ sci:`<defs><linearGradient id="scL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cff9e"/><stop offset="1" stop-color="#11b85c"/></linearGradient></defs>
+ <ellipse cx="32" cy="58" rx="18" ry="3" fill="#0003"/>
+ <path d="M25 6h14v4h-2v13l14 24c2 4-1 9-6 9H19c-5 0-8-5-6-9l14-24V10h-2z" fill="#eaf6ff" fill-opacity=".55" stroke="#fff" stroke-width="2"/>
+ <path d="M18 40h28l4 7c2 4-1 7-5 7H19c-4 0-7-3-5-7z" fill="url(#scL)"/><circle cx="26" cy="47" r="2.6" fill="#fff" opacity=".8"/><circle cx="34" cy="43" r="1.8" fill="#fff" opacity=".8"/><circle cx="38" cy="49" r="1.4" fill="#fff" opacity=".8"/>
+ <circle cx="36" cy="30" r="2.4" fill="#8cff9e"/><circle cx="31" cy="22" r="1.8" fill="#8cff9e" opacity=".8"/><path d="M28 12v12" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
+ math:`<defs><linearGradient id="mtB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f78"/><stop offset="1" stop-color="#2c3046"/></linearGradient></defs>
+ <ellipse cx="32" cy="58" rx="18" ry="3" fill="#0003"/><rect x="13" y="6" width="38" height="50" rx="8" fill="url(#mtB)"/>
+ <rect x="18" y="11" width="28" height="11" rx="3" fill="#bff5c8"/><text x="43" y="20.5" text-anchor="end" font-family="Arial" font-weight="900" font-size="9" fill="#1e5130">123</text>
+ <g fill="#e6e8f2"><rect x="18" y="26" width="8" height="7" rx="2"/><rect x="28" y="26" width="8" height="7" rx="2"/><rect x="18" y="36" width="8" height="7" rx="2"/><rect x="28" y="36" width="8" height="7" rx="2"/><rect x="18" y="46" width="8" height="6" rx="2"/><rect x="28" y="46" width="8" height="6" rx="2"/></g>
+ <rect x="38" y="26" width="8" height="7" rx="2" fill="#ff9a3c"/><rect x="38" y="36" width="8" height="16" rx="2" fill="#ff5c8a"/><text x="42" y="47" text-anchor="middle" font-family="Arial Black" font-size="9" fill="#fff">=</text>`,
+ animals:`<defs><radialGradient id="anF" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffd59a"/><stop offset="1" stop-color="#d9823b"/></radialGradient></defs>
+ <ellipse cx="32" cy="58" rx="18" ry="3" fill="#0003"/><path d="M13 22L10 6l14 9z M51 22l3-16-14 9z" fill="#c96f2b"/><path d="M14 18l-1-8 7 5z M50 18l1-8-7 5z" fill="#ffb8c6"/>
+ <ellipse cx="32" cy="33" rx="22" ry="21" fill="url(#anF)"/><ellipse cx="32" cy="42" rx="12" ry="9" fill="#fff3e0"/>
+ <circle cx="23" cy="30" r="4" fill="#2b1a0e"/><circle cx="41" cy="30" r="4" fill="#2b1a0e"/><circle cx="22" cy="28.6" r="1.4" fill="#fff"/><circle cx="40" cy="28.6" r="1.4" fill="#fff"/>
+ <path d="M28.5 37.5h7l-3.5 3.5z" fill="#3a2414"/><path d="M32 41v3M27 45q5 4 10 0" stroke="#3a2414" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="38" rx="4" ry="2.6" fill="#ff8a8a" opacity=".5"/><ellipse cx="47" cy="38" rx="4" ry="2.6" fill="#ff8a8a" opacity=".5"/>`,
+ earth:`<defs><radialGradient id="eaO" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".6" stop-color="#2a8de0"/><stop offset="1" stop-color="#0f4fa0"/></radialGradient><clipPath id="eaC"><circle cx="32" cy="31" r="22"/></clipPath></defs>
+ <ellipse cx="32" cy="58" rx="18" ry="3" fill="#0003"/><circle cx="32" cy="31" r="22" fill="url(#eaO)"/>
+ <g clip-path="url(#eaC)" fill="#4cc764"><path d="M14 18c6-4 12-2 14 3s-3 7-7 9-4 8-9 7-6-14 2-19z"/><path d="M36 14c7-1 14 4 16 10-4 1-7-2-11 1s-1 7-6 7-7-4-5-9 1-8 6-9z"/><path d="M34 40c5-1 10 1 11 5s-5 9-10 8-6-12-1-13z"/></g>
+ <ellipse cx="24" cy="20" rx="7" ry="4" fill="#fff" opacity=".35"/><circle cx="32" cy="31" r="22" fill="none" stroke="#0b3e85" stroke-width="1" opacity=".5"/>`,
+ body:`<defs><radialGradient id="boH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9fb4"/><stop offset=".6" stop-color="#ff3d68"/><stop offset="1" stop-color="#b3093a"/></radialGradient></defs>
+ <ellipse cx="32" cy="58" rx="16" ry="3" fill="#0003"/><path d="M32 54C14 41 6 31 8 21c2-9 14-12 20-5 2 2 3 4 4 6 1-2 2-4 4-6 6-7 18-4 20 5 2 10-6 20-24 33z" fill="url(#boH)"/>
+ <path d="M10 32h12l4-8 5 15 5-11 3 4h15" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="18" rx="5" ry="3" fill="#fff" opacity=".55" transform="rotate(-30 19 18)"/>`,
+ history:`<defs><linearGradient id="hiS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#d6c08f"/></linearGradient></defs>
+ <ellipse cx="32" cy="58" rx="22" ry="3" fill="#0003"/><path d="M8 20L32 7l24 13z" fill="url(#hiS)" stroke="#a88c55" stroke-width="1.2" stroke-linejoin="round"/><rect x="9" y="20" width="46" height="5" fill="#e9d6a6" stroke="#a88c55" stroke-width="1"/>
+ <g fill="url(#hiS)" stroke="#a88c55" stroke-width="1"><rect x="13" y="25" width="6" height="22"/><rect x="25" y="25" width="6" height="22"/><rect x="37" y="25" width="6" height="22"/><rect x="47" y="25" width="5" height="22"/></g>
+ <g stroke="#c4ab73" stroke-width=".9"><path d="M15 27v18M17 27v18M27 27v18M29 27v18M39 27v18M41 27v18"/></g><rect x="7" y="47" width="50" height="5" fill="#e9d6a6" stroke="#a88c55" stroke-width="1"/><rect x="5" y="52" width="54" height="4" rx="1" fill="#d6c08f"/>`,
+ art:`<defs><radialGradient id="arP" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff2d9"/><stop offset="1" stop-color="#e2b77a"/></radialGradient></defs>
+ <ellipse cx="32" cy="58" rx="20" ry="3" fill="#0003"/><path d="M32 7C16 7 6 18 6 31s9 24 22 24c6 0 6-5 3-8s-1-8 4-8h8c8 0 15-5 15-13C58 15 46 7 32 7z" fill="url(#arP)" stroke="#b98a4c" stroke-width="1.2"/>
+ <circle cx="18" cy="26" r="5" fill="#ff4e6a"/><circle cx="28" cy="16" r="5" fill="#ffc21a"/><circle cx="41" cy="16" r="5" fill="#34c77b"/><circle cx="49" cy="27" r="5" fill="#3b82f6"/><circle cx="18" cy="39" r="5" fill="#9b5cff"/><ellipse cx="38" cy="47" rx="5" ry="3.6" fill="#fff" stroke="#b98a4c"/>
+ <path d="M44 56l14-24" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/><path d="M57 34l3-6" stroke="#ff5c8a" stroke-width="4" stroke-linecap="round"/>`,
+ words:`<defs><linearGradient id="woP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e8f4"/></linearGradient></defs>
+ <ellipse cx="32" cy="57" rx="24" ry="3" fill="#0003"/><path d="M4 14c10-3 20-2 28 3v36c-8-5-18-6-28-3z" fill="#2f55d4"/><path d="M60 14c-10-3-20-2-28 3v36c8-5 18-6 28-3z" fill="#2f55d4"/>
+ <path d="M7 15c9-2 17-1 25 3v32c-8-4-16-5-25-3z" fill="url(#woP)"/><path d="M57 15c-9-2-17-1-25 3v32c8-4 16-5 25-3z" fill="url(#woP)"/>
+ <g stroke="#a9b4d0" stroke-width="1.6" stroke-linecap="round"><path d="M12 24c6-1 11 0 16 2M12 30c6-1 11 0 16 2M12 36c6-1 11 0 16 2M36 26c5-2 10-3 16-2M36 32c5-2 10-3 16-2M36 38c5-2 10-3 16-2"/></g>
+ <text x="19" y="46" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="9" fill="#ff5c8a">Aa</text><path d="M44 8v16l3-2 3 2V8" fill="#ff5c8a"/>`,
+ langs:`<defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#2f7fe0"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ff4e8a"/></linearGradient></defs>
+ <ellipse cx="32" cy="58" rx="20" ry="3" fill="#0003"/><path d="M6 10h30a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H18l-8 7v-7H6a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" fill="url(#lgA)"/>
+ <text x="21" y="27" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#fff">Hi!</text>
+ <path d="M58 26H30a5 5 0 0 0-5 5v13a5 5 0 0 0 5 5h17l8 7v-7h3a5 5 0 0 0 5-5V31a5 5 0 0 0-5-5z" fill="url(#lgB)"/><text x="44" y="42" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="10" fill="#fff">Hola</text>`,
+ craft:`<defs><linearGradient id="crB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c2d6"/></linearGradient></defs>
+ <ellipse cx="32" cy="58" rx="20" ry="3" fill="#0003"/><path d="M10 12h26l-6 8 6 8H10z" fill="#ffd23f" transform="rotate(-12 22 20)"/><path d="M28 30l22-8 4 12-22 8z" fill="#7ad0ff"/>
+ <path d="M22 26L48 52" stroke="url(#crB)" stroke-width="5" stroke-linecap="round"/><path d="M42 26L16 52" stroke="url(#crB)" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="36" r="2.4" fill="#5a6378"/>
+ <circle cx="13" cy="52" r="7" fill="none" stroke="#ff4e6a" stroke-width="4"/><circle cx="51" cy="52" r="7" fill="none" stroke="#ff4e6a" stroke-width="4"/>`,
+ me:`<circle cx="32" cy="22" r="11" fill="#ffe0c2"/><path d="M21 20c0-9 22-9 22 0-4-4-18-4-22 0z" fill="#5b3a21"/><path d="M12 56c2-12 10-17 20-17s18 5 20 17z" fill="#fff"/><circle cx="28" cy="22" r="1.6" fill="#2a1b12"/><circle cx="36" cy="22" r="1.6" fill="#2a1b12"/><path d="M28 27q4 3 8 0" stroke="#2a1b12" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+ teach:`<rect x="8" y="10" width="48" height="32" rx="4" fill="#1f6b3a" stroke="#c98a4c" stroke-width="3"/><path d="M15 21h16M15 28h24M15 35h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="M28 42l-6 14M36 42l6 14" stroke="#c98a4c" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="22" r="5" fill="#ffd23f"/>`,
+ msg:`<path d="M8 12h48a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H24l-10 9v-9H8a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="#fff"/><circle cx="20" cy="29" r="3.4" fill="#3b9bff"/><circle cx="32" cy="29" r="3.4" fill="#3b9bff"/><circle cx="44" cy="29" r="3.4" fill="#3b9bff"/>`,
+ search:`<circle cx="27" cy="27" r="15" fill="#ffffff55" stroke="#fff" stroke-width="5"/><path d="M38 38l14 14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><ellipse cx="22" cy="21" rx="5" ry="3" fill="#fff" opacity=".8"/>`,
+ badge:`<path d="M20 34l-6 22 9-4 5 8 4-20zM44 34l6 22-9-4-5 8-4-20z" fill="#ff5c8a"/><circle cx="32" cy="26" r="17" fill="#ffd23f" stroke="#c98a00" stroke-width="2"/><path d="M32 15l3.3 6.8 7.4 1-5.4 5.2 1.3 7.4-6.6-3.5-6.6 3.5 1.3-7.4-5.4-5.2 7.4-1z" fill="#fff6c8"/>`,
+ set:`<g fill="#fff"><circle cx="32" cy="32" r="15"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="28" y="8" width="8" height="12" rx="2" transform="rotate(${a} 32 32)"/>`).join("")}</g><circle cx="32" cy="32" r="6.5" fill="#566078"/>`
+};
+const icon=(k,c1,c2,sz=30)=>ART[k]?`<span class="ico art" style="--c1:${c1};--c2:${c2}"><svg width="${Math.round(sz*1.6)}" height="${Math.round(sz*1.6)}" viewBox="0 0 64 64" aria-hidden="true">${ART[k]}</svg></span>`
+ :`<span class="ico" style="background:linear-gradient(150deg,${c1},${c2})"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLYPH[k]}</svg></span>`;
 const DOCK=[["me","meP","#ff5c8a","#b0204f","sMe"],["teach","teachers","#34d058","#14923a","sTeach"],["msg","messages","#3b9bff","#1559c9","sMsg"],["search","search","#8c7bff","#4b34c9","sSearch"],["badge","badges","#ffb21e","#c46a00","sBadge"],["set","settings","#9aa3b5","#566078","sSet"]];
 function tick(){const d=new Date(),loc=S.lang==="zh"?"zh-CN":S.lang==="pt"?"pt-BR":S.lang;
  const tm=d.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"}).replace(/\s?[AP]M$/i,"");
@@ -1207,7 +1282,7 @@ async function renderHome(){
  applySize();
  tick();
  $("#cnt").textContent=T("count");drawCorner();
- $("#apps").innerHTML=SUBJECTS.map(s=>{const d=doneIn(s.k);return`<button class="app" data-app="${s.k}">${d?`<span class="bdg">${d}</span>`:""}${icon(s.k,s.c1,s.c2)}<em>${esc(subjName(s.k))}</em></button>`}).join("");
+ $("#apps").innerHTML=SUBJECTS.map(s=>{const d=doneIn(s.k);return`<button class="app" data-app="${s.k}" style="--i:${SUBJECTS.indexOf(s)}">${d?`<span class="bdg">${d}</span>`:""}${icon(s.k,s.c1,s.c2)}<em>${esc(subjName(s.k))}</em></button>`}).join("");
  const unread=TEACHERS().filter(k=>!S.read.includes(today()+k)).length;
  $("#dock").innerHTML=DOCK.map(([g,lab,c1,c2,scr])=>`<button data-scr="${scr}">${g==="msg"&&unread?`<span class="bdg red">${unread}</span>`:""}${icon(g,c1,c2,26)}<span>${esc(T(lab))}</span></button>`).join("");
  renderStreakW();renderPrivW();renderVidRow();$("#starH").textContent="★ "+T("star");$("#starP").textContent=T("featured");
@@ -2004,6 +2079,15 @@ async function openCert(k){
 
 
 
+
+/* ── effects: sky, icon tilt, tap ripple ── */
+(()=>{const sky=$("#sky");if(sky){let h="";const cols=["#7b4bff","#ff5c8a","#3b9bff"];cols.forEach((c,i)=>h+=`<b style="background:${c};left:${[-10,55,20][i]}%;top:${[-10,30,70][i]}%;animation-delay:${-i*7}s"></b>`);
+  for(let i=0;i<34;i++)h+=`<i style="left:${(i*37%100)}%;top:${(i*53%100)}%;--d:${4+i%5}s;--w:${-(i%7)}s;width:${1+i%3}px;height:${1+i%3}px"></i>`;sky.innerHTML=h}
+ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ document.addEventListener("pointermove",e=>{if(!fine||calm)return;const a=e.target.closest&&e.target.closest(".app");document.querySelectorAll(".app .ico[style*='--rx']").forEach(x=>{if(!a||!a.contains(x)){x.style.removeProperty("--rx");x.style.removeProperty("--ry")}});
+  if(!a)return;const ic=a.querySelector(".ico");if(!ic)return;const r=ic.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;ic.style.setProperty("--ry",(px*22).toFixed(1)+"deg");ic.style.setProperty("--rx",(-py*22).toFixed(1)+"deg")},{passive:true});
+ document.addEventListener("pointerdown",e=>{if(calm)return;const t=e.target.closest&&e.target.closest(".ico,.btn,.callb,.opt");if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement("span");sp.className="rip";sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==="static")t.style.position="relative";t.style.overflow="hidden";t.appendChild(sp);setTimeout(()=>sp.remove(),600)},{passive:true});
+})();
 /* top-right: day streak and the child's own avatar, both open the profile */
 function drawCorner(){const el=$("#cMe");if(!el)return;
  if(!onSite)el.href="https://starsteps.zeroorigine.com/profile/";
@@ -2094,5 +2178,39 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 .next b{font-size:19px}.next i,.next small{opacity:1!important}
 .clock span,.cnt{text-shadow:0 1px 3px #0008;opacity:1!important}
 .dk{color:#fff!important}.dk em{white-space:normal!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.1;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ── realistic app icons: layered colour, glass highlight, depth, and a shine that sweeps across ── */
+.ico.art{background:radial-gradient(120% 90% at 30% 15%,color-mix(in srgb,var(--c1) 70%,#fff) 0,var(--c1) 38%,var(--c2) 100%);
+ box-shadow:0 10px 22px -6px color-mix(in srgb,var(--c2) 70%,#000),0 2px 4px #0005,inset 0 2px 1px #ffffff80,inset 0 -4px 10px #0003,inset 0 0 0 1px #ffffff26}
+.ico.art::after{background:radial-gradient(130% 70% at 50% -10%,#ffffff70 0,#ffffff18 45%,transparent 46%)}
+.ico.art::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,#ffffff55 50%,transparent 60%);transform:translateX(-70%);pointer-events:none;z-index:2}
+.ico.art svg,.app .ico.art svg{width:80%;height:80%;position:relative;z-index:1;filter:drop-shadow(0 3px 2px #0004)}
+.app .ico{transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s;transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+.app:hover .ico{--lift:-4px;transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px) scale(1.06)}
+.app:hover .ico.art::before,.app:focus-visible .ico.art::before{animation:shine .9s ease-out}
+@keyframes shine{to{transform:translateX(70%)}}
+.app:active .ico{transform:scale(.9)!important;transition-duration:.08s}
+/* the home screen pops in, icon by icon */
+#apps .app{animation:popin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.6)}}
+/* each icon breathes now and then, one at a time */
+#apps .app .ico.art svg{animation:breathe 6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.43s)}
+@keyframes breathe{0%,88%,100%{transform:none}92%{transform:translateY(-2px) scale(1.06) rotate(-3deg)}96%{transform:translateY(0) scale(.98) rotate(2deg)}}
+/* dock icons get the same glass */
+.pdock .ico.art svg{width:74%;height:74%}
+/* tap ripple */
+.rip{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+/* sky: slow drifting stars and soft light behind the home screen */
+#sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.0;animation:twk var(--d,6s) ease-in-out infinite;animation-delay:var(--w,0s)}
+@keyframes twk{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.85;transform:translateY(-18px) scale(1)}}
+#sky b{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(60px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+.home{isolation:isolate}#sky{z-index:-1}
+.hsrch:focus-within{box-shadow:0 0 0 4px #ffffff55,0 0 28px #b38bff,0 8px 28px #0004;transition:box-shadow .3s}
+.next{overflow:hidden;position:relative}.next::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff22 50%,transparent 65%);transform:translateX(-100%);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#apps .app,#apps .app .ico.art svg,#sky i,#sky b,.next::after,.app .ico{animation:none!important;transition:none!important}}
 </style>
 </body></html>
