@@ -371,3 +371,7 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 
 ## v60 (2026-12-23)
 - Home page: "Watch the video" button at the top, and the Pro and Super video in the Plans section (#video).
+
+## v61 (2026-12-23)
+- New video, video/star-steps.mp4 and star-steps-720.mp4 (replaces pro-super*). Free games first, Pro and Super as optional extras. No prices, no comparing, no trial push.
+- Home page shows it right under the top section. Classes: Super card no longer shows prices; the button says "Ask a grown-up".

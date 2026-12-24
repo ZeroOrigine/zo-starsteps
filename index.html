@@ -390,6 +390,10 @@ details.more{position:relative;margin-left:2px;background:none;border:0;border-r
   </div>
 
 
+  <section aria-label="Star Steps video">
+    <figure class="promo" id="video"><video id="promoVid" poster="/video/poster2.webp" controls playsinline preload="none"></video><figcaption>See Star Steps in action (37 seconds)</figcaption></figure>
+  </section>
+
   <section class="doors" id="doors" aria-labelledby="doorsTitle">
     <div class="sec-head"><h2 id="doorsTitle">Four ways in</h2><p>All free, nothing to install. Play, read and watch with no account at all.</p></div>
     <div class="door-grid">
@@ -528,7 +532,6 @@ details.more{position:relative;margin-left:2px;background:none;border:0;border-r
       <h2 id="plansTitle">Every lesson is free</h2>
       <p>Paid plans add harder challenges and extras. They never lock a lesson.</p>
     </div>
-    <figure class="promo" id="video"><video id="promoVid" poster="/video/poster.webp" controls playsinline preload="none"></video><figcaption>Watch what Pro and Super unlock (37 seconds)</figcaption></figure>
     <div class="cycle" role="group" aria-label="Billing cycle">
       <button type="button" data-cyc="monthly" aria-pressed="false">Monthly</button>
       <button type="button" data-cyc="yearly" aria-pressed="true">Yearly</button>
@@ -699,7 +702,7 @@ if("serviceWorker" in navigator){addEventListener("load",function(){navigator.se
 <script>(function(){var m=document.getElementById("moreMenu");if(!m)return;m.addEventListener("click",function(e){if(e.target.closest("a"))m.removeAttribute("open");});document.addEventListener("click",function(e){if(!m.contains(e.target))m.removeAttribute("open");});})();</script>
 <script>
 (function(){var v=document.getElementById("promoVid"),b=document.getElementById("heroVid");if(!v)return;
-v.src="/video/"+(innerWidth<900?"pro-super-720":"pro-super")+".mp4";
+v.src="/video/"+(innerWidth<900?"star-steps-720":"star-steps")+".mp4";
 b.onclick=function(e){e.preventDefault();document.getElementById("video").scrollIntoView({block:"center"});var p=v.play();if(p&&p.catch)p.catch(function(){});};})();
 </script>
 </body>

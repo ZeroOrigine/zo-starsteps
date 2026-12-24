@@ -1371,11 +1371,11 @@ const SUPERBG=`<svg class="sbg" viewBox="0 0 600 340" preserveAspectRatio="xMidY
 function renderPrivW(){const w=$("#privW"),nx=upNext(),k=nx.k&&CATALOG[nx.k]?nx.k:SUBJECTS[0].k,i=nx.i!=null?nx.i:pickTopic(k,"priv");
  w.innerHTML=SSBrand.superBG()+`<div class="sbrand"><i>Star Steps</i>${SSBrand.superMark(200)}</div><h3>${esc(T("privH"))}</h3><p>${esc(T("privP"))}</p><ul class="pl">${["privL1","privL2","privL3","privL4"].map(x=>`<li>${esc(T(x))}</li>`).join("")}</ul><button class="pwv" id="privVid"><i>▶</i>${esc(T("watchVid"))}</button>`+
   (SUPER?`<button class="btn pv" id="privGo">${esc(T("privOpen"))}: ${esc(titleNow(k,i))} ›</button>`
-   :onSite?`<div class="pp"><b>${esc(T("privPrice"))}</b><a class="btn pv" href="/parents/?plan=super_yearly">${esc(T("getSuper"))} ›</a></div>`
+   :onSite?`<div class="pp"><b>${esc(T("privPrice"))}</b><a class="btn pv" href="/parents/">${esc(T("getSuper"))} ›</a></div>`
    :`<div class="pp"><b>${esc(T("privPrice"))}</b><small>${esc(T("privSite"))}</small></div>`);
  const g=$("#privGo");if(g)g.onclick=()=>callTopic(k,i,3);$("#privVid").onclick=openPromo}
 function openPromo(){const base=onSite?"/video/":"video/",small=innerWidth<900,o=document.createElement("div");o.className="pvm";
- o.innerHTML=`<div class="pvbox"><button class="pvx" aria-label="${esc(T("closeB")||"Close")}">✕</button><video src="${base}${small?"pro-super-720":"pro-super"}.mp4" poster="${base}poster.webp" controls autoplay playsinline></video></div>`;
+ o.innerHTML=`<div class="pvbox"><button class="pvx" aria-label="${esc(T("closeB")||"Close")}">✕</button><video src="${base}${small?"star-steps-720":"star-steps"}.mp4" poster="${base}poster2.webp" controls autoplay playsinline></video></div>`;
  document.body.appendChild(o);const v=o.querySelector("video"),x=()=>{v.pause();o.remove()};o.querySelector(".pvx").onclick=x;o.onclick=e=>{if(e.target===o)x()}}
 function applySize(){const p=$("#pin");p.classList.remove("sz-s","sz-l");if(S.size==="s"||S.size==="l")p.classList.add("sz-"+S.size)}
 async function renderHome(){
@@ -1528,7 +1528,7 @@ function callFree(topic,k,shown,part=1){
 let topK=null,topI=0;
 function openTopic(k,i){
  topK=k;topI=i;const s=SUBJ[k],t=TEACH[s.t],el=$("#sTopic"),id="live:"+k+":"+slug(CATALOG[k][i]),pr=S.prog[id]||[];
- const row=(n,title,sub,locked,priv)=>`<div class="stp${locked?" lock":""}${priv?" prv":""}"><div class="n" style="background:${priv?"#c98a00":s.c1}">${locked?lockSVG:priv?"★":n}</div><div class="tx"><h3>${priv?esc(title):esc(T("classN",{n}))+" · "+esc(title)}</h3><p>${esc(sub)}</p><div class="stars">${[0,1,2].map(q=>starSVG(q<(pr[n-1]||0),16)).join("")}</div></div>${priv&&locked?(onSite?`<a class="btn" style="background:#c98a00" href="/parents/?plan=super_yearly">${esc(T("getSuper"))}</a>`:""):`<button class="btn" data-p="${n}" ${locked?"disabled":""} style="${locked?"":"background:"+(priv?"#c98a00":s.c1)}">${esc(pr[n-1]?T("playAgain"):T("play"))}</button>`}</div>`;
+ const row=(n,title,sub,locked,priv)=>`<div class="stp${locked?" lock":""}${priv?" prv":""}"><div class="n" style="background:${priv?"#c98a00":s.c1}">${locked?lockSVG:priv?"★":n}</div><div class="tx"><h3>${priv?esc(title):esc(T("classN",{n}))+" · "+esc(title)}</h3><p>${esc(sub)}</p><div class="stars">${[0,1,2].map(q=>starSVG(q<(pr[n-1]||0),16)).join("")}</div></div>${priv&&locked?(onSite?`<a class="btn" style="background:#c98a00" href="/parents/">${esc(T("getSuper"))}</a>`:""):`<button class="btn" data-p="${n}" ${locked?"disabled":""} style="${locked?"":"background:"+(priv?"#c98a00":s.c1)}">${esc(pr[n-1]?T("playAgain"):T("play"))}</button>`}</div>`;
  el.innerHTML=shd(s.c1,s.c2,`<div class="tt">${head(t)}<div><h2 style="font-size:24px;line-height:1.1">${esc(titleNow(k,i))}</h2><small style="font-weight:800">${esc(t.name)} · ${esc(subjName(k))} · ${esc(T("topicsOf"))}</small></div></div>`)+
   `<div class="sbd">${row(1,T("c1"),"",false)}${row(2,T("c2"),pr[0]?"":T("passFirst",{n:1}),!pr[0])}${row(3,T("c3"),SUPER?T("c3d"):T("superOnly")+" · "+T("c3d"),!SUPER,true)}<div class="rule">${esc(T("rule"))}</div></div>`;
  el.querySelector(".tt .hs").style.cssText="width:60px;height:60px;border-radius:50%;flex:none;background:#fff3";
