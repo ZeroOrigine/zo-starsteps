@@ -613,7 +613,7 @@ function drawPlan(){
   }
   var trial=!p.had_trial;
   html='<div class="now"><span class="ico" aria-hidden="true">⭐</span><div><div class="eyebrow">Your plan</div><h3>Free</h3><p style="margin-top:4px">Every lesson in every subject stays free. Paid plans add harder challenges and extras.</p></div></div>'+
-    '<figure class="pvid"><video src="/video/'+(innerWidth<900?"promo720":"promo")+'.mp4" poster="/video/poster.webp" controls playsinline preload="metadata"></video><figcaption>Watch what Pro and Super unlock (30 seconds)</figcaption></figure>'+
+    '<figure class="pvid"><video src="/video/'+(innerWidth<900?"pro-super-720":"pro-super")+'.mp4" poster="/video/poster.webp" controls playsinline preload="metadata"></video><figcaption>Watch what Pro and Super unlock (37 seconds)</figcaption></figure>'+
     '<div class="cycle" role="group" aria-label="Billing cycle"><button type="button" data-c="monthly">Monthly</button><button type="button" data-c="yearly">Yearly</button></div>'+
     '<div class="offers">'+offer("pro",trial)+offer("super",trial)+'</div>'+
     '<p class="fine">'+(trial?"The trial is free for 7 days and needs a card. We email you 3 days before it ends. Cancel any time in billing before then and nothing is charged. After the trial the plan renews automatically every month or year until you cancel. ":"Plans renew automatically every month or year until you cancel in billing. ")+

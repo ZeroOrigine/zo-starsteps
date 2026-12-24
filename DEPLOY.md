@@ -363,3 +363,8 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 - Pip in the video is built from js/pip.js (same star math, colours, face, hands, feet).
 - Shown on /parents/ above the plan cards and in a pop-up from the "Watch what Super does" button on the Classes Super card.
 - sw.js leaves /video/ alone (no caching of big range requests).
+
+## v59 (2026-12-23)
+- Video is now 37 seconds and adds the two free games (Music maker, Drawing pad). Files: video/pro-super.mp4, pro-super-720.mp4. Source copies in tools/promo/.
+- cf/worker.js answers byte ranges for /video/ (Safari needs them).
+- To change the video, use a new file name: /video/ is cached for a day.

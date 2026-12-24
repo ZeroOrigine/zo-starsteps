@@ -1375,7 +1375,7 @@ function renderPrivW(){const w=$("#privW"),nx=upNext(),k=nx.k&&CATALOG[nx.k]?nx.
    :`<div class="pp"><b>${esc(T("privPrice"))}</b><small>${esc(T("privSite"))}</small></div>`);
  const g=$("#privGo");if(g)g.onclick=()=>callTopic(k,i,3);$("#privVid").onclick=openPromo}
 function openPromo(){const base=onSite?"/video/":"video/",small=innerWidth<900,o=document.createElement("div");o.className="pvm";
- o.innerHTML=`<div class="pvbox"><button class="pvx" aria-label="${esc(T("closeB")||"Close")}">✕</button><video src="${base}${small?"promo720":"promo"}.mp4" poster="${base}poster.webp" controls autoplay playsinline></video></div>`;
+ o.innerHTML=`<div class="pvbox"><button class="pvx" aria-label="${esc(T("closeB")||"Close")}">✕</button><video src="${base}${small?"pro-super-720":"pro-super"}.mp4" poster="${base}poster.webp" controls autoplay playsinline></video></div>`;
  document.body.appendChild(o);const v=o.querySelector("video"),x=()=>{v.pause();o.remove()};o.querySelector(".pvx").onclick=x;o.onclick=e=>{if(e.target===o)x()}}
 function applySize(){const p=$("#pin");p.classList.remove("sz-s","sz-l");if(S.size==="s"||S.size==="l")p.classList.add("sz-"+S.size)}
 async function renderHome(){
