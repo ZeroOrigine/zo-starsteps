@@ -368,3 +368,6 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 - Video is now 37 seconds and adds the two free games (Music maker, Drawing pad). Files: video/pro-super.mp4, pro-super-720.mp4. Source copies in tools/promo/.
 - cf/worker.js answers byte ranges for /video/ (Safari needs them).
 - To change the video, use a new file name: /video/ is cached for a day.
+
+## v60 (2026-12-23)
+- Home page: "Watch the video" button at the top, and the Pro and Super video in the Plans section (#video).
