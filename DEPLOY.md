@@ -375,3 +375,9 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 ## v61 (2026-12-23)
 - New video, video/star-steps.mp4 and star-steps-720.mp4 (replaces pro-super*). Free games first, Pro and Super as optional extras. No prices, no comparing, no trial push.
 - Home page shows it right under the top section. Classes: Super card no longer shows prices; the button says "Ask a grown-up".
+
+## v62 (2026-12-23): a video on every class topic, topics in groups
+- classes/groups.js: every subject's 240 topics sorted into groups (subject > group > topic).
+- classes/videos.js: VTOP now covers all 3,360 topics. 4th field: none = about this topic (2,244), 1 = related (646), 2 = bonus video from the same group (470).
+  Only allowlisted channels (tools/classes-videos/trust.txt), a blocked-words list, and YouTube oEmbed (exists + may be embedded).
+- Topic screen: 1 Watch, 2 Learn with the teacher. Bonus videos sit below the class. A video already watched is not played again in the lesson.

@@ -279,6 +279,7 @@ body{background:#140c33}
    <section class="scr" id="sVid"></section>
    <section class="scr up" id="sBadge"></section>
    <section class="scr up" id="sGames"></section>
+   <section class="scr" id="sGrp"></section>
    <section class="scr" id="sTopic"></section>
    <section class="scr" id="sWatch"></section>
    <section class="scr up" id="sTeach"></section>
@@ -471,6 +472,7 @@ body{background:#140c33}
 <script>/* shared profile, Pip and streak burst: only on the Star Steps site */
 if(/zeroorigine\.com$/.test(location.hostname)||location.hostname==="localhost")["/js/ss-account.js","/js/pip.js","/js/ss-avatar.js","/js/ss-social.js","/js/ss-streak.js"].forEach(u=>document.write('<script src="'+u+'"><\/script>'))</script>
 <script src="videos.js"></script>
+<script src="groups.js"></script>
 <script src="a/keys.js"></script>
 <script>
 {
@@ -1106,7 +1108,8 @@ async function titles(k){
  const tr=await Promise.all(parts.map((p,i)=>trList(`cat.${k}.${i}`,p)));
  return titlesNow[S.lang+k]=[].concat(...tr);
 }
-const titleNow=(k,i)=>(titlesNow[S.lang+k]||CATALOG[k])[i]||CATALOG[k][i];
+const anFix=x=>String(x).replace(/^Make a (?=[aeio])/,"Make an ");
+const titleNow=(k,i)=>anFix((titlesNow[S.lang+k]||CATALOG[k])[i]||CATALOG[k][i]);
 /* hand-made classes: translate all their words once (shape stays the same) */
 const TRC={};
 function classTexts(c){const out=[c.name,c.blurb];
@@ -1414,12 +1417,27 @@ async function openApp(k){
  `<div class="sbd"><input class="filt" id="aFilt" placeholder="${esc(T("search"))}…" autocomplete="off">${star?`<button class="star" data-star="${k}" style="background:linear-gradient(150deg,${s.c1},${s.c2})">${head(TEACH[star.t])}<span><b>★ ${esc(T("star"))}</b><small>${esc(TEACH[star.t].name)} · ${esc(T("featured"))}</small></span></button>`:""}<ul class="tl" id="aList"><li class="hintp"><span class="spin"></span></li></ul></div>`;
  show("sApp");
  el.querySelector("[data-star]")?.addEventListener("click",()=>openStar(k));
- const list=await titles(k).catch(()=>CATALOG[k]);if(appK!==k)return;
- const draw=f=>{const q=(f||"").toLowerCase();$("#aList").innerHTML=list.map((x,i)=>[x,i]).filter(([x,i])=>!q||x.toLowerCase().includes(q)||CATALOG[k][i].toLowerCase().includes(q)).map(([x,i])=>{const st=(S.prog["live:"+k+":"+slug(CATALOG[k][i])]||[]).filter(v=>v>0).length;
-  return`<li><button class="tr" data-i="${i}"><span class="n" style="background:${s.c1}">${i+1}</span><b>${esc(x)}</b>${st?`<span class="ok">${st}/3 ${starSVG(1,14)}</span>`:`<span class="go">${phoneSVG(18)}</span>`}</button></li>`}).join("")};
- draw();$("#aFilt").oninput=e=>draw(e.target.value);
- $("#aList").onclick=e=>{const b=e.target.closest("[data-i]");if(b)openTopic(k,+b.dataset.i)};
+ let list=titlesNow[S.lang+k]||CATALOG[k];
+ const G=GROUPS[k]||[];let gn=G.map(g=>g[0]);
+ const tiles=()=>`<div class="gtiles">${G.map(([n,e,ix],g)=>{const v=vidsOn()&&ix.map(x=>topicVid(k,x)).find(v=>v&&!v.rel),d=ix.filter(x=>doneT(k,x)).length;
+  return`<button class="gt" data-g="${g}" style="--c1:${s.c1};--c2:${s.c2}">${v?`<img loading="lazy" alt="" src="${thumb(v.id)}" onerror="this.remove()">`:""}<i>${e}</i><b>${esc(gn[g])}</b><small>${d?`★ ${d} / ${ix.length}`:esc(T("topicsN",{n:ix.length}))}</small></button>`}).join("")}</div>`;
+ const draw=f=>{const q=(f||"").trim().toLowerCase();
+  $("#aList").innerHTML=!q?tiles():`<div class="vgrid">${list.map((x,i)=>[x,i]).filter(([x,i])=>x.toLowerCase().includes(q)||CATALOG[k][i].toLowerCase().includes(q)).map(([x,i])=>topicCard(k,i,x)).join("")}</div>`};
+ draw($("#aFilt").value);
+ if(S.lang!=="en"){const re=()=>{if(appK===k&&$("#aFilt"))draw($("#aFilt").value)};gnames(k).then(a=>{gn=a;re()});titles(k).then(a=>{list=a;if($("#aFilt")&&$("#aFilt").value)re()}).catch(()=>{})}
+ $("#aFilt").oninput=e=>draw(e.target.value);
+ $("#aList").onclick=e=>{const g=e.target.closest("[data-g]");if(g)return openGrp(k,+g.dataset.g);const b=e.target.closest("[data-i]");if(b)openTopic(k,+b.dataset.i)};
 }
+/* groups inside a subject (groups.js): subject > group > topic */
+const gnames=async k=>{const en=(GROUPS[k]||[]).map(g=>g[0]);return S.lang==="en"?en:trList("grp."+k,en).catch(()=>en)};
+const doneT=(k,i)=>(S.prog["live:"+k+":"+slug(CATALOG[k][i])]||[]).filter(v=>v>0).length;
+function topicCard(k,i,name){const v0=vidsOn()&&topicVid(k,i),v=v0&&v0.rel<2?v0:null,s=SUBJ[k],n=doneT(k,i);
+ return`<button class="vcard" data-i="${i}"><span class="th" style="background:linear-gradient(150deg,${s.c1},${s.c2})">${v?`<img loading="lazy" alt="" src="${thumb(v.id)}" onerror="this.remove()"><em>▶</em>`:`<em>${phoneSVG(20)}</em>`}${n?`<u>${starSVG(1,14)}${n>1?" "+n:""}</u>`:""}</span><b>${esc(anFix(name))}</b></button>`}
+let grpK=null,grpI=0;
+async function openGrp(k,g){grpK=k;grpI=g;const s=SUBJ[k],[n,e,ix]=GROUPS[k][g],el=$("#sGrp"),list=titlesNow[S.lang+k]||CATALOG[k];let gn=GROUPS[k].map(x=>x[0]);
+ if(S.lang!=="en"){gnames(k).then(a=>{if(grpK===k&&grpI===g){const h=el.querySelector("h2");if(h)h.textContent=a[g]}});if(!titlesNow[S.lang+k])titles(k).then(a=>{if(grpK===k&&grpI===g)el.querySelectorAll("[data-i]").forEach(b=>b.querySelector(":scope>b").textContent=a[+b.dataset.i])}).catch(()=>{})}
+ el.innerHTML=shd(s.c1,s.c2,`<div class="tt"><span class="gbig">${e}</span><div><h2 style="font-size:25px;line-height:1.1">${esc(gn[g])}</h2><small style="font-weight:800;opacity:.9">${esc(subjName(k))} · ${esc(T("topicsN",{n:ix.length}))}</small></div></div>`)+`<div class="sbd"><div class="vgrid">${ix.map(i=>topicCard(k,i,list[i]||CATALOG[k][i])).join("")}</div></div>`;
+ el.querySelector("[data-back]").textContent="‹ "+subjName(k);show("sGrp");el.querySelector(".vgrid").onclick=ev=>{const b=ev.target.closest("[data-i]");if(b)openTopic(k,+b.dataset.i)}}
 /* Star class map: 3 stages, each unlocks the next */
 let starId=null;
 async function openStar(cid){
@@ -1527,20 +1545,30 @@ function callFree(topic,k,shown,part=1){
 /* one topic = 3 classes: the basics, how it works, and a Private Class for Super members */
 let topK=null,topI=0;
 function openTopic(k,i){
- topK=k;topI=i;const s=SUBJ[k],t=TEACH[s.t],el=$("#sTopic"),id="live:"+k+":"+slug(CATALOG[k][i]),pr=S.prog[id]||[];
- const row=(n,title,sub,locked,priv)=>`<div class="stp${locked?" lock":""}${priv?" prv":""}"><div class="n" style="background:${priv?"#c98a00":s.c1}">${locked?lockSVG:priv?"★":n}</div><div class="tx"><h3>${priv?esc(title):esc(T("classN",{n}))+" · "+esc(title)}</h3><p>${esc(sub)}</p><div class="stars">${[0,1,2].map(q=>starSVG(q<(pr[n-1]||0),16)).join("")}</div></div>${priv&&locked?(onSite?`<a class="btn" style="background:#c98a00" href="/parents/">${esc(T("getSuper"))}</a>`:""):`<button class="btn" data-p="${n}" ${locked?"disabled":""} style="${locked?"":"background:"+(priv?"#c98a00":s.c1)}">${esc(pr[n-1]?T("playAgain"):T("play"))}</button>`}</div>`;
- el.innerHTML=shd(s.c1,s.c2,`<div class="tt">${head(t)}<div><h2 style="font-size:24px;line-height:1.1">${esc(titleNow(k,i))}</h2><small style="font-weight:800">${esc(t.name)} · ${esc(subjName(k))} · ${esc(T("topicsOf"))}</small></div></div>`)+
-  `<div class="sbd">${row(1,T("c1"),"",false)}${row(2,T("c2"),pr[0]?"":T("passFirst",{n:1}),!pr[0])}${row(3,T("c3"),SUPER?T("c3d"):T("superOnly")+" · "+T("c3d"),!SUPER,true)}<div class="rule">${esc(T("rule"))}</div></div>`;
+ topK=k;topI=i;const s=SUBJ[k],t=TEACH[s.t],el=$("#sTopic"),id="live:"+k+":"+slug(CATALOG[k][i]),pr=S.prog[id]||[],v=vidsOn()&&topicVid(k,i),next=pr[0]?2:1;
+ const st=n=>[0,1,2].map(q=>starSVG(q<(pr[n-1]||0),16)).join("");
+ const vb=v?`<button class="vbig" id="tpVid"><img alt="" src="${thumb(v.id).replace("mqdefault","hqdefault")}"><em>▶</em></button><p class="vcap">${v.rel===1?`<span>${esc(T("relV"))}</span>`:""}${esc(v.t)} · ${esc(v.by)}</p>`:"";
+ el.innerHTML=shd(s.c1,s.c2,`<div class="tt">${head(t)}<div><h2 style="font-size:24px;line-height:1.1">${esc(titleNow(k,i))}</h2><small style="font-weight:800">${esc(t.name)} · ${esc(subjName(k))}</small></div></div>`)+
+  `<div class="sbd tpc" style="--c1:${s.c1};--c2:${s.c2}">
+  ${v&&v.rel<2?`<h3 class="stepH"><i>1</i>${esc(T("sWatchT"))}</h3>${vb}`:""}
+  <h3 class="stepH"><i>${v&&v.rel<2?2:1}</i>${esc(T("sLearnT",{t:t.name}))}</h3>
+  <button class="btn go1" data-p="${next}">${phoneSVG(22)} ${esc(T("startClass"))}</button>
+  <div class="mini"><button data-p="1">${esc(T("classN",{n:1}))} · ${esc(T("c1"))}<span>${st(1)}</span></button><button data-p="2" ${pr[0]?"":"disabled"}>${pr[0]?"":lockSVG}${esc(T("classN",{n:2}))} · ${esc(T("c2"))}<span>${st(2)}</span></button>
+  ${SUPER?`<button data-p="3" class="pv3">★ ${esc(T("c3"))}<span>${st(3)}</span></button>`:""}</div>${v&&v.rel>1?`<h3 class="stepH" style="margin-top:26px"><i>★</i>${esc(T("bonusV"))}</h3>${vb}`:""}</div>`;
  el.querySelector(".tt .hs").style.cssText="width:60px;height:60px;border-radius:50%;flex:none;background:#fff3";
+ if(stack.includes("sGrp")&&grpK===k&&GROUPS[k][grpI][2].includes(i))el.querySelector("[data-back]").textContent="‹ "+($("#sGrp h2")?.textContent||subjName(k));
  show("sTopic");
  el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>callTopic(k,i,+b.dataset.p));
+ const tv=$("#tpVid");if(tv)tv.onclick=()=>{S.seenV=[v.id,...(S.seenV||[]).filter(x=>x!==v.id)].slice(0,300);S.vids=(S.vids||0)+1;save();
+  const d=document.createElement("div");d.className="vbox";d.innerHTML=ytFrame(v);tv.replaceWith(d)};
 }
-function topicVid(k,i){const v=((window.VTOP||{})[k]||{})[i];return v?{id:v[0],t:v[1],by:v[2],k,i:+i}:null}
+const ytFrame=v=>`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&hl=${S.lang}&cc_lang_pref=${S.lang}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.t)}"></iframe>`;
+function topicVid(k,i){const v=((window.VTOP||{})[k]||{})[i];return v?{id:v[0],t:v[1],by:v[2],rel:v[3]||0,k,i:+i}:null}
 function vidFor(k,title,n){if(!onSite||S.vid===false||!navigator.onLine)return null;
- const tl=String(title||"").toLowerCase(),i=(CATALOG[k]||[]).findIndex(x=>x.toLowerCase()===tl);if(i>=0){const v=topicVid(k,i);if(v)return v}
+ const tl=String(title||"").toLowerCase(),i=(CATALOG[k]||[]).findIndex(x=>x.toLowerCase()===tl);if(i>=0){const v=topicVid(k,i);if(v)return v.rel||(S.seenV||[]).includes(v.id)?null:v}
  return((window.VIDEOS||{})[k]||[]).find(v=>v.kw.some(w=>tl.includes(w)))||null}
 const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
-const vidsOf=k=>{const seen=new Set();return Object.keys((window.VTOP||{})[k]||{}).map(i=>topicVid(k,i)).filter(v=>!seen.has(v.id)&&seen.add(v.id))};
+const vidsOf=k=>{const seen=new Set();return Object.keys((window.VTOP||{})[k]||{}).map(i=>topicVid(k,i)).filter(v=>!v.rel&&!seen.has(v.id)&&seen.add(v.id))};
 const vidsOn=()=>onSite&&S.vid!==false&&window.VTOP;
 /* Videos section: a row on the home screen, a full list by subject, and a player */
 function renderVidRow(){const w=$("#vidW");if(!vidsOn()){w.hidden=true;return}
@@ -1550,7 +1578,8 @@ function renderVidRow(){const w=$("#vidW");if(!vidsOn()){w.hidden=true;return}
  $("#vidRow").innerHTML=pick.map(v=>`<button class="vc" data-vk="${v.k}" data-vi="${v.i}"><img loading="lazy" alt="" src="${thumb(v.id)}"><b>${esc(v.t)}</b><span>${esc(subjName(v.k))}</span></button>`).join("")+`<button class="vc all" data-vall>${esc(T("seeAll"))} ▶</button>`}
 let vidK=null;
 function openVids(k){vidK=k||vidK||SUBJECTS[0].k;const el=$("#sVid"),L=vidsOf(vidK),tot=SUBJECTS.reduce((n,s)=>n+vidsOf(s.k).length,0);
- el.innerHTML=shd("#ff5a5f","#c81e45",`<div class="tt"><div><h2>▶ ${esc(T("vidSec"))}</h2><small style="font-weight:800;opacity:.9">${esc(T("vidN",{n:tot}))}</small></div></div>`)+`<div class="sbd"><div class="vchips">${SUBJECTS.map(s=>`<button data-vs="${s.k}" aria-pressed="${s.k===vidK}">${esc(subjName(s.k))}</button>`).join("")}</div>${L.map(v=>`<button class="vr" data-vk="${v.k}" data-vi="${v.i}"><img loading="lazy" alt="" src="${thumb(v.id)}"><span><b>${esc(v.t)}</b><small>${esc(CATALOG[v.k][v.i])} · ${esc(v.by)}</small></span></button>`).join("")}</div>`;
+ el.innerHTML=shd("#ff5a5f","#c81e45",`<div class="tt"><div><h2>▶ ${esc(T("vidSec"))}</h2><small style="font-weight:800;opacity:.9">${esc(T("vidN",{n:tot}))}</small></div></div>`)+`<div class="sbd"><div class="vchips">${SUBJECTS.map(s=>`<button data-vs="${s.k}" aria-pressed="${s.k===vidK}">${esc(subjName(s.k))}</button>`).join("")}</div><div id="vGs">${(GROUPS[vidK]||[]).map(([n,e,ix],g)=>{const seen=new Set(),V=ix.map(x=>topicVid(vidK,x)).filter(v=>v&&!v.rel&&!seen.has(v.id)&&seen.add(v.id));return V.length?`<h3 class="vgh">${e} <span data-gn="${g}">${esc(n)}</span><small>${V.length}</small></h3><div class="vrow">${V.map(v=>`<button class="vcard" data-vk="${v.k}" data-vi="${v.i}"><span class="th"><img loading="lazy" alt="" src="${thumb(v.id)}" onerror="this.remove()"><em>▶</em></span><b>${esc(titleNow(v.k,v.i))}</b></button>`).join("")}</div>`:""}).join("")}</div></div>`;
+ if(S.lang!=="en"){const kk=vidK;gnames(kk).then(a=>kk===vidK&&el.querySelectorAll("[data-gn]").forEach(x=>x.textContent=a[+x.dataset.gn]))}
  show("sVid");el.querySelector("[data-vs][aria-pressed=true]")?.scrollIntoView({inline:"center",block:"nearest"})}
 function openWatch(k,i){const v=topicVid(k,i);if(!v)return;const s=SUBJ[k],el=$("#sWatch");
  el.innerHTML=shd(s.c1,s.c2,`<div class="tt">${icon(k,s.c1,s.c2,30)}<div><h2 style="font-size:19px">${esc(v.t)}</h2><small style="font-weight:800;opacity:.9">${esc(v.by)} · YouTube</small></div></div>`)+`<div class="sbd"><div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&hl=${S.lang}&cc_lang_pref=${S.lang}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.t)}"></iframe></div><div class="stp" style="margin-top:14px"><div class="n" style="background:${s.c1}">${phoneSVG(22)}</div><div class="tx"><h3>${esc(CATALOG[k][i])}</h3><p>${esc(TEACH[s.t].name)} · ${esc(T("vidAsk"))}</p></div><button class="btn" id="wGo">${esc(T("startClass"))}</button></div></div>`;
@@ -1903,7 +1932,7 @@ function leaveCall(){
  clearInterval(timerI);$("#cTime").textContent="00:00";$("#call").hidden=true;document.body.style.overflow="";
  caption("");$("#scrIn").innerHTML="";
  if(stack.includes("sStar")&&starId)openStar(starId);
- if(stack.includes("sApp")&&appK&&!stack.includes("sTopic"))openApp(appK);
+ if(stack.includes("sGrp")&&grpK&&!stack.includes("sTopic"))openGrp(grpK,grpI);else if(stack.includes("sApp")&&appK&&!stack.includes("sTopic"))openApp(appK);
  if(stack.includes("sTopic")&&topK)openTopic(topK,topI);
  if(!stack.length)renderHome();
 }
@@ -2360,5 +2389,28 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 .pvbox{position:relative;width:min(94vw,1100px)}.pvbox video{width:100%;border-radius:18px;box-shadow:0 20px 60px #000a;display:block;background:#000}
 .pvx{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#2b1666;font-size:18px;cursor:pointer}
 @keyframes pvmIn{from{opacity:0}}
+
+/* subject > group > topic */
+#aList{padding:0;list-style:none}
+.gtiles,.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
+.gt{position:relative;overflow:hidden;min-height:138px;border:0;border-radius:22px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2));cursor:pointer;box-shadow:0 6px 16px #2b166626;font-family:inherit;transition:transform .18s}
+.gt:hover,.vcard:hover{transform:translateY(-3px)}.gt:active,.vcard:active{transform:scale(.97)}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 10%,#130a30e0 82%)}
+.gt>i,.gt>b,.gt>small{position:relative;z-index:1}.gt>i{font-style:normal;font-size:26px;position:absolute;top:10px;left:10px;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffffe8}
+.gt>b{font-size:17px;line-height:1.15;font-weight:900}.gt>small{font-weight:800;opacity:.92;font-size:13px;margin-top:3px}
+.gbig{font-size:34px;width:60px;height:60px;display:grid;place-items:center;border-radius:20px;background:#ffffff38;flex:none}
+.vcard{display:block;border:0;background:none;padding:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer;transition:transform .18s}
+.vcard .th{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#d9d0f2}
+.vcard .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .th em,.vbig em{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffffe8;color:#c81e45;font-style:normal;font-size:15px;padding-left:2px}
+.vcard .th u{position:absolute;right:6px;top:6px;display:flex;align-items:center;gap:2px;text-decoration:none;background:#1b1036d9;color:#fff;border-radius:99px;padding:3px 8px;font-size:12px;font-weight:900}
+.vcard b{display:block;margin:7px 2px 4px;font-size:15px;line-height:1.2;font-weight:800}
+.vgh{margin:20px 0 9px;font-size:18px;display:flex;align-items:center;gap:7px}.vgh small{margin-left:auto;font-size:13px;opacity:.6}
+.vrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.vrow .vcard{flex:0 0 168px;scroll-snap-align:start}
+.stepH{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:19px}.stepH:first-child{margin-top:2px}.stepH i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff;background:var(--c1);flex:none}
+.vbig{position:relative;display:block;width:100%;max-width:720px;aspect-ratio:16/9;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#1b1036;box-shadow:0 8px 22px #2b166633}.vbig img{width:100%;height:100%;object-fit:cover;display:block}.vbig em{width:66px;height:66px;font-size:26px}
+.tpc .vbox{max-width:720px}.vcap{margin:8px 2px 0;font-size:13px;font-weight:700;opacity:.75}.vcap span{background:#ece5ff;color:#4b1fa8;border-radius:99px;padding:2px 9px;margin-right:7px}
+.go1{width:100%;max-width:720px;min-height:62px;font-size:21px!important;display:flex!important;align-items:center;justify-content:center;gap:12px;background:linear-gradient(150deg,var(--c1),var(--c2))!important;border-radius:22px!important}
+.mini{max-width:720px;margin-top:12px;display:grid;gap:8px}.mini button{display:flex;align-items:center;gap:8px;border:0;border-radius:16px;background:#f5f2ff;color:#1e1640;padding:12px 14px;font:800 15px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;text-align:left}.mini button[disabled]{opacity:.55;cursor:default}.mini svg{flex:none;color:#8a80b3}.vrow{align-items:flex-start}.mini span{margin-left:auto;display:flex}.mini .pv3{background:#fff1c9;color:#6b4700}
 </style>
 </body></html>
