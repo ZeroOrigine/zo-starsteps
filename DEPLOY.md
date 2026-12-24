@@ -357,3 +357,9 @@ The device caches the plan (ss.plan) for offline play for up to 14 days.
 - Super and Pro wordmarks are now SVG (js/ss-brand.js). The old gradient-clipped text could render blank ("super" missing on the parents page). Hand-lettered "super" writes itself on, then a shine moves along it.
 - Animated backgrounds: Super = lavender aurora + glass ribbons + sparkles; Pro = black glass + flowing light bands + light dust.
 - Classes app icons: white sticker outline + idle bob / wiggle / hop, joy bounce on hover.
+
+## v58 (2026-12-23)
+- 30-second 3D video of what Pro and Super unlock: video/promo.mp4 (1080p), promo720.mp4 (phones), poster.webp. Source: /home/claude/promo/film.html (Three.js, frame-stepped), music.py.
+- Pip in the video is built from js/pip.js (same star math, colours, face, hands, feet).
+- Shown on /parents/ above the plan cards and in a pop-up from the "Watch what Super does" button on the Classes Super card.
+- sw.js leaves /video/ alone (no caching of big range requests).

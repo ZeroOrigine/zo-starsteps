@@ -1369,11 +1369,14 @@ const SUPERBG=`<svg class="sbg" viewBox="0 0 600 340" preserveAspectRatio="xMidY
 <path class="sb1" d="M-60 300C120 300 140 90 300 90S480 290 660 290" stroke="url(#sbA)" stroke-width="44" opacity=".9"/>
 <path class="sb2" d="M380 -40C380 120 520 140 520 200S440 330 380 380" stroke="url(#sbA)" stroke-width="28" opacity=".7"/></g></svg>`;
 function renderPrivW(){const w=$("#privW"),nx=upNext(),k=nx.k&&CATALOG[nx.k]?nx.k:SUBJECTS[0].k,i=nx.i!=null?nx.i:pickTopic(k,"priv");
- w.innerHTML=SSBrand.superBG()+`<div class="sbrand"><i>Star Steps</i>${SSBrand.superMark(200)}</div><h3>${esc(T("privH"))}</h3><p>${esc(T("privP"))}</p><ul class="pl">${["privL1","privL2","privL3","privL4"].map(x=>`<li>${esc(T(x))}</li>`).join("")}</ul>`+
+ w.innerHTML=SSBrand.superBG()+`<div class="sbrand"><i>Star Steps</i>${SSBrand.superMark(200)}</div><h3>${esc(T("privH"))}</h3><p>${esc(T("privP"))}</p><ul class="pl">${["privL1","privL2","privL3","privL4"].map(x=>`<li>${esc(T(x))}</li>`).join("")}</ul><button class="pwv" id="privVid"><i>▶</i>${esc(T("watchVid"))}</button>`+
   (SUPER?`<button class="btn pv" id="privGo">${esc(T("privOpen"))}: ${esc(titleNow(k,i))} ›</button>`
    :onSite?`<div class="pp"><b>${esc(T("privPrice"))}</b><a class="btn pv" href="/parents/?plan=super_yearly">${esc(T("getSuper"))} ›</a></div>`
    :`<div class="pp"><b>${esc(T("privPrice"))}</b><small>${esc(T("privSite"))}</small></div>`);
- const g=$("#privGo");if(g)g.onclick=()=>callTopic(k,i,3)}
+ const g=$("#privGo");if(g)g.onclick=()=>callTopic(k,i,3);$("#privVid").onclick=openPromo}
+function openPromo(){const base=onSite?"/video/":"video/",small=innerWidth<900,o=document.createElement("div");o.className="pvm";
+ o.innerHTML=`<div class="pvbox"><button class="pvx" aria-label="${esc(T("closeB")||"Close")}">✕</button><video src="${base}${small?"promo720":"promo"}.mp4" poster="${base}poster.webp" controls autoplay playsinline></video></div>`;
+ document.body.appendChild(o);const v=o.querySelector("video"),x=()=>{v.pause();o.remove()};o.querySelector(".pvx").onclick=x;o.onclick=e=>{if(e.target===o)x()}}
 function applySize(){const p=$("#pin");p.classList.remove("sz-s","sz-l");if(S.size==="s"||S.size==="l")p.classList.add("sz-"+S.size)}
 async function renderHome(){
  applySize();
@@ -2349,5 +2352,13 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 @keyframes icoHop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.12,.86)}72%{transform:translateY(-9px) scale(.94,1.08)}82%{transform:translateY(0) scale(1.06,.94)}90%{transform:scale(1)}}
 @keyframes icoJoy{from{transform:translateY(-2px) scale(1.04) rotate(-5deg)}to{transform:translateY(-7px) scale(1.12) rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){#apps .app .ico.pic img,.pdock .ico.pic img,.app:hover .ico.pic img{animation:none}}
+
+.pwv{display:inline-flex;align-items:center;gap:10px;margin:4px 0 14px;padding:9px 16px 9px 9px;border:0;border-radius:999px;background:rgba(255,255,255,.75);color:#4b1fa8;font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px #6a2fd633;position:relative;z-index:1}
+.pwv i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#9b6bff,#5a24d0);color:#fff;font-style:normal;font-size:12px;box-shadow:0 0 0 0 #9b6bff88;animation:pwvP 2s infinite}
+@keyframes pwvP{70%{box-shadow:0 0 0 10px #9b6bff00}100%{box-shadow:0 0 0 0 #9b6bff00}}
+.pvm{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(11,6,32,.82);backdrop-filter:blur(6px);animation:pvmIn .25s ease}
+.pvbox{position:relative;width:min(94vw,1100px)}.pvbox video{width:100%;border-radius:18px;box-shadow:0 20px 60px #000a;display:block;background:#000}
+.pvx{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#2b1666;font-size:18px;cursor:pointer}
+@keyframes pvmIn{from{opacity:0}}
 </style>
 </body></html>
