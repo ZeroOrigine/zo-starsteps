@@ -41,6 +41,21 @@ async function stats(req, env) {
 
 export default {
   async fetch(req, env, ctx) {
+    /* Videos: answer byte ranges (Safari on iPhone and iPad will not play an mp4 without them). */
+    { const vu = new URL(req.url);
+      if (vu.pathname.startsWith("/video/") && (req.method === "GET" || req.method === "HEAD")) {
+        const full = await env.ASSETS.fetch(new Request(vu.origin + vu.pathname));
+        if (!full.ok) return full;
+        const buf = await full.arrayBuffer(), size = buf.byteLength;
+        const h = new Headers({ "content-type": full.headers.get("content-type") || "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=86400" });
+        const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || "");
+        if (!m) { h.set("content-length", String(size)); return new Response(req.method === "HEAD" ? null : buf, { status: 200, headers: h }); }
+        let start = m[1] === "" ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+        let end = m[1] !== "" && m[2] !== "" ? Math.min(Number(m[2]), size - 1) : size - 1;
+        if (start >= size || start > end) { h.set("content-range", "bytes */" + size); return new Response(null, { status: 416, headers: h }); }
+        h.set("content-range", "bytes " + start + "-" + end + "/" + size); h.set("content-length", String(end - start + 1));
+        return new Response(req.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers: h });
+      } }
     const path = new URL(req.url).pathname;
     if (path === "/_stats") return stats(req, env);
     const res = await env.ASSETS.fetch(req);

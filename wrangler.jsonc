@@ -10,7 +10,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/", "/index.html", "/play", "/play/", "/play/index.html", "/_stats"]
+    "run_worker_first": ["/", "/index.html", "/play", "/play/", "/play/index.html", "/_stats", "/video/*"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "starsteps-visits", "database_id": "b1ec40f0-d3e3-4655-adef-3636fae0a029", "migrations_dir": "cf/migrations" }
